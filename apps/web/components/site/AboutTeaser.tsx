@@ -14,9 +14,9 @@ interface AboutTeaserProps {
 }
 
 const studioChannels = [
-  { id: "ch-1", name: "Neve 88RS Custom", mode: "Analog Summing", gain: "+4.2 dB", rate: "192 kHz" },
-  { id: "ch-2", name: "Dolby Atmos 9.1.6", mode: "Spatial Engine", gain: "0.0 dB", rate: "Direct Master" },
-  { id: "ch-3", name: "Studer A800 24-Trk", mode: "Tape Saturation", gain: "+1.8 dB", rate: "30 IPS" },
+  { id: "ch-1", name: "Music Distribution", mode: "Spotify, JioSaavn, YouTube Music", gain: "50+ Songs", rate: "All major apps" },
+  { id: "ch-2", name: "Copyright & Content ID", mode: "Re-upload protection", gain: "100%", rate: "Claims & takedowns" },
+  { id: "ch-3", name: "Movies & Visuals", mode: "Films, lyric videos, posters", gain: "10+ Films", rate: "Made in-house" },
 ];
 
 export default function AboutTeaser({ content }: AboutTeaserProps) {
@@ -83,7 +83,7 @@ export default function AboutTeaser({ content }: AboutTeaserProps) {
                 >
                   <span className={`w-2 h-2 rounded-full ${isPlaying ? "bg-white animate-pulse" : "bg-[#e11d48] animate-ping"}`} />
                   <span className="text-[10px] font-bold tracking-widest uppercase">
-                    {isPlaying ? "Feed Active • Click to Pause" : "Live Acoustic Feed • Click to Audition"}
+                    {isPlaying ? "NOW PLAYING • TAP TO PAUSE" : "NOW PLAYING • TAP TO LISTEN"}
                   </span>
                 </button>
 
@@ -95,7 +95,7 @@ export default function AboutTeaser({ content }: AboutTeaserProps) {
                     isDark ? "bg-[#121217]/90 border-white/10 text-zinc-300" : "glass-frosted border-black/10 text-zinc-800"
                   }`}
                 >
-                  <span className="text-[#e11d48] font-bold mr-1">THD</span>0.0003%
+                  <span className="text-[#e11d48] font-bold mr-1">50+</span>SONGS RELEASED
                 </motion.div>
 
                 {/* Interactive Realtime VU Meter Overlay */}
@@ -108,11 +108,11 @@ export default function AboutTeaser({ content }: AboutTeaserProps) {
                       <span className={`text-[11px] font-bold uppercase tracking-wider ${
                         isDark ? "text-white" : "text-zinc-900"
                       }`}>
-                        Master Desk Telemetry
+                        WHAT WE HAVE PUT OUT SO FAR
                       </span>
                     </div>
                     <span className="text-[10px] font-mono text-[#e11d48] font-bold">
-                      {studioChannels[activeChannel].gain}
+                      10+ MOVIES &amp; VIDEOS
                     </span>
                   </div>
 
@@ -149,12 +149,12 @@ export default function AboutTeaser({ content }: AboutTeaserProps) {
                     <p className={`text-xs uppercase tracking-widest font-bold truncate ${
                       isDark ? "text-white" : "text-zinc-900"
                     }`}>
-                      Dolby Atmos 9.1.6 Room
+                      ONE TEAM, START TO FINISH
                     </p>
                     <p className={`text-[11px] font-light mt-0.5 truncate ${
-                      isDark ? "text-zinc-600" : "text-zinc-500"
+                      isDark ? "text-zinc-400" : "text-zinc-600"
                     }`}>
-                      Decoupled Floating Acoustic Sanctuary
+                      Release, protect and promote your work in one place
                     </p>
                   </div>
                 </div>
@@ -170,7 +170,7 @@ export default function AboutTeaser({ content }: AboutTeaserProps) {
               <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glass-frosted border border-[#e11d48]/40 shadow-sm mb-6 self-start">
                 <Sliders className="w-3.5 h-3.5 text-[#e11d48]" />
                 <span className="text-xs font-bold tracking-[0.25em] text-[#e11d48] uppercase">
-                  Artistic Philosophy & Sonic Craft
+                  WHO WE ARE
                 </span>
               </div>
 
@@ -181,7 +181,7 @@ export default function AboutTeaser({ content }: AboutTeaserProps) {
               </h2>
 
               <p className={`mt-7 text-base sm:text-lg leading-relaxed font-light transition-colors ${
-                isDark ? "text-zinc-600" : "text-zinc-600"
+                isDark ? "text-zinc-300" : "text-zinc-600"
               }`}>
                 {content.bio}
               </p>
@@ -191,10 +191,10 @@ export default function AboutTeaser({ content }: AboutTeaserProps) {
                 isDark ? "border-white/10" : "border-black/10"
               }`}>
                 <div className={`text-[11px] font-bold tracking-widest uppercase mb-3 flex items-center justify-between ${
-                  isDark ? "text-zinc-600" : "text-zinc-500"
+                  isDark ? "text-zinc-400" : "text-zinc-500"
                 }`}>
-                  <span>Active Channel Routing</span>
-                  <span className="text-[#e11d48]">Click to Switch Signal Path</span>
+                  <span>WHAT WE DO</span>
+                  <span className="text-[#e11d48]">TAP TO SEE EACH SERVICE</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   {studioChannels.map((ch, idx) => {
@@ -219,7 +219,7 @@ export default function AboutTeaser({ content }: AboutTeaserProps) {
                           }`}>{ch.name}</span>
                           {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-[#e11d48] animate-ping" />}
                         </div>
-                        <span className="text-[10px] text-zinc-600 block font-mono">{ch.mode}</span>
+                        <span className="text-[10px] text-zinc-500 block font-mono">{ch.mode}</span>
                         <span className="text-[10px] text-[#e11d48] font-mono font-bold block mt-1">{ch.rate}</span>
                       </button>
                     );
@@ -241,10 +241,10 @@ export default function AboutTeaser({ content }: AboutTeaserProps) {
                     <span className={`text-xs font-bold uppercase tracking-wider block ${
                       isDark ? "text-white" : "text-zinc-900"
                     }`}>
-                      Custom Neve Desks
+                      YOUR WORK, PROTECTED
                     </span>
-                    <span className={`text-[11px] font-light ${isDark ? "text-zinc-600" : "text-zinc-500"}`}>
-                      Pure Class-A discrete analog path
+                    <span className={`text-[11px] font-light ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
+                      Content ID set up on every release
                     </span>
                   </div>
                 </div>
@@ -261,10 +261,10 @@ export default function AboutTeaser({ content }: AboutTeaserProps) {
                     <span className={`text-xs font-bold uppercase tracking-wider block ${
                       isDark ? "text-white" : "text-zinc-900"
                     }`}>
-                      Direct-to-Lacquer Cut
+                      TAMIL FIRST
                     </span>
-                    <span className={`text-[11px] font-light ${isDark ? "text-zinc-600" : "text-zinc-500"}`}>
-                      45 RPM 180g virgin vinyl presses
+                    <span className={`text-[11px] font-light ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
+                      Made for Tamil listeners in India and abroad
                     </span>
                   </div>
                 </div>
@@ -276,7 +276,7 @@ export default function AboutTeaser({ content }: AboutTeaserProps) {
                   id="about-teaser-button"
                   className="group inline-flex items-center space-x-3 px-8 py-4 rounded-full bg-[#e11d48] hover:bg-[#D81A26] text-white font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-xl shadow-[#e11d48]/20 hover:scale-105 transition-all duration-300"
                 >
-                  <span>{content.buttonText || "Learn More"}</span>
+                  <span>{content.buttonText || "Read Our Story"}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
                 </Link>
               </div>

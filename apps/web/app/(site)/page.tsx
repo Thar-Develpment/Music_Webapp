@@ -17,9 +17,9 @@ import {
 import { HomePageContent } from "@music-label/shared";
 
 export const metadata = {
-  title: "Home | One Roof Entertainment — Luxury Sonic Immersion",
+  title: "One Roof Entertainment – Tamil Movies, Music & Distribution",
   description:
-    "An avant-garde collective of boundary-defying producers, rock icons, and visionary recording artists.",
+    "Tamil movies, devotional and independent songs, music distribution and YouTube copyright help, all from one team.",
 };
 
 async function HomeDataFetcher() {

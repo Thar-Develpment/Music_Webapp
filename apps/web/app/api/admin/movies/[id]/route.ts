@@ -58,10 +58,11 @@ export async function PUT(
     }
 
     return NextResponse.json({ success: true, data: saved, isSupabaseConfigured });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : "Failed to update movie";
     console.error("PUT /api/admin/movies/[id] error:", error);
     return NextResponse.json(
-      { success: false, error: error?.message || "Failed to update movie" },
+      { success: false, error: msg },
       { status: 500 }
     );
   }
@@ -89,10 +90,11 @@ export async function DELETE(
       message: "Movie deleted successfully",
       isSupabaseConfigured,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : "Failed to delete movie";
     console.error("DELETE /api/admin/movies/[id] error:", error);
     return NextResponse.json(
-      { success: false, error: error?.message || "Failed to delete movie" },
+      { success: false, error: msg },
       { status: 500 }
     );
   }

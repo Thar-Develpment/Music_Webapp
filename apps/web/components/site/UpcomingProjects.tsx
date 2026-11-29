@@ -27,7 +27,7 @@ export default function UpcomingProjects({ projects }: UpcomingProjectsProps) {
             <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glass-frosted border border-[#e11d48]/40 shadow-sm mb-5">
               <Disc3 className="w-3.5 h-3.5 text-[#e11d48] animate-spin" />
               <span className="text-xs font-bold tracking-[0.25em] text-[#e11d48] uppercase">
-                Archival Pressings In Production
+                COMING SOON
               </span>
             </div>
 
@@ -40,9 +40,9 @@ export default function UpcomingProjects({ projects }: UpcomingProjectsProps) {
 
           <MotionReveal direction="right" delay={0.2}>
             <p className={`mt-4 md:mt-0 text-sm max-w-md font-light leading-relaxed transition-colors ${
-              isDark ? "text-zinc-600" : "text-zinc-600"
+              isDark ? "text-zinc-400" : "text-zinc-600"
             }`}>
-              Upcoming album pressings, feature documentary broadcasts, and spatial concert experiences scheduled for worldwide premiere.
+              New songs, films and videos we are working on right now. Subscribe on YouTube to catch them the day they drop.
             </p>
           </MotionReveal>
         </div>
@@ -103,9 +103,9 @@ export default function UpcomingProjects({ projects }: UpcomingProjectsProps) {
                     isDark ? "border-white/10" : "border-black/[0.06]"
                   }`}>
                     <span className="uppercase tracking-wider font-bold text-[#e11d48]">
-                      180g Vinyl & Atmos
+                      ON ALL PLATFORMS
                     </span>
-                    <span className="text-zinc-500 font-mono">Archive Series</span>
+                    <span className="text-zinc-500 font-mono">One Roof Original</span>
                   </div>
                 </div>
               </GlassTiltCard>

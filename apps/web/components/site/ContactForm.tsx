@@ -18,6 +18,7 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submittedName, setSubmittedName] = useState("");
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const handleChange = (
@@ -68,6 +69,7 @@ export default function ContactForm() {
         throw new Error(data.error?.message || "Failed to submit enquiry.");
       }
 
+      setSubmittedName(formData.firstName);
       setSubmitted(true);
       setFormData({ firstName: "", email: "", phone: "", message: "" });
       setErrors({});
@@ -91,15 +93,14 @@ export default function ContactForm() {
             isDark ? "text-white" : "text-zinc-900"
           }`}
         >
-          Direct Transmission
+          Send Us a Message
         </h3>
         <p
           className={`mt-2 text-sm font-light ${
-            isDark ? "text-zinc-600" : "text-zinc-600"
+            isDark ? "text-zinc-400" : "text-zinc-600"
           }`}
         >
-          Fill out the secure form below. All licensing and tour requests are routed straight to our
-          executive desks.
+          Tell us a little about what you&apos;re working on. We read every message ourselves.
         </p>
       </div>
 
@@ -121,7 +122,7 @@ export default function ContactForm() {
                 isDark ? "text-white" : "text-zinc-900"
               }`}
             >
-              Transmission Received
+              Message Received
             </h3>
 
             <p
@@ -129,13 +130,12 @@ export default function ContactForm() {
                 isDark ? "text-zinc-300" : "text-zinc-600"
               }`}
             >
-              Thank you for reaching out to One Roof Entertainment. Our executive A&R and management team has
-              logged your enquiry and will respond within 24 to 48 hours.
+              Thanks, {submittedName || "there"}! We have got your message and will get back to you within 24 hours. For anything urgent, WhatsApp us on +91 98765 43210.
             </p>
 
             <button
               onClick={() => setSubmitted(false)}
-              className="mt-8 px-8 py-3 rounded-full border border-[#e11d48] bg-red-50 hover:bg-[#e11d48] text-[#e11d48] hover:text-white text-xs font-bold tracking-widest uppercase transition-all"
+              className="mt-8 px-8 py-3 rounded-full border border-[#e11d48] bg-red-50 hover:bg-[#e11d48] text-[#e11d48] hover:text-white text-xs font-bold tracking-widest uppercase transition-all cursor-pointer"
             >
               Send Another Message
             </button>
@@ -158,7 +158,7 @@ export default function ContactForm() {
             )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {/* First Name */}
+              {/* Your Name */}
               <div className="flex flex-col space-y-2">
                 <label
                   htmlFor="firstName"
@@ -166,7 +166,7 @@ export default function ContactForm() {
                     isDark ? "text-zinc-300" : "text-zinc-700"
                   }`}
                 >
-                  First Name <span className="text-[#e11d48]">*</span>
+                  Your Name <span className="text-[#e11d48]">*</span>
                 </label>
                 <input
                   type="text"
@@ -174,7 +174,7 @@ export default function ContactForm() {
                   name="firstName"
                   value={formData.firstName}
                   onChange={handleChange}
-                  placeholder="e.g. Julian"
+                  placeholder="e.g. Karthik"
                   className={`w-full px-4 py-3.5 rounded-xl border transition-colors text-sm focus:outline-none ${
                     isDark
                       ? "bg-[#181820] text-white placeholder-zinc-500 focus:bg-[#20202a]"
@@ -194,7 +194,7 @@ export default function ContactForm() {
                 )}
               </div>
 
-              {/* Email */}
+              {/* Email Address */}
               <div className="flex flex-col space-y-2">
                 <label
                   htmlFor="email"
@@ -210,7 +210,7 @@ export default function ContactForm() {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="e.g. julian@studio.com"
+                  placeholder="e.g. karthik@gmail.com"
                   className={`w-full px-4 py-3.5 rounded-xl border transition-colors text-sm focus:outline-none ${
                     isDark
                       ? "bg-[#181820] text-white placeholder-zinc-500 focus:bg-[#20202a]"
@@ -231,7 +231,7 @@ export default function ContactForm() {
               </div>
             </div>
 
-            {/* Phone */}
+            {/* Phone / WhatsApp */}
             <div className="flex flex-col space-y-2">
               <label
                 htmlFor="phone"
@@ -239,7 +239,7 @@ export default function ContactForm() {
                   isDark ? "text-zinc-300" : "text-zinc-700"
                 }`}
               >
-                Phone Number <span className="text-[#e11d48]">*</span>
+                Phone / WhatsApp <span className="text-[#e11d48]">*</span>
               </label>
               <input
                 type="tel"
@@ -247,7 +247,7 @@ export default function ContactForm() {
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="+1 (555) 000-0000"
+                placeholder="+91 98765 43210"
                 className={`w-full px-4 py-3.5 rounded-xl border transition-colors text-sm focus:outline-none ${
                   isDark
                     ? "bg-[#181820] text-white placeholder-zinc-500 focus:bg-[#20202a]"
@@ -267,7 +267,7 @@ export default function ContactForm() {
               )}
             </div>
 
-            {/* Message with 180 character limit */}
+            {/* Message with 500 character limit */}
             <div className="flex flex-col space-y-2">
               <div className="flex justify-between items-center">
                 <label
@@ -276,24 +276,24 @@ export default function ContactForm() {
                     isDark ? "text-zinc-300" : "text-zinc-700"
                   }`}
                 >
-                  Enquiry Message <span className="text-[#e11d48]">*</span>
+                  Your Message <span className="text-[#e11d48]">*</span>
                 </label>
                 <span
                   className={`text-xs font-mono ${
-                    isDark ? "text-zinc-600" : "text-zinc-500"
+                    isDark ? "text-zinc-500" : "text-zinc-500"
                   }`}
                 >
-                  {formData.message.length}/180
+                  {formData.message.length}/500
                 </span>
               </div>
               <textarea
                 id="message"
                 name="message"
                 rows={4}
-                maxLength={180}
+                maxLength={500}
                 value={formData.message}
                 onChange={handleChange}
-                placeholder="Briefly state your booking, licensing, or press enquiry (max 180 characters)..."
+                placeholder="Tell us about your song, film or channel, and when you'd like it out."
                 className={`w-full px-4 py-3.5 rounded-xl border transition-colors text-sm resize-none focus:outline-none ${
                   isDark
                     ? "bg-[#181820] text-white placeholder-zinc-500 focus:bg-[#20202a]"
@@ -324,15 +324,22 @@ export default function ContactForm() {
                 {isSubmitting ? (
                   <>
                     <Loader2 className="w-5 h-5 animate-spin" />
-                    <span>Transmitting Enquiry...</span>
+                    <span>Sending Message...</span>
                   </>
                 ) : (
                   <>
-                    <span>Submit Enquiry</span>
+                    <span>Send Message</span>
                     <Send className="w-4 h-4 ml-1" />
                   </>
                 )}
               </button>
+              <p
+                className={`mt-3 text-center text-xs ${
+                  isDark ? "text-zinc-500" : "text-zinc-500"
+                }`}
+              >
+                We never share your details.
+              </p>
             </div>
           </motion.form>
         )}

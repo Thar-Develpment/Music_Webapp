@@ -40,9 +40,9 @@ const hotspots: Hotspot[] = [
 export default function AboutArchitecturalHero() {
   const { isDark } = useTheme();
   const [activeHotspot, setActiveHotspot] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState("ACOUSTICS");
+  const [activeTab, setActiveTab] = useState("OUR STORY");
 
-  const tabs = ["ACOUSTICS", "PHILOSOPHY", "DISCOGRAPHY", "STUDIOS"];
+  const tabs = ["OUR STORY", "WHAT WE DO", "OUR WORK", "TEAM"];
 
   return (
     <section
@@ -142,25 +142,25 @@ export default function AboutArchitecturalHero() {
               >
                 ONE ROOF
               </span>
-              <span className="text-[10px] text-zinc-600 uppercase tracking-wider block">
-                entertainment architecture
+              <span className="text-[10px] text-zinc-500 uppercase tracking-wider block">
+                ENTERTAINMENT · SINCE 2025
               </span>
             </div>
           </div>
 
-          {/* Right: Year & Minimalist Specification List */}
+          {/* Right: Year & Specification List */}
           <div className="flex items-center space-x-8 text-right">
             <div>
-              <span className="text-xs font-mono font-bold text-[#e11d48] block">2026</span>
-              <span className="text-[11px] text-zinc-600 tracking-wide block">
-                Architecture of Pure Sound
+              <span className="text-xs font-mono font-bold text-[#e11d48] block">SINCE 2025</span>
+              <span className="text-[11px] text-zinc-500 tracking-wide block">
+                Everything a Tamil Artist Needs, Under One Roof
               </span>
             </div>
 
-            <div className="hidden sm:flex flex-col text-left text-[11px] text-zinc-600 space-y-0.5 font-mono">
-              <span className="hover:text-[#e11d48] transition-colors">— Compactness</span>
-              <span className="hover:text-[#e11d48] transition-colors">— Decoupled Purity</span>
-              <span className="hover:text-[#e11d48] transition-colors">— Spatial Minimalism</span>
+            <div className="hidden sm:flex flex-col text-left text-[11px] text-zinc-500 space-y-0.5 font-mono">
+              <span className="hover:text-[#e11d48] transition-colors">— Release</span>
+              <span className="hover:text-[#e11d48] transition-colors">— Protect</span>
+              <span className="hover:text-[#e11d48] transition-colors">— Promote</span>
             </div>
           </div>
         </div>
@@ -275,9 +275,9 @@ export default function AboutArchitecturalHero() {
                     isDark ? "border-white/10" : "border-black/5"
                   }`}
                 >
-                  <span className="text-zinc-600">Studio:</span>
+                  <span className="text-zinc-500">Company:</span>
                   <span className={`font-bold ${isDark ? "text-white" : "text-zinc-900"}`}>
-                    One Roof Acoustics
+                    One Roof Entertainment
                   </span>
                 </div>
                 <div
@@ -285,9 +285,9 @@ export default function AboutArchitecturalHero() {
                     isDark ? "border-white/10" : "border-black/5"
                   }`}
                 >
-                  <span className="text-zinc-600">Acoustic Architect:</span>
+                  <span className="text-zinc-500">What we are:</span>
                   <span className={`font-bold ${isDark ? "text-white" : "text-zinc-900"}`}>
-                    Decoupled Concrete & Cedar
+                    Independent music label and digital entertainment company
                   </span>
                 </div>
                 <div
@@ -295,9 +295,9 @@ export default function AboutArchitecturalHero() {
                     isDark ? "border-white/10" : "border-black/5"
                   }`}
                 >
-                  <span className="text-zinc-600">Location:</span>
+                  <span className="text-zinc-500">Based in:</span>
                   <span className={`font-bold ${isDark ? "text-white" : "text-zinc-900"}`}>
-                    Berlin • Los Angeles • Reykjavik
+                    Tamil Nadu, India
                   </span>
                 </div>
                 <div
@@ -305,9 +305,9 @@ export default function AboutArchitecturalHero() {
                     isDark ? "border-white/10" : "border-black/5"
                   }`}
                 >
-                  <span className="text-zinc-600">Footprint:</span>
+                  <span className="text-zinc-500">Audience:</span>
                   <span className="font-mono font-bold text-[#e11d48]">
-                    840 m² / 9.1.6 Chamber
+                    Tamil listeners in India and around the world
                   </span>
                 </div>
                 <div
@@ -315,17 +315,17 @@ export default function AboutArchitecturalHero() {
                     isDark ? "border-white/10" : "border-black/5"
                   }`}
                 >
-                  <span className="text-zinc-600">Year:</span>
+                  <span className="text-zinc-500">Founded:</span>
                   <span
                     className={`font-mono font-bold ${isDark ? "text-white" : "text-zinc-900"}`}
                   >
-                    2026
+                    2025
                   </span>
                 </div>
                 <div className="flex items-center justify-between pt-1">
-                  <span className="text-zinc-600">Category:</span>
+                  <span className="text-zinc-500">Work:</span>
                   <span className={`font-bold ${isDark ? "text-white" : "text-zinc-800"}`}>
-                    Analog & Spatial Audio Sanctuary
+                    Movies • Music • Copyright • YouTube
                   </span>
                 </div>
               </div>
@@ -333,7 +333,7 @@ export default function AboutArchitecturalHero() {
 
             {/* Social Pill Links (Bottom-Left) */}
             <div className="mt-4 flex items-center space-x-2">
-              {["Bē", "TG", "IG"].map((net) => (
+              {["YT", "IG", "FB"].map((net) => (
                 <span
                   key={net}
                   className={`w-8 h-8 rounded-full border flex items-center justify-center text-[10px] font-bold transition-colors cursor-pointer shadow-sm ${
@@ -361,9 +361,7 @@ export default function AboutArchitecturalHero() {
                   : "bg-white/90 border-black/5 text-zinc-600"
               }`}
             >
-              Modernist acoustic brutalism engineered for absolute sonic fidelity: a monolithic
-              decoupled concrete pavilion suspended above landscape to eradicate ground vibration
-              and ambient low-frequency rumble.
+              We release Tamil movies and comedy on our own YouTube channel, and we help singers, composers and filmmakers get their work out properly: on every music app, with their name on it and their rights protected.
             </p>
             <p
               className={`border-l-2 pl-4 p-3.5 rounded-r-xl border shadow-sm ${
@@ -372,9 +370,7 @@ export default function AboutArchitecturalHero() {
                   : "border-zinc-400 bg-white/90 border-black/5 text-zinc-600"
               }`}
             >
-              Continuous motorized acoustic baffles and sound-isolation glass allow the live room to
-              morph instantly from a dead, dry analog vocal booth into an expansive natural
-              reverberation cathedral.
+              Devotional albums, motivational tracks, independent singles, full-length films. Whatever you are making, you deal with one team from the first upload to the royalty report.
             </p>
           </div>
         </div>

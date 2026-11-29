@@ -13,9 +13,10 @@ export async function GET() {
       data: movies,
       isSupabaseConfigured,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : "Failed to fetch movies";
     return NextResponse.json(
-      { success: false, error: error?.message || "Failed to fetch movies" },
+      { success: false, error: msg },
       { status: 500 }
     );
   }
@@ -86,10 +87,11 @@ export async function POST(request: Request) {
       { success: true, data: saved, isSupabaseConfigured },
       { status: 201 }
     );
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : "Failed to create movie";
     console.error("POST /api/admin/movies error:", error);
     return NextResponse.json(
-      { success: false, error: error?.message || "Failed to create movie" },
+      { success: false, error: msg },
       { status: 500 }
     );
   }

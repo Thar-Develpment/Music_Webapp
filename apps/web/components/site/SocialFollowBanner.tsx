@@ -25,20 +25,20 @@ export default function SocialFollowBanner({ socialLinks }: SocialFollowBannerPr
           }`}>
             <Radio className="w-3.5 h-3.5 text-[#e11d48] animate-pulse" />
             <span className="text-xs font-semibold tracking-[0.25em] text-[#e11d48] uppercase">
-              Stay Synced With One Roof Entertainment
+              FOLLOW ONE ROOF ENTERTAINMENT
             </span>
           </div>
 
           <h2 className={`font-heading font-extrabold text-3xl sm:text-5xl md:text-6xl uppercase tracking-tight max-w-3xl mx-auto leading-tight transition-colors ${
             isDark ? "text-white" : "text-[#09090B]"
           }`}>
-            Immerse In Our Broadcasts
+            NEVER MISS A NEW RELEASE
           </h2>
 
           <p className={`mt-4 text-sm sm:text-base max-w-xl mx-auto font-light transition-colors ${
-            isDark ? "text-zinc-600" : "text-zinc-600"
+            isDark ? "text-zinc-400" : "text-zinc-600"
           }`}>
-            Follow our channels for secret listening sessions, behind-the-scenes recording footage, and priority vinyl drop notices.
+            New movies, comedy clips, songs and behind-the-scenes videos every week. Follow us and you&apos;ll hear about them first.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
@@ -71,7 +71,7 @@ export default function SocialFollowBanner({ socialLinks }: SocialFollowBannerPr
                 }`}
               >
                 <YoutubeIcon className="w-4 h-4 text-[#e11d48]" />
-                <span>YouTube Showreels</span>
+                <span>YouTube Channel</span>
                 <ArrowUpRight className="w-4 h-4 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-[#e11d48]" />
               </a>
             )}
@@ -88,7 +88,7 @@ export default function SocialFollowBanner({ socialLinks }: SocialFollowBannerPr
                 }`}
               >
                 <FacebookIcon className="w-4 h-4 text-[#e11d48]" />
-                <span>Community Facebook</span>
+                <span>Facebook</span>
                 <ArrowUpRight className="w-4 h-4 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-[#e11d48]" />
               </a>
             )}

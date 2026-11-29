@@ -3,9 +3,9 @@ import GalleryPageView from "@/components/site/GalleryPageView";
 import { getGalleryCategories, getGalleryItems } from "@/lib/supabase/service";
 
 export const metadata = {
-  title: "Gallery | One Roof Entertainment — Visual Archive",
+  title: "Behind the Scenes – One Roof Entertainment",
   description:
-    "Visual archive of live tours, recording sessions, orchestral tracking, and documentary stills.",
+    "Photos from our shoots, recording sessions, launches and poster designs.",
 };
 
 async function GalleryDataFetcher() {

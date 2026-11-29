@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { MovieItem } from "@music-label/shared";
 import {
   Film,
@@ -64,7 +64,12 @@ export default function AdminMoviesPage() {
     order: 0,
   });
 
-  const fetchMovies = async () => {
+  const showNotification = (msg: string) => {
+    setNotification(msg);
+    setTimeout(() => setNotification(null), 3500);
+  };
+
+  const fetchMovies = useCallback(async () => {
     try {
       setLoading(true);
       const res = await fetch("/api/admin/movies");
@@ -77,21 +82,16 @@ export default function AdminMoviesPage() {
       } else {
         showNotification(json.error || "Failed to load movies");
       }
-    } catch (err) {
+    } catch {
       // quiet
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchMovies();
-  }, []);
-
-  const showNotification = (msg: string) => {
-    setNotification(msg);
-    setTimeout(() => setNotification(null), 3500);
-  };
+  }, [fetchMovies]);
 
   const handleOpenAddModal = () => {
     setEditingMovie(null);
@@ -315,8 +315,9 @@ export default function AdminMoviesPage() {
       } else {
         alert(json.error || "Failed to delete movie from database");
       }
-    } catch (err: any) {
-      alert("Failed to delete movie: " + (err?.message || "Network error"));
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Network error";
+      alert("Failed to delete movie: " + msg);
     }
   };
 

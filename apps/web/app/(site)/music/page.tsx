@@ -4,9 +4,9 @@ import MusicClient from "@/components/site/MusicClient";
 import { getMusicItems } from "@/lib/supabase/service";
 
 export const metadata = {
-  title: "Music & Discography | One Roof Entertainment",
+  title: "Tamil Songs: Devotional & Independent – One Roof",
   description:
-    "Listen to master analog cuts, high-resolution electronic releases, and orchestral compositions from One Roof artists.",
+    "Devotional, motivational and independent Tamil songs, on Spotify, JioSaavn, YouTube Music and more.",
 };
 
 function MusicPageSkeleton() {

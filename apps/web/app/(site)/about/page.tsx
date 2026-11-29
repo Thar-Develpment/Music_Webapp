@@ -8,9 +8,9 @@ import {
 import { AboutPageContent } from "@music-label/shared";
 
 export const metadata = {
-  title: "About Us | One Roof Entertainment — Acoustic Architecture",
+  title: "About Us – One Roof Entertainment",
   description:
-    "The story, artistic philosophy, architectural acoustic sanctuary, and vision behind One Roof Entertainment.",
+    "The story and team behind One Roof Entertainment, an independent Tamil label and entertainment company.",
 };
 
 async function AboutDataFetcher() {

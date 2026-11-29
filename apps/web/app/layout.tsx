@@ -19,19 +19,19 @@ const trench = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "ONE ROOF ENTERTAINMENT — Avant-Garde Music & Film Label",
-    template: "%s | ONE ROOF ENTERTAINMENT",
+    default: "One Roof Entertainment – Tamil Movies, Music & Distribution",
+    template: "%s",
   },
   description:
-    "An avant-garde collective of boundary-defying producers, rock icons, and visionary recording artists. Archival records, live tours, and documentary productions.",
+    "Tamil movies, devotional and independent songs, music distribution and YouTube copyright help, all from one team.",
   keywords: [
-    "one roof entertainment",
-    "music label",
-    "entertainment production",
-    "electronic music",
-    "film scores",
-    "audiophile vinyl",
-    "documentary production",
+    "One Roof Entertainment",
+    "Tamil movies",
+    "Tamil music",
+    "devotional songs",
+    "independent music label",
+    "music distribution",
+    "YouTube copyright protection",
   ],
 };
 

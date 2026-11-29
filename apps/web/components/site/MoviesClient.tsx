@@ -83,16 +83,15 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
         <div className="max-w-7xl mx-auto relative z-10 flex flex-col items-center text-center">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full border border-[#e11d48]/40 bg-[#e11d48]/10 text-[#e11d48] text-xs font-bold tracking-[0.2em] uppercase mb-6 shadow-sm">
             <Clapperboard className="w-3.5 h-3.5" />
-            <span>Cinematic Noir Visual Archive</span>
+            <span>WATCH ON ONE ROOF</span>
           </div>
 
           <h1 className="font-heading font-extrabold text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight text-[var(--foreground)] max-w-4xl">
-            FEATURE FILMS &amp; CINEMA
+            TAMIL MOVIES &amp; COMEDY
           </h1>
 
           <p className="mt-6 text-sm sm:text-base max-w-2xl text-zinc-600 font-light leading-relaxed">
-            Immersion into feature-length documentaries, 4K concert films, and avant-garde visual
-            narratives. Click any production to inspect full credits, synopsis, and stream presentation.
+            New Tamil movies, full-length comedies and dubbed favourites, free to watch on our YouTube channel. Tap any film for the story, the cast and a link to watch.
           </p>
         </div>
       </section>
@@ -102,10 +101,10 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
         <div className="flex items-center justify-between mb-8 border-b border-[var(--subtle-border)] pb-4">
           <div>
             <h2 className="font-heading font-extrabold text-2xl uppercase tracking-wider text-[var(--foreground)]">
-              Complete Film Catalog
+              ALL MOVIES
             </h2>
             <p className="text-xs text-zinc-600 mt-1">
-              Showing {movies.length} cinematic productions
+              Showing {movies.length} movies
             </p>
           </div>
         </div>
@@ -186,11 +185,11 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
                   {/* Card Action Footer */}
                   <div className="px-6 pb-6 pt-3 border-t border-[var(--subtle-border)] flex items-center justify-between text-xs">
                     <span className="text-[#e11d48] font-bold tracking-wider uppercase flex items-center space-x-1 group-hover:underline">
-                      <span>View Details &amp; Stream</span>
+                      <span>WATCH NOW</span>
                       <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                     </span>
 
-                    <span className="text-zinc-500 text-[11px]">4K Master</span>
+                    <span className="text-zinc-500 text-[11px]">Tamil Cinema</span>
                   </div>
                 </div>
               );
@@ -350,35 +349,20 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
                     isDark ? "border-white/10" : "border-black/10"
                   }`}
                 >
-                  {!isPlayingTrailer && (
-                    <button
-                      type="button"
-                      onClick={() => setIsPlayingTrailer(true)}
-                      className="px-6 py-3 rounded-full bg-[#e11d48] hover:bg-[#D81A26] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#e11d48]/30 transition-all flex items-center space-x-2 cursor-pointer hover:scale-105"
-                    >
-                      <Play className="w-3.5 h-3.5 fill-white" />
-                      <span>Stream Trailer</span>
-                    </button>
-                  )}
-
                   <a
                     href={selectedMovie.youtubeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`px-5 py-3 rounded-full border text-xs font-bold uppercase tracking-wider transition-all flex items-center space-x-2 ${
-                      isDark
-                        ? "border-white/15 bg-white/5 text-zinc-200 hover:text-white hover:border-[#e11d48]/50"
-                        : "border-black/15 bg-black/5 text-zinc-800 hover:text-black hover:border-[#e11d48]/50"
-                    }`}
+                    className="px-6 py-3 rounded-full bg-[#e11d48] hover:bg-[#D81A26] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#e11d48]/30 transition-all flex items-center space-x-2 cursor-pointer hover:scale-105"
                   >
-                    <span>Open in YouTube</span>
+                    <span>WATCH FULL MOVIE ON YOUTUBE</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
 
                   <button
                     type="button"
                     onClick={handleClosePanel}
-                    className="px-5 py-3 rounded-full border border-white/15 text-xs font-bold uppercase tracking-wider text-zinc-600 hover:text-white transition-colors cursor-pointer"
+                    className="px-5 py-3 rounded-full border border-white/15 text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-colors cursor-pointer"
                   >
                     Close
                   </button>
@@ -453,6 +437,32 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
           </div>
         </div>
       )}
+
+      {/* 4. Bottom Strip: Made a Tamil Film? */}
+      <section className="max-w-7xl mx-auto px-6 lg:px-12 mt-20">
+        <div className={`p-8 sm:p-12 rounded-3xl border shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 transition-colors ${
+          isDark ? "bg-[#121217] border-white/10" : "bg-white border-black/10"
+        }`}>
+          <div className="max-w-2xl text-center md:text-left">
+            <h3 className={`font-heading font-extrabold text-2xl sm:text-3xl uppercase tracking-tight ${
+              isDark ? "text-white" : "text-[#09090B]"
+            }`}>
+              MADE A TAMIL FILM?
+            </h3>
+            <p className={`mt-2 text-sm sm:text-base font-light leading-relaxed ${
+              isDark ? "text-zinc-400" : "text-zinc-600"
+            }`}>
+              We release finished features, short films and documentaries on our channel, cut the trailer, design the poster and protect it from illegal uploads.
+            </p>
+          </div>
+          <a
+            href="/contact"
+            className="shrink-0 px-8 py-4 rounded-full bg-[#e11d48] hover:bg-[#D81A26] text-white font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-xl shadow-[#e11d48]/20 transition-all hover:scale-105"
+          >
+            SEND US YOUR FILM
+          </a>
+        </div>
+      </section>
     </div>
   );
 }

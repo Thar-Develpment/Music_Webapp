@@ -49,7 +49,7 @@ export default function AboutView({
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-[#e11d48]" />
                 <span className="text-xs font-bold tracking-[0.25em] uppercase">
-                  Archival Identity
+                  OUR STORY
                 </span>
               </div>
               <h2
@@ -79,7 +79,7 @@ export default function AboutView({
                       isDark ? "text-white" : "text-zinc-900"
                     }`}
                   >
-                    Our Unwavering Mission
+                    OUR MISSION
                   </h3>
                 </div>
                 <p
@@ -102,7 +102,7 @@ export default function AboutView({
                 }`}
               >
                 <Disc3 className="w-5 h-5 text-[#e11d48] animate-[spin_8s_linear_infinite]" />
-                <span>Executive Custodians</span>
+                <span>OUR TEAM</span>
               </h3>
 
               <div className="space-y-4">
@@ -134,6 +134,11 @@ export default function AboutView({
                         <p className="text-xs font-bold text-[#e11d48] uppercase tracking-wider mt-0.5">
                           {mgr.role}
                         </p>
+                        {mgr.bio && (
+                          <p className={`text-xs mt-1.5 font-light ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                            {mgr.bio}
+                          </p>
+                        )}
                       </div>
                     </div>
                   </GlassTiltCard>
@@ -157,7 +162,7 @@ export default function AboutView({
             >
               <Sliders className="w-3.5 h-3.5 text-[#e11d48]" />
               <span className="text-xs font-bold tracking-[0.25em] uppercase">
-                Behind The Glass
+                BEHIND THE SCENES
               </span>
             </div>
             <h2
@@ -165,7 +170,7 @@ export default function AboutView({
                 isDark ? "text-white" : "text-[#09090B]"
               }`}
             >
-              Sanctuary of Sound & Tape
+              WHERE OUR WORK GETS MADE
             </h2>
           </div>
         </MotionReveal>
@@ -197,6 +202,44 @@ export default function AboutView({
 
       {/* 4. Upcoming Projects */}
       <UpcomingProjects projects={upcomingProjects} />
+
+      {/* 5. Bottom Strip: Want to Work With Us? */}
+      <section className="px-6 lg:px-12 max-w-7xl mx-auto w-full mt-20">
+        <div className={`p-8 sm:p-12 rounded-3xl border shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 transition-colors ${
+          isDark ? "bg-[#121217] border-white/10" : "bg-white border-black/10"
+        }`}>
+          <div className="max-w-2xl text-center md:text-left">
+            <h3 className={`font-heading font-extrabold text-2xl sm:text-3xl uppercase tracking-tight ${
+              isDark ? "text-white" : "text-[#09090B]"
+            }`}>
+              WANT TO WORK WITH US?
+            </h3>
+            <p className={`mt-2 text-sm sm:text-base font-light leading-relaxed ${
+              isDark ? "text-zinc-400" : "text-zinc-600"
+            }`}>
+              Whether you have one song or a finished film, we&apos;d like to hear about it.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href="/contact"
+              className="px-8 py-4 rounded-full bg-[#e11d48] hover:bg-[#D81A26] text-white font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-xl shadow-[#e11d48]/20 transition-all hover:scale-105"
+            >
+              GET IN TOUCH
+            </a>
+            <a
+              href="https://youtube.com/@oneroofentertainment"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`px-8 py-4 rounded-full border text-xs sm:text-sm font-extrabold tracking-wider uppercase transition-all hover:scale-105 ${
+                isDark ? "border-white/20 text-white hover:bg-white/5" : "border-black/20 text-black hover:bg-black/5"
+              }`}
+            >
+              WATCH ON YOUTUBE
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

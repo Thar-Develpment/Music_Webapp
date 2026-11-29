@@ -30,7 +30,7 @@ const navLinks = [
   { name: "Home", href: "/" },
   { name: "Movies", href: "/movies" },
   { name: "Music", href: "/music" },
-  // { name: "Album", href: "/gallery" },
+  { name: "Gallery", href: "/gallery" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
 ];
@@ -38,10 +38,10 @@ const navLinks = [
 export default function Navbar({
   siteName = "ONE ROOF",
   socialLinks = {
-    instagram: "https://instagram.com",
-    youtube: "https://youtube.com",
-    facebook: "https://facebook.com",
-    spotify: "https://spotify.com",
+    instagram: "https://instagram.com/oneroofentertainment",
+    youtube: "https://youtube.com/@oneroofentertainment",
+    facebook: "https://facebook.com/oneroofentertainment",
+    spotify: "https://open.spotify.com",
   },
 }: NavbarProps) {
   const pathname = usePathname();
@@ -112,11 +112,9 @@ export default function Navbar({
             })}
           </nav>
 
-          {/* Right Header Actions: Socials & Admin */}
+          {/* Right Header Actions: Socials */}
           <div className="hidden lg:flex items-center space-x-4">
-            <div className={`flex items-center space-x-2.5 border-r pr-4 ${
-              isDark ? "border-white/10" : "border-black/[0.08]"
-            }`}>
+            <div className="flex items-center space-x-2.5">
               {socialLinks.instagram && (
                 <a
                   href={socialLinks.instagram}
@@ -163,17 +161,6 @@ export default function Navbar({
                 </a>
               )}
             </div>
-
-
-            <Link
-              href="/admin"
-              id="admin-portal-button"
-              className="group flex items-center space-x-2 text-xs font-bold tracking-wider uppercase px-4 py-2 rounded-full bg-[#e11d48] text-white hover:bg-[#D81A26] transition-all duration-200 shadow-md shadow-[#e11d48]/20"
-            >
-              <Lock className="w-3.5 h-3.5 text-white" />
-              <span>Admin Panel</span>
-              <ArrowUpRight className="w-3.5 h-3.5 opacity-80 group-hover:opacity-100 transition-opacity" />
-            </Link>
           </div>
 
           {/* Mobile Right Controls: Menu Button */}
@@ -231,19 +218,10 @@ export default function Navbar({
                 );
               })}
 
-              <div className={`pt-4 border-t flex items-center justify-between ${
+              <div className={`pt-4 border-t flex items-center justify-end ${
                 isDark ? "border-white/10" : "border-black/[0.08]"
               }`}>
-                <Link
-                  href="/admin"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-[#e11d48]"
-                >
-                  <Lock className="w-3.5 h-3.5" />
-                  <span>Access CMS</span>
-                </Link>
-
-                <div className={`flex items-center space-x-3 ${isDark ? "text-zinc-600" : "text-zinc-600"}`}>
+                <div className={`flex items-center space-x-3 ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                   {socialLinks.instagram && (
                     <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer">
                       <InstagramIcon className="w-4 h-4" />

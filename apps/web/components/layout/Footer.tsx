@@ -95,7 +95,7 @@ export default function Footer({ settings }: FooterProps) {
           {/* Col 2: Quick Links (3 cols) */}
           <div className="lg:col-span-3 flex flex-col space-y-4">
             <h4 className="font-heading text-sm font-semibold tracking-[0.15em] text-[#e11d48] uppercase">
-              Navigation
+              EXPLORE
             </h4>
             <ul className="flex flex-col space-y-2.5 text-sm">
               <li>
@@ -105,27 +105,27 @@ export default function Footer({ settings }: FooterProps) {
               </li>
               <li>
                 <Link href="/movies" className={`transition-colors ${isDark ? "hover:text-white" : "hover:text-black"}`}>
-                  Cinema & Feature Films
+                  Movies
                 </Link>
               </li>
               <li>
                 <Link href="/music" className={`transition-colors ${isDark ? "hover:text-white" : "hover:text-black"}`}>
-                  Music & Audio Player
+                  Music
                 </Link>
               </li>
               <li>
                 <Link href="/gallery" className={`transition-colors ${isDark ? "hover:text-white" : "hover:text-black"}`}>
-                  Album Archive & Stills
+                  Gallery
                 </Link>
               </li>
               <li>
                 <Link href="/about" className={`transition-colors ${isDark ? "hover:text-white" : "hover:text-black"}`}>
-                  About the Label
+                  About Us
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className={`transition-colors ${isDark ? "hover:text-white" : "hover:text-black"}`}>
-                  Press & Licensing Enquiries
+                  Contact Us
                 </Link>
               </li>
             </ul>
@@ -134,12 +134,12 @@ export default function Footer({ settings }: FooterProps) {
           {/* Col 3: Contact & Headquarters (4 cols) */}
           <div className="lg:col-span-4 flex flex-col space-y-4">
             <h4 className="font-heading text-sm font-semibold tracking-[0.15em] text-[#e11d48] uppercase">
-              Headquarters
+              REACH US
             </h4>
             <ul className="flex flex-col space-y-3 text-sm">
               <li className="flex items-start space-x-3">
                 <MapPin className="w-4 h-4 text-[#e11d48] shrink-0 mt-0.5" />
-                <span>{settings.address || "180 The Strand, Temple, London WC2R 1EA"}</span>
+                <span>{settings.address || "Tamil Nadu, India"}</span>
               </li>
               <li className="flex items-center space-x-3">
                 <Phone className="w-4 h-4 text-[#e11d48] shrink-0" />
@@ -150,26 +150,16 @@ export default function Footer({ settings }: FooterProps) {
                 <span>{settings.bookingEmail}</span>
               </li>
             </ul>
-
-            <div className="pt-2">
-              <Link
-                href="/admin"
-                className="inline-flex items-center space-x-1.5 text-xs uppercase tracking-wider text-zinc-500 hover:text-[#e11d48] transition-colors"
-              >
-                <span>Client CMS Portal</span>
-                <ArrowUpRight className="w-3 h-3" />
-              </Link>
-            </div>
           </div>
         </div>
 
         {/* Bottom Credits & Copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 space-y-4 sm:space-y-0">
-          <p>© {currentYear} {settings.siteName}. All rights reserved.</p>
+          <p>© {currentYear} {settings.siteName}. All rights reserved. Please don&apos;t re-upload our songs or videos without permission.</p>
           <div className="flex items-center space-x-6">
-            <span>Spatial Audio 9.1.6</span>
-            <span>45 RPM Audiophile Press</span>
-            <span>Dolby Vision Master</span>
+            <span>Tamil Movies</span>
+            <span>Music Distribution</span>
+            <span>Copyright Protection</span>
           </div>
         </div>
       </div>

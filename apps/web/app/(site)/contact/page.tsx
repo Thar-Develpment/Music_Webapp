@@ -4,9 +4,9 @@ import { getSettings, getPageContent } from "@/lib/supabase/service";
 import { ContactPageContent } from "@music-label/shared";
 
 export const metadata = {
-  title: "Contact & Bookings | One Roof Entertainment",
+  title: "Contact Us – One Roof Entertainment",
   description:
-    "Direct booking, sync licensing, and press management enquiries for One Roof Entertainment.",
+    "Talk to us about releasing a song, a film, copyright help or a brand collaboration.",
 };
 
 async function ContactDataFetcher() {

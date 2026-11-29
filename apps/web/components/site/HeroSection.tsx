@@ -65,10 +65,10 @@ export default function HeroSection({ content }: HeroSectionProps) {
           </div>
           <div>
             <span className="text-[10px] font-bold tracking-widest text-[#224690] uppercase block">
-              Spatial Mastering
+              TAMIL ENTERTAINMENT
             </span>
             <span className={`text-xs font-bold ${isDark ? "text-white" : "text-zinc-900"}`}>
-              Dolby Atmos 9.1.6
+              Movies, Music, YouTube
             </span>
           </div>
         </div>
@@ -83,10 +83,10 @@ export default function HeroSection({ content }: HeroSectionProps) {
           </div>
           <div>
             <span className="text-[10px] font-bold tracking-widest text-[#ea580c] uppercase block">
-              One Roof Productions
+              ONE ROOF PRODUCTIONS
             </span>
             <span className={`text-xs font-bold ${isDark ? "text-white" : "text-zinc-900"}`}>
-              180g Marbled Vinyl
+              Independent Music Label
             </span>
           </div>
         </div>

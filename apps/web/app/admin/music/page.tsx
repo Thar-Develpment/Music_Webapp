@@ -41,12 +41,12 @@ export default function AdminMusicPage() {
   // Form State
   const [formData, setFormData] = useState({
     title: "",
-    artist: "Aethelgard",
+    artist: "One Roof Originals",
     description: "",
     thumbnailUrl: "",
     audioUrl: "",
     duration: "3:45",
-    genre: "Electronic / Orchestral",
+    genre: "Devotional / Tamil Melody",
     year: "2026",
     spotifyUrl: "",
     soundcloudUrl: "",
@@ -107,12 +107,12 @@ export default function AdminMusicPage() {
     setEditingMusic(null);
     setFormData({
       title: "",
-      artist: "Aethelgard",
+      artist: "One Roof Originals",
       description: "",
       thumbnailUrl: "",
       audioUrl: "",
       duration: "3:45",
-      genre: "Electronic / Orchestral",
+      genre: "Devotional / Tamil Melody",
       year: "2026",
       spotifyUrl: "",
       soundcloudUrl: "",
@@ -242,14 +242,14 @@ export default function AdminMusicPage() {
       const method = isEditing ? "PUT" : "POST";
 
       const resolvedTitle = formData.title.trim();
-      const resolvedArtist = formData.artist?.trim() || "Aethelgard";
+      const resolvedArtist = formData.artist?.trim() || "One Roof Originals";
       const resolvedDescription =
         formData.description?.trim() ||
         `${resolvedTitle} — Master studio audio recording released by ${resolvedArtist}.`;
       const resolvedThumbnail =
         formData.thumbnailUrl?.trim() || "/logo-icon.png";
       const resolvedDuration = formData.duration?.trim() || "3:45";
-      const resolvedGenre = formData.genre?.trim() || "Electronic / Orchestral";
+      const resolvedGenre = formData.genre?.trim() || "Devotional / Tamil Melody";
       const resolvedYear = formData.year?.trim() || new Date().getFullYear().toString();
 
       const payload = {
@@ -523,7 +523,7 @@ export default function AdminMusicPage() {
                       required
                       value={formData.title}
                       onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                      placeholder="e.g. Obsidian Horizon"
+                      placeholder="e.g. Murugan Thiruvarul"
                       className="w-full px-4 py-2.5 rounded-xl border border-[var(--subtle-border)] bg-[var(--background)] text-sm text-[var(--foreground)] focus:outline-none focus:border-[#e11d48] focus:ring-1 focus:ring-[#e11d48] transition-all"
                     />
                   </div>
@@ -537,7 +537,7 @@ export default function AdminMusicPage() {
                       required
                       value={formData.artist}
                       onChange={(e) => setFormData({ ...formData, artist: e.target.value })}
-                      placeholder="e.g. Aethelgard"
+                      placeholder="e.g. One Roof Originals"
                       className="w-full px-4 py-2.5 rounded-xl border border-[var(--subtle-border)] bg-[var(--background)] text-sm text-[var(--foreground)] focus:outline-none focus:border-[#e11d48] focus:ring-1 focus:ring-[#e11d48] transition-all"
                     />
                   </div>

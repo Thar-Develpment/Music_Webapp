@@ -190,16 +190,15 @@ export default function MusicClient({ tracks }: MusicClientProps) {
         <div className="max-w-7xl mx-auto relative z-10 flex flex-col items-center text-center">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full border border-[#e11d48]/40 bg-[#e11d48]/10 text-[#e11d48] text-xs font-bold tracking-[0.2em] uppercase mb-6 shadow-sm">
             <Radio className="w-3.5 h-3.5 animate-pulse" />
-            <span>Sonic Vinyl &amp; Audio Archive</span>
+            <span>LISTEN ON ONE ROOF</span>
           </div>
 
           <h1 className="font-heading font-extrabold text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight text-[var(--foreground)] max-w-4xl">
-            DISCOGRAPHY &amp; MASTER TRACKS
+            OUR SONGS
           </h1>
 
           <p className="mt-6 text-sm sm:text-base max-w-2xl text-zinc-600 font-light leading-relaxed">
-            Direct analog cuts, lossless digital masters, and orchestral sessions. Click any track
-            to open its dedicated studio audition deck, acoustic details, and streaming hubs.
+            Devotional, motivational and independent Tamil songs from our label. Tap any song to play it here, read the credits and open it on your favourite music app.
           </p>
 
           {/* Genre Filters */}
@@ -230,10 +229,10 @@ export default function MusicClient({ tracks }: MusicClientProps) {
         <div className="flex items-center justify-between mb-8 border-b border-[var(--subtle-border)] pb-4">
           <div>
             <h2 className="font-heading font-extrabold text-2xl uppercase tracking-wider text-[var(--foreground)]">
-              {activeGenre === "All" ? "Master Audio Catalog" : `${activeGenre} Tracks`}
+              ALL SONGS
             </h2>
             <p className="text-xs text-zinc-600 mt-1">
-              Showing {filteredTracks.length} of {tracks.length} master recordings
+              Showing {filteredTracks.length} of {tracks.length} songs
             </p>
           </div>
         </div>
@@ -262,15 +261,15 @@ export default function MusicClient({ tracks }: MusicClientProps) {
                 <thead>
                   <tr className="border-b border-[var(--subtle-border)] text-zinc-600">
                     <th className="py-4 pl-6 pr-3 font-semibold uppercase tracking-wider w-12">#</th>
-                    <th className="py-4 px-4 font-semibold uppercase tracking-wider">Track &amp; Artist</th>
+                    <th className="py-4 px-4 font-semibold uppercase tracking-wider">Song &amp; Singer</th>
                     <th className="py-4 px-4 font-semibold uppercase tracking-wider hidden sm:table-cell">
                       Genre
                     </th>
                     <th className="py-4 px-4 font-semibold uppercase tracking-wider hidden md:table-cell">
-                      Release Year
+                      Year
                     </th>
-                    <th className="py-4 px-4 font-semibold uppercase tracking-wider text-right">Duration</th>
-                    <th className="py-4 pr-6 pl-4 font-semibold uppercase tracking-wider text-right">Audition</th>
+                    <th className="py-4 px-4 font-semibold uppercase tracking-wider text-right">Length</th>
+                    <th className="py-4 pr-6 pl-4 font-semibold uppercase tracking-wider text-right">Listen</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--subtle-border)]">
@@ -358,7 +357,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
                         {/* Open Details Action */}
                         <td className="py-4 pr-6 pl-4 text-right whitespace-nowrap">
                           <span className="text-xs font-bold text-[#e11d48] uppercase tracking-wider inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                            <span>Open Details</span>
+                            <span>PLAY</span>
                             <ChevronRight className="w-3.5 h-3.5" />
                           </span>
                         </td>
@@ -638,6 +637,31 @@ export default function MusicClient({ tracks }: MusicClientProps) {
           </div>
         </div>
       )}
+      {/* 4. Bottom Strip: Have a Song Ready? */}
+      <section className="max-w-7xl mx-auto px-6 lg:px-12 mt-20">
+        <div className={`p-8 sm:p-12 rounded-3xl border shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 transition-colors ${
+          isDark ? "bg-[#121217] border-white/10" : "bg-white border-black/10"
+        }`}>
+          <div className="max-w-2xl text-center md:text-left">
+            <h3 className={`font-heading font-extrabold text-2xl sm:text-3xl uppercase tracking-tight ${
+              isDark ? "text-white" : "text-[#09090B]"
+            }`}>
+              HAVE A SONG READY?
+            </h3>
+            <p className={`mt-2 text-sm sm:text-base font-light leading-relaxed ${
+              isDark ? "text-zinc-400" : "text-zinc-600"
+            }`}>
+              We put it on every major music app, protect it from re-uploads and give it a proper launch on our channel. Devotional singers and new artists are welcome.
+            </p>
+          </div>
+          <a
+            href="/contact"
+            className="shrink-0 px-8 py-4 rounded-full bg-[#e11d48] hover:bg-[#D81A26] text-white font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-xl shadow-[#e11d48]/20 transition-all hover:scale-105"
+          >
+            RELEASE YOUR SONG WITH US
+          </a>
+        </div>
+      </section>
     </div>
   );
 }

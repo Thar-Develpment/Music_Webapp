@@ -61,13 +61,13 @@ export default function VinylShowcaseSection({ tracks = initialTracks }: VinylSh
             <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glass-frosted border border-[#e11d48]/40 shadow-sm mb-4">
               <Radio className="w-3.5 h-3.5 text-[#e11d48] animate-pulse" />
               <span className="text-xs font-bold tracking-[0.25em] text-[#e11d48] uppercase">
-                Turntable Master Console
+                LATEST RELEASE
               </span>
             </div>
             <h2 className={`font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight ${
               isDark ? "text-white" : "text-[#09090B]"
             }`}>
-              Vinylist Direct Master
+              FRESH FROM ONE ROOF
             </h2>
           </MotionReveal>
         </div>
@@ -86,11 +86,11 @@ export default function VinylShowcaseSection({ tracks = initialTracks }: VinylSh
             <div className={`lg:col-span-6 p-8 sm:p-12 z-10 flex flex-col justify-between relative transition-colors duration-300 ${
               isDark ? "bg-[#0B0B0E]" : "bg-white"
             }`}>
-              {/* Subtle Watermark 'A side' */}
-              <div className={`absolute top-12 left-10 text-[100px] sm:text-[140px] font-extrabold leading-none pointer-events-none font-heading select-none ${
+              {/* Subtle Watermark 'Now Playing' */}
+              <div className={`absolute top-12 left-10 text-[60px] sm:text-[90px] font-extrabold leading-none pointer-events-none font-heading select-none ${
                 isDark ? "text-white/[0.03]" : "text-black/[0.03]"
               }`}>
-                A side
+                Now Playing
               </div>
 
               <div>
@@ -113,20 +113,20 @@ export default function VinylShowcaseSection({ tracks = initialTracks }: VinylSh
                         <span className={`text-sm font-bold tracking-wide ${
                           isDark ? "text-white" : "text-zinc-900"
                         }`}>
-                          One Roof Pressing #46
+                          One Roof Originals
                         </span>
                         <span className="text-[10px] font-extrabold bg-[#e11d48] text-white px-1.5 py-0.5 rounded uppercase">
-                          PRO
+                          NEW
                         </span>
                       </div>
-                      <span className="text-[11px] text-zinc-600 uppercase tracking-widest font-semibold block">
-                        Collector Archival Cut • Direct Master
+                      <span className="text-[11px] text-zinc-500 uppercase tracking-widest font-semibold block">
+                        Now Playing • One Roof Original
                       </span>
                     </div>
                   </div>
 
                   <span className="text-xs uppercase font-bold tracking-widest text-[#e11d48]">
-                    stereo master
+                    ONE ROOF ORIGINAL
                   </span>
                 </div>
 
@@ -135,7 +135,7 @@ export default function VinylShowcaseSection({ tracks = initialTracks }: VinylSh
                   <span className={`font-heading font-extrabold text-2xl sm:text-3xl tracking-tight ${
                     isDark ? "text-white" : "text-zinc-900"
                   }`}>
-                    A side
+                    Now Playing
                   </span>
                   <span className="w-2 h-2 rounded-full bg-[#e11d48] animate-ping" />
                 </div>
@@ -223,12 +223,12 @@ export default function VinylShowcaseSection({ tracks = initialTracks }: VinylSh
 
               {/* Bottom Vinylist Status */}
               <div className={`mt-8 pt-4 border-t flex items-center justify-between text-xs ${
-                isDark ? "border-white/10 text-zinc-600" : "border-black/[0.08] text-zinc-500"
+                isDark ? "border-white/10 text-zinc-400" : "border-black/[0.08] text-zinc-500"
               }`}>
                 <span className="uppercase tracking-widest font-bold">
-                  45 RPM • 180g Audiophile Press
+                  OUT NOW ON ALL MUSIC APPS
                 </span>
-                <span className="text-[#e11d48] font-bold">Master Fidelity 96kHz/24bit</span>
+                <span className="text-[#e11d48] font-bold">Spotify • JioSaavn • YouTube Music</span>
               </div>
             </div>
 
@@ -299,10 +299,10 @@ export default function VinylShowcaseSection({ tracks = initialTracks }: VinylSh
                 {/* Info Text */}
                 <div className="mt-4 max-w-md">
                   <span className="text-xs uppercase font-bold tracking-wider text-white/90 block mb-1">
-                    Acoustic Details
+                    ABOUT THIS SONG
                   </span>
                   <p className="text-xs sm:text-sm text-white/85 font-light leading-relaxed">
-                    {activeTrack?.description || "Crafted from original analog master reels, pressed on 180g virgin marbled vinyl at 45 RPM with custom Neve desk EQ for maximum dynamic presence."}
+                    {activeTrack?.description || "A Murugan devotional song for Thaipusam, sung with live nadaswaram and thavil."}
                   </p>
                 </div>
 
@@ -313,14 +313,14 @@ export default function VinylShowcaseSection({ tracks = initialTracks }: VinylSh
                     className="px-8 py-3.5 rounded-full bg-white text-[#0A0A0C] font-extrabold text-xs uppercase tracking-wider shadow-2xl hover:bg-zinc-100 hover:scale-105 active:scale-95 transition-all cursor-pointer flex items-center space-x-2"
                   >
                     <Disc3 className="w-4 h-4 text-[#e11d48]" />
-                    <span>Explore Discography</span>
+                    <span>LISTEN TO ALL SONGS</span>
                   </Link>
 
                   <Link
                     href="/gallery"
                     className="px-6 py-3.5 rounded-full border border-white/40 text-white font-bold text-xs uppercase tracking-wider hover:bg-white/10 transition-all cursor-pointer flex items-center space-x-1.5"
                   >
-                    <span>See Artwork</span>
+                    <span>SEE THE POSTER</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
@@ -328,8 +328,8 @@ export default function VinylShowcaseSection({ tracks = initialTracks }: VinylSh
 
               {/* Right Side Bottom Status */}
               <div className="relative z-10 mt-8 pt-4 border-t border-white/20 flex items-center justify-between text-xs text-white/80 lg:pl-12">
-                <span>Edition #46 • Limited Run</span>
-                <span>Worldwide Sync Cleared</span>
+                <span>Tamil • Independent</span>
+                <span>Copyright Protected</span>
               </div>
             </div>
 

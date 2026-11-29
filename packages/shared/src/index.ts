@@ -79,6 +79,7 @@ export const ManagerSchema = z.object({
   name: z.string().min(1, "Manager name is required"),
   role: z.string().min(1, "Role is required"),
   photoUrl: z.string().min(1, "Photo URL is required"),
+  bio: z.string().optional(),
   order: z.number().default(0),
 });
 export type Manager = z.infer<typeof ManagerSchema>;
@@ -179,10 +180,10 @@ export type ContactPageContent = z.infer<typeof ContactPageContentSchema>;
 // 8. Enquiries Schema (Contact Form)
 // ==========================================
 export const EnquirySubmissionSchema = z.object({
-  firstName: z.string().min(1, "First name is required").max(60, "First name too long"),
+  firstName: z.string().min(1, "Name is required").max(60, "Name too long"),
   email: z.string().email("Valid email is required"),
   phone: z.string().min(5, "Valid phone number is required").max(25, "Phone number too long"),
-  message: z.string().min(5, "Message must be at least 5 characters").max(180, "Message cannot exceed 180 characters"),
+  message: z.string().min(5, "Message must be at least 5 characters").max(500, "Message cannot exceed 500 characters"),
 });
 export type EnquirySubmission = z.infer<typeof EnquirySubmissionSchema>;
 export const contactFormSchema = EnquirySubmissionSchema;

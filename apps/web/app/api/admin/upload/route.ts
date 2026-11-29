@@ -103,7 +103,7 @@ export async function POST(request: Request) {
         size: file.size,
         type: file.type,
       });
-    } catch (fsErr: any) {
+    } catch (fsErr: unknown) {
       console.error("Local disk upload failed:", fsErr);
       return NextResponse.json(
         {
@@ -114,10 +114,11 @@ export async function POST(request: Request) {
         { status: 500 }
       );
     }
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : "File upload failed";
     console.error("Upload error:", error);
     return NextResponse.json(
-      { success: false, error: error?.message || "File upload failed" },
+      { success: false, error: msg },
       { status: 500 }
     );
   }

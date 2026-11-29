@@ -37,6 +37,10 @@ export default function TestimonialSlider({
     onSelect();
   }, [emblaApi, onSelect]);
 
+  if (!testimonials || testimonials.length === 0) {
+    return null;
+  }
+
   return (
     <section className={`py-20 border-t relative overflow-hidden transition-colors duration-300 ${
       isDark ? "bg-[#08080A] border-white/10" : "bg-[#FAFAFC] border-black/[0.08]"
@@ -50,14 +54,14 @@ export default function TestimonialSlider({
             <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glass-frosted border border-[#e11d48]/40 shadow-sm mb-5">
               <Quote className="w-3.5 h-3.5 text-[#e11d48]" />
               <span className="text-xs font-bold tracking-[0.25em] text-[#e11d48] uppercase">
-                Industry Critical Acclaim
+                KIND WORDS
               </span>
             </div>
 
             <h2 className={`font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight transition-colors ${
               isDark ? "text-white" : "text-[#09090B]"
             }`}>
-              Praise From The Vanguard
+              WHAT ARTISTS SAY ABOUT US
             </h2>
           </MotionReveal>
         </div>

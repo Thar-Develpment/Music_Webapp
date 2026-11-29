@@ -34,7 +34,7 @@ export default function GalleryPageView({ categories, items }: GalleryPageViewPr
             >
               <Camera className="w-3.5 h-3.5 text-[#E51E2B]" />
               <span className="text-xs font-semibold tracking-[0.25em] uppercase">
-                Visual Archive
+                GALLERY
               </span>
             </div>
 
@@ -43,16 +43,15 @@ export default function GalleryPageView({ categories, items }: GalleryPageViewPr
                 isDark ? "text-white" : "text-[#09090B]"
               }`}
             >
-              Collections & Events
+              BEHIND THE SCENES
             </h1>
 
             <p
               className={`mt-4 text-sm sm:text-base font-light ${
-                isDark ? "text-zinc-600" : "text-zinc-600"
+                isDark ? "text-zinc-400" : "text-zinc-600"
               }`}
             >
-              An intimate photographic look inside recording consoles, worldwide arena stages, and
-              cinematic film sets.
+              Shoots, recording sessions, launches and the posters we design. A look at the work that happens before you press play.
             </p>
           </MotionReveal>
         </div>
@@ -74,17 +73,23 @@ export default function GalleryPageView({ categories, items }: GalleryPageViewPr
               isDark ? "text-white" : "text-[#09090B]"
             }`}
           >
-            Archival Photography & Press Access
+            PHOTOS FOR PRESS AND PARTNERS
           </h3>
           <p
             className={`mt-4 text-sm sm:text-base font-light leading-relaxed ${
               isDark ? "text-zinc-300" : "text-zinc-600"
             }`}
           >
-            All imagery captured on 35mm film, medium format analog cameras, and Arri Alexa cinema
-            systems during live performances and studio tracking. High-resolution press kits and
-            editorial licensing packages are available through our media relations office.
+            Need high-resolution photos, posters or logos for an article or promotion? Write to us and we&apos;ll send them over, usually within a day.
           </p>
+          <div className="mt-8">
+            <a
+              href="/contact"
+              className="inline-flex items-center space-x-2 px-8 py-3.5 rounded-full bg-[#E51E2B] hover:bg-[#D81A26] text-white text-xs font-bold uppercase tracking-wider transition-all hover:scale-105 shadow-lg shadow-[#E51E2B]/20"
+            >
+              REQUEST PHOTOS
+            </a>
+          </div>
         </div>
       </div>
     </div>

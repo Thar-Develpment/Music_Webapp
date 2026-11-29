@@ -36,7 +36,7 @@ export default function ContactPageView({ settings, content }: ContactPageViewPr
             >
               <Headphones className="w-3.5 h-3.5 text-[#e11d48]" />
               <span className="text-xs font-semibold tracking-[0.25em] uppercase">
-                Direct Communications
+                CONTACT US
               </span>
             </div>
 
@@ -45,19 +45,19 @@ export default function ContactPageView({ settings, content }: ContactPageViewPr
                 isDark ? "text-white" : "text-[#09090B]"
               }`}
             >
-              {content.headline}
+              LET&apos;S WORK TOGETHER
             </h1>
 
             <p className="mt-4 text-xs sm:text-sm font-semibold tracking-[0.2em] text-[#e11d48] uppercase">
-              {content.subheadline}
+              MUSIC RELEASES, MOVIES, COPYRIGHT &amp; BRAND ENQUIRIES
             </p>
 
             <p
               className={`mt-4 text-sm sm:text-base font-light max-w-xl mx-auto ${
-                isDark ? "text-zinc-600" : "text-zinc-600"
+                isDark ? "text-zinc-400" : "text-zinc-600"
               }`}
             >
-              {content.instructions}
+              Want to release a song, put out a film, sort out a copyright claim or work with us on a brand video? Call, WhatsApp or fill in the form. A real person replies within 24 hours.
             </p>
           </MotionReveal>
         </div>
@@ -81,7 +81,7 @@ export default function ContactPageView({ settings, content }: ContactPageViewPr
                       : "text-zinc-900 border-black/10"
                   }`}
                 >
-                  Label Headquarters
+                  REACH US DIRECTLY
                 </h3>
 
                 <div className="space-y-6 text-sm mt-6">
@@ -92,10 +92,10 @@ export default function ContactPageView({ settings, content }: ContactPageViewPr
                     <div>
                       <p
                         className={`text-xs uppercase tracking-wider font-bold ${
-                          isDark ? "text-zinc-600" : "text-zinc-500"
+                          isDark ? "text-zinc-400" : "text-zinc-500"
                         }`}
                       >
-                        Booking & Licensing
+                        EMAIL
                       </p>
                       <a
                         href={`mailto:${settings.bookingEmail}`}
@@ -117,10 +117,10 @@ export default function ContactPageView({ settings, content }: ContactPageViewPr
                     <div>
                       <p
                         className={`text-xs uppercase tracking-wider font-bold ${
-                          isDark ? "text-zinc-600" : "text-zinc-500"
+                          isDark ? "text-zinc-400" : "text-zinc-500"
                         }`}
                       >
-                        Direct Phone
+                        PHONE / WHATSAPP
                       </p>
                       <a
                         href={`tel:${settings.bookingPhone}`}
@@ -143,10 +143,10 @@ export default function ContactPageView({ settings, content }: ContactPageViewPr
                       <div>
                         <p
                           className={`text-xs uppercase tracking-wider font-bold ${
-                            isDark ? "text-zinc-600" : "text-zinc-500"
+                            isDark ? "text-zinc-400" : "text-zinc-500"
                           }`}
                         >
-                          Studio Sanctuary
+                          OFFICE
                         </p>
                         <p
                           className={`leading-relaxed font-light text-base ${
@@ -158,6 +158,28 @@ export default function ContactPageView({ settings, content }: ContactPageViewPr
                       </div>
                     </div>
                   )}
+
+                  <div className="flex items-start space-x-4">
+                    <div className="w-10 h-10 rounded-xl bg-red-500/10 border border-[#e11d48]/30 flex items-center justify-center text-[#e11d48] shrink-0 mt-0.5 shadow-sm">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#e11d48]" />
+                    </div>
+                    <div>
+                      <p
+                        className={`text-xs uppercase tracking-wider font-bold ${
+                          isDark ? "text-zinc-400" : "text-zinc-500"
+                        }`}
+                      >
+                        HOURS
+                      </p>
+                      <p
+                        className={`leading-relaxed font-light text-base ${
+                          isDark ? "text-zinc-300" : "text-zinc-700"
+                        }`}
+                      >
+                        Monday to Saturday, 10 am to 7 pm IST
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </GlassTiltCard>
             </MotionReveal>
@@ -172,7 +194,7 @@ export default function ContactPageView({ settings, content }: ContactPageViewPr
                 }`}
               >
                 <h4 className="text-xs font-bold tracking-[0.25em] text-[#e11d48] uppercase mb-4">
-                  Official Channels
+                  FOLLOW US
                 </h4>
                 <div className="flex items-center space-x-4">
                   {settings.socialLinks.instagram && (

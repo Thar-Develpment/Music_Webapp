@@ -4,9 +4,9 @@ import MoviesClient from "@/components/site/MoviesClient";
 import { getMovies } from "@/lib/supabase/service";
 
 export const metadata = {
-  title: "Movies & Cinema | One Roof Entertainment",
+  title: "Watch Tamil Movies & Comedy – One Roof Entertainment",
   description:
-    "Explore feature-length documentaries, 4K concert films, and cinematic visual releases from One Roof Studios.",
+    "New Tamil movies, comedy and dubbed films from One Roof Entertainment, free to watch on our YouTube channel.",
 };
 
 function MoviesPageSkeleton() {

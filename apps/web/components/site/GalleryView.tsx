@@ -85,7 +85,7 @@ export default function GalleryView({ categories, items }: GalleryViewProps) {
             }`}
           >
             <Grid className="w-3.5 h-3.5" />
-            <span>Matrix Mosaic</span>
+            <span>Mosaic</span>
           </button>
           <button
             onClick={() => setViewMode("cards")}
@@ -98,7 +98,7 @@ export default function GalleryView({ categories, items }: GalleryViewProps) {
             }`}
           >
             <LayoutGrid className="w-3.5 h-3.5" />
-            <span>Card Grid</span>
+            <span>Grid</span>
           </button>
         </div>
       </div>
@@ -163,11 +163,11 @@ export default function GalleryView({ categories, items }: GalleryViewProps) {
                 isDark ? "text-zinc-600" : "text-zinc-500"
               }`}
             >
-              ▾ OCTOBER 2026 ▾
+              ▾ NOVEMBER 2026 ▾
             </span>
 
             <span className="text-[9px] font-mono text-zinc-500 tracking-widest">
-              © oneroofentertainment.com
+              © One Roof Entertainment
             </span>
           </div>
 
@@ -311,17 +311,17 @@ export default function GalleryView({ categories, items }: GalleryViewProps) {
           {/* Bottom Bar: Instructions & Direct Preview CTA */}
           <div
             className={`relative z-20 mt-6 pt-4 border-t flex flex-col sm:flex-row items-center justify-between text-xs ${
-              isDark ? "border-white/10 text-zinc-600" : "border-black/[0.08] text-zinc-600"
+              isDark ? "border-white/10 text-zinc-400" : "border-black/[0.08] text-zinc-600"
             }`}
           >
             <span className="font-mono text-[11px]">
-              Hover any matrix cell to focus visual • Click to launch master full-screen lightbox
+              Hover a photo to preview it. Click to see it full screen.
             </span>
             <button
               onClick={() => setLightboxIndex(activeItemIndex)}
               className="mt-2 sm:mt-0 px-4 py-1.5 rounded-full bg-[#e11d48] hover:bg-[#D81A26] text-white text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shadow-md shadow-[#e11d48]/20"
             >
-              Open Active Visual ({activeItemIndex + 1}/{filteredItems.length})
+              VIEW PHOTO ({activeItemIndex + 1}/{filteredItems.length})
             </button>
           </div>
         </div>
