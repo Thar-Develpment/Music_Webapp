@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { createSignedSessionToken } from "@/lib/auth";
 
 export async function POST(request: Request) {
   try {
@@ -15,18 +16,27 @@ export async function POST(request: Request) {
       password === expectedPassword;
 
     if (isMatch) {
+      const userPayload = {
+        userId: "adm-oneroof-1",
+        email: normalizedEmail,
+        role: "master_admin",
+      };
+
+      // Generate HMAC SHA-256 cryptographically signed token
+      const token = createSignedSessionToken(userPayload);
+
       const response = NextResponse.json({
         success: true,
         data: {
-          id: "adm-oneroof-1",
-          email: normalizedEmail,
-          role: "master_admin",
+          id: userPayload.userId,
+          email: userPayload.email,
+          role: userPayload.role,
           name: "One Roof Administrator",
         },
       });
 
       // Secure HTTP-only session cookie
-      response.cookies.set("admin_session", "velvet_auth_session_valid_token_2026", {
+      response.cookies.set("admin_session", token, {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
         sameSite: "lax",
