@@ -1,9 +1,10 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 
 describe("Safety Net: Core Data Layer & Schemas", async () => {
   const { EnquirySubmissionSchema, MovieItemInputSchema, MusicItemInputSchema } = await import("@music-label/shared");
-  const { db } = await import("./lib/mock-data.js");
   const { getMovies, getMusicItems, getSettings, createEnquiry } = await import("./lib/supabase/service.js");
 
   it("should validate and load default settings", async () => {
@@ -64,5 +65,67 @@ describe("Safety Net: Core Data Layer & Schemas", async () => {
     };
     const parsed = MusicItemInputSchema.safeParse(invalidMusic);
     assert.equal(parsed.success, false, "Music without artist should fail validation");
+  });
+});
+
+describe("Security: Signed Session Tokens & Rate Limiting", async () => {
+  const { createSignedSessionToken, verifySessionToken } = await import("./lib/auth.js");
+  const { isRateLimited } = await import("./lib/rate-limit.js");
+  const { extractYouTubeId, getYouTubeEmbedUrl } = await import("./lib/youtube.js");
+
+  it("should create and verify a valid HMAC session token", () => {
+    const token = createSignedSessionToken({
+      userId: "adm-test-1",
+      email: "admin@oneroofentertainment.com",
+      role: "master_admin",
+    });
+    const decoded = verifySessionToken(token);
+    assert.ok(decoded, "Valid token must decode");
+    assert.equal(decoded.userId, "adm-test-1");
+    assert.equal(decoded.role, "master_admin");
+  });
+
+  it("should reject legacy static forged cookie token", () => {
+    const forged = verifySessionToken("velvet_auth_session_valid_token_2026");
+    assert.equal(forged, null, "Static un-signed token must be rejected");
+  });
+
+  it("should reject tampered HMAC token payload", () => {
+    const token = createSignedSessionToken({
+      userId: "adm-test-1",
+      email: "admin@oneroofentertainment.com",
+      role: "master_admin",
+    });
+    const [payload, sig] = token.split(".");
+    const tamperedPayload = Buffer.from(
+      JSON.stringify({ userId: "hacker", email: "evil@example.com", role: "master_admin", expiresAt: Date.now() + 99999 })
+    ).toString("base64url");
+    assert.equal(verifySessionToken(`${tamperedPayload}.${sig}`), null, "Tampered payload must fail HMAC verification");
+    assert.equal(verifySessionToken(`${payload}.invalidsig`), null, "Invalid signature must fail verification");
+  });
+
+  it("should enforce IP rate limiting threshold", () => {
+    const ns = `test-ns-${Date.now()}`;
+    assert.equal(isRateLimited(ns, "10.0.0.1", 2, 60000), false);
+    assert.equal(isRateLimited(ns, "10.0.0.1", 2, 60000), false);
+    assert.equal(isRateLimited(ns, "10.0.0.1", 2, 60000), true, "3rd attempt should be rate-limited");
+    assert.equal(isRateLimited(ns, "10.0.0.2", 2, 60000), false, "Different IP should not be blocked");
+  });
+
+  it("should extract YouTube IDs and use privacy-enhanced nocookie embeds", () => {
+    assert.equal(extractYouTubeId("https://youtu.be/dQw4w9WgXcQ"), "dQw4w9WgXcQ");
+    assert.equal(extractYouTubeId("https://www.youtube.com/watch?v=dQw4w9WgXcQ"), "dQw4w9WgXcQ");
+    assert.equal(
+      getYouTubeEmbedUrl("https://youtu.be/dQw4w9WgXcQ"),
+      "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"
+    );
+  });
+
+  it("should keep deduplicated audio asset and no .wav bloat", () => {
+    const audioDir = path.join(process.cwd(), "apps", "web", "public", "audio");
+    const files = fs.readdirSync(audioDir);
+    assert.equal(files.includes("track-1.mp3"), true, "Canonical track-1.mp3 must exist");
+    assert.equal(files.some((f) => f.endsWith(".wav")), false, "No .wav bloat should remain");
+    assert.equal(files.length, 1, "Only 1 deduplicated placeholder track should exist");
   });
 });

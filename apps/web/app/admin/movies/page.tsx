@@ -20,10 +20,13 @@ import {
 } from "lucide-react";
 import { YoutubeIcon } from "@/components/ui/SocialIcons";
 import { useTheme } from "@/components/theme/ThemeProvider";
+import { ToastContainer, useToast } from "@/components/ui/Toast";
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
 import { extractYouTubeId, getYouTubeThumbnail, fetchYouTubeMetadata } from "@/lib/youtube";
 
 export default function AdminMoviesPage() {
   const { isDark } = useTheme();
+  const { toasts, addToast, dismissToast } = useToast();
   const [movies, setMovies] = useState<MovieItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [isDbConnected, setIsDbConnected] = useState<boolean | null>(null);
@@ -31,8 +34,8 @@ export default function AdminMoviesPage() {
   const [editingMovie, setEditingMovie] = useState<MovieItem | null>(null);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [fetchingYouTube, setFetchingYouTube] = useState(false);
-  const [notification, setNotification] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<{ id: string; title: string } | null>(null);
 
   // Tracks which fields the user has manually changed
   const [userEditedFields, setUserEditedFields] = useState({
@@ -64,10 +67,12 @@ export default function AdminMoviesPage() {
     order: 0,
   });
 
-  const showNotification = (msg: string) => {
-    setNotification(msg);
-    setTimeout(() => setNotification(null), 3500);
-  };
+  const showNotification = useCallback(
+    (msg: string, type: "success" | "error" | "info" = "success") => {
+      addToast(msg, type);
+    },
+    [addToast]
+  );
 
   const fetchMovies = useCallback(async () => {
     try {
@@ -80,14 +85,14 @@ export default function AdminMoviesPage() {
           setIsDbConnected(json.isSupabaseConfigured);
         }
       } else {
-        showNotification(json.error || "Failed to load movies");
+        showNotification(json.error || "Failed to load movies", "error");
       }
     } catch {
-      // quiet
+      showNotification("Network error loading movies", "error");
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [showNotification]);
 
   useEffect(() => {
     fetchMovies();
@@ -241,9 +246,11 @@ export default function AdminMoviesPage() {
         setFormData((prev) => ({ ...prev, thumbnailUrl: data.url }));
         setUserEditedFields((prev) => ({ ...prev, thumbnailUrl: true }));
         showNotification("Custom thumbnail uploaded successfully");
+      } else {
+        showNotification(data.error || "Failed to upload image", "error");
       }
-    } catch (err) {
-      alert("Failed to upload image");
+    } catch {
+      showNotification("Failed to upload image", "error");
     } finally {
       setUploadingImage(false);
     }
@@ -253,7 +260,7 @@ export default function AdminMoviesPage() {
     e.preventDefault();
 
     if (!formData.youtubeUrl?.trim()) {
-      alert("Please provide a YouTube video URL or ID.");
+      showNotification("Please provide a YouTube video URL or ID.", "error");
       return;
     }
 
@@ -294,17 +301,23 @@ export default function AdminMoviesPage() {
         setModalOpen(false);
         fetchMovies();
       } else {
-        alert(json.error || "Failed to save movie");
+        showNotification(json.error || "Failed to save movie", "error");
       }
-    } catch (err) {
-      alert("Network error saving movie");
+    } catch {
+      showNotification("Network error saving movie", "error");
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleDelete = async (id: string, title: string) => {
-    if (!confirm(`Are you sure you want to delete "${title}"?`)) return;
+  const handleDelete = (id: string, title: string) => {
+    setDeleteTarget({ id, title });
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    const { id, title } = deleteTarget;
+    setDeleteTarget(null);
 
     try {
       const res = await fetch(`/api/admin/movies/${id}`, { method: "DELETE" });
@@ -313,23 +326,28 @@ export default function AdminMoviesPage() {
         showNotification(`Movie "${title}" removed`);
         setMovies((prev) => prev.filter((m) => m.id !== id));
       } else {
-        alert(json.error || "Failed to delete movie from database");
+        showNotification(json.error || "Failed to delete movie from database", "error");
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Network error";
-      alert("Failed to delete movie: " + msg);
+      showNotification("Failed to delete movie: " + msg, "error");
     }
   };
 
   return (
     <div className="flex flex-col space-y-8">
-      {/* Toast Notification */}
-      {notification && (
-        <div className="fixed top-20 right-6 z-50 p-4 rounded-xl bg-[#e11d48] text-white text-xs font-semibold shadow-2xl flex items-center space-x-2 animate-in fade-in slide-in-from-top-4 duration-200">
-          <CheckCircle className="w-4 h-4" />
-          <span>{notification}</span>
-        </div>
-      )}
+      <ToastContainer toasts={toasts} onDismiss={dismissToast} />
+      <ConfirmModal
+        open={!!deleteTarget}
+        title="Delete Movie"
+        description={
+          deleteTarget
+            ? `Are you sure you want to delete "${deleteTarget.title}"? This action cannot be undone.`
+            : ""
+        }
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
 
       {/* Database Connection Warning */}
       {isDbConnected === false && (

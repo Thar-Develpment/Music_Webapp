@@ -22,19 +22,22 @@ import {
   Loader2,
 } from "lucide-react";
 import { useTheme } from "@/components/theme/ThemeProvider";
+import { ToastContainer, useToast } from "@/components/ui/Toast";
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
 
 export default function AdminMusicPage() {
   const { isDark } = useTheme();
+  const { toasts, addToast, dismissToast } = useToast();
   const [musicItems, setMusicItems] = useState<MusicItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingMusic, setEditingMusic] = useState<MusicItem | null>(null);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [uploadingAudio, setUploadingAudio] = useState(false);
-  const [notification, setNotification] = useState<string | null>(null);
   const [activePreviewId, setActivePreviewId] = useState<string | null>(null);
   const [modalAudioPlaying, setModalAudioPlaying] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<{ id: string; title: string } | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const modalAudioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -84,9 +87,8 @@ export default function AdminMusicPage() {
     };
   }, []);
 
-  const showNotification = (msg: string) => {
-    setNotification(msg);
-    setTimeout(() => setNotification(null), 3500);
+  const showNotification = (msg: string, type: "success" | "error" | "info" = "success") => {
+    addToast(msg, type);
   };
 
   const handleTogglePreview = (id: string, url: string) => {
@@ -162,9 +164,11 @@ export default function AdminMusicPage() {
       if (data.success && data.url) {
         setFormData((prev) => ({ ...prev, thumbnailUrl: data.url }));
         showNotification("Cover artwork uploaded successfully");
+      } else {
+        showNotification(data.error || "Failed to upload cover art", "error");
       }
-    } catch (err) {
-      alert("Failed to upload cover art");
+    } catch {
+      showNotification("Failed to upload cover art", "error");
     } finally {
       setUploadingImage(false);
     }
@@ -187,9 +191,11 @@ export default function AdminMusicPage() {
       if (data.success && data.url) {
         setFormData((prev) => ({ ...prev, audioUrl: data.url }));
         showNotification("Audio track file uploaded successfully");
+      } else {
+        showNotification(data.error || "Failed to upload audio file", "error");
       }
-    } catch (err) {
-      alert("Failed to upload audio file");
+    } catch {
+      showNotification("Failed to upload audio file", "error");
     } finally {
       setUploadingAudio(false);
     }
@@ -222,7 +228,7 @@ export default function AdminMusicPage() {
         audio.onended = () => setModalAudioPlaying(false);
       }).catch(() => {
         setModalAudioPlaying(false);
-        alert("Unable to play audio. Check URL format or CORS permissions.");
+        showNotification("Unable to play audio. Check URL format or CORS permissions.", "error");
       });
     }
   };
@@ -231,7 +237,7 @@ export default function AdminMusicPage() {
     e.preventDefault();
 
     if (!formData.title?.trim()) {
-      alert("Please provide at least a Track Title.");
+      showNotification("Please provide at least a Track Title.", "error");
       return;
     }
 
@@ -275,17 +281,23 @@ export default function AdminMusicPage() {
         handleCloseModal();
         fetchMusic();
       } else {
-        alert(json.error || "Failed to save track");
+        showNotification(json.error || "Failed to save track", "error");
       }
-    } catch (err) {
-      alert("Network error saving track");
+    } catch {
+      showNotification("Network error saving track", "error");
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleDelete = async (id: string, title: string) => {
-    if (!confirm(`Are you sure you want to delete track "${title}"?`)) return;
+  const handleDelete = (id: string, title: string) => {
+    setDeleteTarget({ id, title });
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    const { id, title } = deleteTarget;
+    setDeleteTarget(null);
 
     try {
       const res = await fetch(`/api/admin/music/${id}`, { method: "DELETE" });
@@ -293,21 +305,28 @@ export default function AdminMusicPage() {
       if (json.success) {
         showNotification(`Track "${title}" removed`);
         setMusicItems((prev) => prev.filter((m) => m.id !== id));
+      } else {
+        showNotification(json.error || "Failed to delete track", "error");
       }
-    } catch (err) {
-      alert("Failed to delete track");
+    } catch {
+      showNotification("Failed to delete track", "error");
     }
   };
 
   return (
     <div className="flex flex-col space-y-8">
-      {/* Toast Notification */}
-      {notification && (
-        <div className="fixed top-20 right-6 z-50 p-4 rounded-xl bg-[#e11d48] text-white text-xs font-semibold shadow-2xl flex items-center space-x-2 animate-in fade-in slide-in-from-top-4 duration-200">
-          <CheckCircle className="w-4 h-4" />
-          <span>{notification}</span>
-        </div>
-      )}
+      <ToastContainer toasts={toasts} onDismiss={dismissToast} />
+      <ConfirmModal
+        open={!!deleteTarget}
+        title="Delete Audio Track"
+        description={
+          deleteTarget
+            ? `Are you sure you want to delete track "${deleteTarget.title}"? This action cannot be undone.`
+            : ""
+        }
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
 
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">

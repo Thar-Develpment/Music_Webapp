@@ -14,12 +14,16 @@ import {
   AlertCircle,
   Clock,
 } from "lucide-react";
+import { ToastContainer, useToast } from "@/components/ui/Toast";
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
 
 export default function AdminEnquiriesPage() {
+  const { toasts, addToast, dismissToast } = useToast();
   const [enquiries, setEnquiries] = useState<EnquiryRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeFilter, setActiveFilter] = useState<"all" | "unread">("all");
   const [selectedEnquiry, setSelectedEnquiry] = useState<EnquiryRecord | null>(null);
+  const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
 
   const fetchEnquiries = async () => {
     try {
@@ -65,17 +69,26 @@ export default function AdminEnquiriesPage() {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this enquiry?")) return;
+  const handleDelete = (id: string) => {
+    setDeleteTargetId(id);
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteTargetId) return;
+    const id = deleteTargetId;
+    setDeleteTargetId(null);
     try {
       const res = await fetch(`/api/admin/enquiries/${id}`, { method: "DELETE" });
       const json = await res.json();
       if (json.success) {
         setEnquiries((prev) => prev.filter((e) => e.id !== id));
         if (selectedEnquiry?.id === id) setSelectedEnquiry(null);
+        addToast("Enquiry deleted");
+      } else {
+        addToast(json.error || "Failed to delete enquiry", "error");
       }
-    } catch (e) {
-      // quiet
+    } catch {
+      addToast("Network error deleting enquiry", "error");
     }
   };
 
@@ -95,6 +108,14 @@ export default function AdminEnquiriesPage() {
 
   return (
     <div className="flex flex-col space-y-8">
+      <ToastContainer toasts={toasts} onDismiss={dismissToast} />
+      <ConfirmModal
+        open={!!deleteTargetId}
+        title="Delete Enquiry"
+        description="Are you sure you want to delete this client enquiry? This action cannot be undone."
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteTargetId(null)}
+      />
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
