@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
+import { requireAdminSession } from "@/lib/auth";
 import { upsertMovie, deleteMovie } from "@/lib/supabase/service";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { MovieItemSchema } from "@music-label/shared";
@@ -9,6 +10,9 @@ export async function PUT(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const { errorResponse } = await requireAdminSession();
+  if (errorResponse) return errorResponse;
+
   try {
     const { id } = await params;
     const body = await request.json();
@@ -72,6 +76,9 @@ export async function DELETE(
   _request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const { errorResponse } = await requireAdminSession();
+  if (errorResponse) return errorResponse;
+
   try {
     const { id } = await params;
     await deleteMovie(id);

@@ -1,11 +1,15 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
+import { requireAdminSession } from "@/lib/auth";
 import { getMovies, upsertMovie } from "@/lib/supabase/service";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { MovieItemInputSchema, MovieItem } from "@music-label/shared";
 import { fetchYouTubeMetadata, extractYouTubeId, getYouTubeThumbnail } from "@/lib/youtube";
 
 export async function GET() {
+  const { errorResponse } = await requireAdminSession();
+  if (errorResponse) return errorResponse;
+
   try {
     const movies = await getMovies();
     return NextResponse.json({
@@ -23,6 +27,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const { errorResponse } = await requireAdminSession();
+  if (errorResponse) return errorResponse;
+
   try {
     const body = await request.json();
     const validated = MovieItemInputSchema.safeParse(body);

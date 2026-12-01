@@ -1,15 +1,15 @@
 import { NextResponse } from "next/server";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
-import { cookies } from "next/headers";
-import { verifySessionToken } from "@/lib/auth";
+import { requireAdminSession } from "@/lib/auth";
 import { isSupabaseConfigured, getSupabaseAdmin } from "@/lib/supabase/client";
 
-const ALLOWED_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp", ".mp3", ".wav"]);
+const ALLOWED_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif", ".mp3", ".wav"]);
 const ALLOWED_MIME_TYPES = new Set([
   "image/jpeg",
   "image/png",
   "image/webp",
+  "image/avif",
   "audio/mpeg",
   "audio/mp3",
   "audio/wav",
@@ -20,15 +20,8 @@ const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB per security guidelines
 export async function POST(request: Request) {
   try {
     // 1. Server-side Route Authorization check
-    const cookieStore = await cookies();
-    const sessionCookie = cookieStore.get("admin_session");
-    const session = verifySessionToken(sessionCookie?.value);
-    if (!session) {
-      return NextResponse.json(
-        { success: false, error: "Unauthorized — Admin session required" },
-        { status: 401 }
-      );
-    }
+    const { errorResponse } = await requireAdminSession();
+    if (errorResponse) return errorResponse;
 
     const formData = await request.formData();
     const file = formData.get("file") as File | null;

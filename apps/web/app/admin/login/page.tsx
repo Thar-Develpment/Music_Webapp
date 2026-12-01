@@ -94,7 +94,9 @@ function LoginForm() {
             <label className="text-xs font-semibold tracking-wider text-zinc-600 uppercase">
               Password
             </label>
-            <span className="text-[14px] text-zinc-500">Default: admin123</span>
+            {process.env.NODE_ENV !== "production" && (
+              <span className="text-[14px] text-zinc-500">Dev Default: admin123</span>
+            )}
           </div>
           <div className="relative">
             <input
@@ -119,17 +121,19 @@ function LoginForm() {
           <ArrowRight className="w-4 h-4" />
         </button>
 
-        {/* Quick Demo Credentials Autofill */}
-        <div className="pt-4 border-t border-[var(--subtle-border)]">
-          <button
-            type="button"
-            onClick={handleAutoFill}
-            className="w-full py-2.5 rounded-lg border border-[var(--subtle-border)] text-zinc-600 hover:text-[var(--foreground)] hover:border-[#e11d48]/50 text-xs font-medium flex items-center justify-center space-x-2 transition-colors cursor-pointer"
-          >
-            <KeyRound className="w-3.5 h-3.5 text-[#e11d48]" />
-            <span>Fill Master Credentials (admin@oneroofentertainment.com)</span>
-          </button>
-        </div>
+        {/* Quick Demo Credentials Autofill (Development Only) */}
+        {process.env.NODE_ENV !== "production" && (
+          <div className="pt-4 border-t border-[var(--subtle-border)]">
+            <button
+              type="button"
+              onClick={handleAutoFill}
+              className="w-full py-2.5 rounded-lg border border-[var(--subtle-border)] text-zinc-600 hover:text-[var(--foreground)] hover:border-[#e11d48]/50 text-xs font-medium flex items-center justify-center space-x-2 transition-colors cursor-pointer"
+            >
+              <KeyRound className="w-3.5 h-3.5 text-[#e11d48]" />
+              <span>Fill Master Credentials (admin@oneroofentertainment.com)</span>
+            </button>
+          </div>
+        )}
       </form>
     </div>
   );

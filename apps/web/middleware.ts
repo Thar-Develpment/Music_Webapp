@@ -1,17 +1,29 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-// Lightweight HMAC verification for edge/proxy runtime
+const DEV_FALLBACK_SECRET = "oneroof_dev_only_session_signing_key_not_for_production";
+
+function getEdgeSessionSecret(): string | null {
+  const configured = process.env.ADMIN_SESSION_SECRET || process.env.SESSION_SECRET;
+  if (configured && configured.length >= 16) {
+    return configured;
+  }
+  if (process.env.NODE_ENV === "production") {
+    return null;
+  }
+  return configured || DEV_FALLBACK_SECRET;
+}
+
+// Lightweight HMAC verification for edge/proxy runtime using Web Crypto API
 async function verifyTokenEdge(token: string | undefined): Promise<boolean> {
   if (!token || typeof token !== "string") return false;
   const parts = token.split(".");
   if (parts.length !== 2) return false;
 
+  const secret = getEdgeSessionSecret();
+  if (!secret) return false;
+
   const [serialized, signature] = parts;
-  const secret =
-    process.env.ADMIN_SESSION_SECRET ||
-    process.env.SESSION_SECRET ||
-    "oneroof_secure_auth_session_signing_secret_key_2026_fallback";
 
   try {
     const encoder = new TextEncoder();
@@ -23,11 +35,20 @@ async function verifyTokenEdge(token: string | undefined): Promise<boolean> {
       ["sign"]
     );
     const expectedSigBuffer = await crypto.subtle.sign("HMAC", key, encoder.encode(serialized));
-    const expectedSigBase64 = Buffer.from(expectedSigBuffer).toString("base64url");
+    const bytes = new Uint8Array(expectedSigBuffer);
+    let binary = "";
+    for (let i = 0; i < bytes.byteLength; i++) {
+      binary += String.fromCharCode(bytes[i]);
+    }
+    const expectedSigBase64 = btoa(binary)
+      .replace(/\+/g, "-")
+      .replace(/\//g, "_")
+      .replace(/=+$/, "");
 
     if (signature !== expectedSigBase64) return false;
 
-    const raw = Buffer.from(serialized, "base64url").toString("utf-8");
+    const base64 = serialized.replace(/-/g, "+").replace(/_/g, "/");
+    const raw = atob(base64);
     const session = JSON.parse(raw);
     if (!session || typeof session !== "object") return false;
     if (session.expiresAt && Date.now() > session.expiresAt) return false;

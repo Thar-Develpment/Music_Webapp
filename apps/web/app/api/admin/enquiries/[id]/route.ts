@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
+import { requireAdminSession } from "@/lib/auth";
 import { deleteEnquiry, markEnquiryRead } from "@/lib/supabase/service";
 
 export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const { errorResponse } = await requireAdminSession();
+  if (errorResponse) return errorResponse;
+
   try {
     const { id } = await params;
     const body = await request.json();
@@ -23,6 +27,9 @@ export async function DELETE(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const { errorResponse } = await requireAdminSession();
+  if (errorResponse) return errorResponse;
+
   try {
     const { id } = await params;
     await deleteEnquiry(id);

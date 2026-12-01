@@ -1,43 +1,21 @@
 import { NextResponse } from "next/server";
 import { EnquirySubmissionSchema } from "@music-label/shared";
 import { createEnquiry } from "@/lib/supabase/service";
+import { getClientIp, isRateLimited } from "@/lib/rate-limit";
 
-// In-memory sliding window rate limiter for submissions
-interface RateLimitRecord {
-  count: number;
-  resetAt: number;
-}
-const ipRateLimitMap = new Map<string, RateLimitRecord>();
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 const MAX_ENQUIRIES_PER_WINDOW = 5;
 
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const record = ipRateLimitMap.get(ip);
-
-  if (!record || now > record.resetAt) {
-    ipRateLimitMap.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
-    return false;
-  }
-
-  if (record.count >= MAX_ENQUIRIES_PER_WINDOW) {
-    return true;
-  }
-
-  record.count += 1;
-  return false;
-}
-
 export async function POST(request: Request) {
   try {
-    const forwardedFor = request.headers.get("x-forwarded-for") || "";
-    const ip = forwardedFor.split(",")[0].trim() || "127.0.0.1";
+    const ip = getClientIp(request);
 
-    if (isRateLimited(ip)) {
+    if (isRateLimited("public-enquiries", ip, MAX_ENQUIRIES_PER_WINDOW, RATE_LIMIT_WINDOW_MS)) {
       return NextResponse.json(
         {
           success: false,
-          error: "Too many enquiries submitted from your network. Please wait a few minutes before trying again.",
+          error:
+            "Too many enquiries submitted from your network. Please wait a few minutes before trying again.",
         },
         { status: 429 }
       );

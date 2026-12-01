@@ -1,15 +1,9 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import { verifySessionToken } from "@/lib/auth";
+import { requireAdminSession } from "@/lib/auth";
 
 export async function GET() {
-  const cookieStore = await cookies();
-  const sessionCookie = cookieStore.get("admin_session");
-  const session = verifySessionToken(sessionCookie?.value);
-
-  if (!session) {
-    return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
-  }
+  const { session, errorResponse } = await requireAdminSession();
+  if (errorResponse) return errorResponse;
 
   return NextResponse.json({
     success: true,
