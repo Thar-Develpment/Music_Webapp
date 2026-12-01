@@ -118,7 +118,7 @@ export const initialTracks: Track[] = [
     artist: "Karthik Raja & Shreya",
     album: "One Roof Originals",
     duration: "4:12",
-    audioUrl: "/audio/track-2.mp3",
+    audioUrl: "/audio/track-1.mp3",
     coverUrl:
       "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop",
     badge: "Melody",
@@ -133,7 +133,7 @@ export const initialTracks: Track[] = [
     artist: "Muthu & Team",
     album: "Gramathu Isai Vol. 1",
     duration: "3:20",
-    audioUrl: "/audio/track-3.mp3",
+    audioUrl: "/audio/track-1.mp3",
     coverUrl:
       "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=800&auto=format&fit=crop",
     badge: "Folk",
@@ -148,7 +148,7 @@ export const initialTracks: Track[] = [
     artist: "Dharshan",
     album: "Rise Up Tamil",
     duration: "3:10",
-    audioUrl: "/audio/track-4.mp3",
+    audioUrl: "/audio/track-1.mp3",
     coverUrl:
       "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=800&auto=format&fit=crop",
     badge: "Motivational",
@@ -177,7 +177,7 @@ export const initialArtists: Artist[] = [
     photoUrl:
       "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop",
     spotifyUrl: "https://open.spotify.com",
-    audioUrl: "/audio/track-2.mp3",
+    audioUrl: "/audio/track-1.mp3",
     featuredTrackTitle: "Kanden Unnai",
     order: 2,
   },
@@ -188,7 +188,7 @@ export const initialArtists: Artist[] = [
     photoUrl:
       "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=800&auto=format&fit=crop",
     spotifyUrl: "https://open.spotify.com",
-    audioUrl: "/audio/track-3.mp3",
+    audioUrl: "/audio/track-1.mp3",
     featuredTrackTitle: "Oor Kuruvi",
     order: 3,
   },
@@ -199,7 +199,7 @@ export const initialArtists: Artist[] = [
     photoUrl:
       "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop",
     spotifyUrl: "https://open.spotify.com",
-    audioUrl: "/audio/track-4.mp3",
+    audioUrl: "/audio/track-1.mp3",
     featuredTrackTitle: "Vetri Namadhe",
     order: 4,
   },
@@ -529,7 +529,7 @@ export const initialMusicItems: MusicItem[] = [
     description: "Melodious acoustic Tamil romantic single with gentle acoustic guitars and violins.",
     thumbnailUrl:
       "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop",
-    audioUrl: "/audio/track-2.mp3",
+    audioUrl: "/audio/track-1.mp3",
     duration: "4:12",
     genre: "Melody",
     year: "2026",
@@ -548,7 +548,7 @@ export const initialMusicItems: MusicItem[] = [
     description: "Energetic Tamil rural folk celebration recorded with authentic parai and folk percussion.",
     thumbnailUrl:
       "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=800&auto=format&fit=crop",
-    audioUrl: "/audio/track-3.mp3",
+    audioUrl: "/audio/track-1.mp3",
     duration: "3:20",
     genre: "Folk",
     year: "2025",
@@ -567,7 +567,7 @@ export const initialMusicItems: MusicItem[] = [
     description: "Inspirational Tamil track driving motivation, perseverance, and confidence.",
     thumbnailUrl:
       "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=800&auto=format&fit=crop",
-    audioUrl: "/audio/track-4.mp3",
+    audioUrl: "/audio/track-1.mp3",
     duration: "3:10",
     genre: "Motivational",
     year: "2026",
@@ -586,7 +586,7 @@ export const initialMusicItems: MusicItem[] = [
     description: "Cinematic soundtrack version composed for feature film audio launch.",
     thumbnailUrl:
       "https://images.unsplash.com/photo-1507838153414-b4b713384a76?q=80&w=800&auto=format&fit=crop",
-    audioUrl: "/audio/acoustic-feed.mp3",
+    audioUrl: "/audio/track-1.mp3",
     duration: "4:30",
     genre: "Film Songs",
     year: "2025",

@@ -64,9 +64,9 @@ export default function AboutTeaser({ content }: AboutTeaserProps) {
 
                 <audio
                   ref={audioRef}
-                  src="/audio/acoustic-feed.mp3"
+                  src="/audio/track-1.mp3"
                   loop
-                  preload="auto"
+                  preload="none"
                   onPlay={() => setIsPlaying(true)}
                   onPause={() => setIsPlaying(false)}
                   onEnded={() => setIsPlaying(false)}
