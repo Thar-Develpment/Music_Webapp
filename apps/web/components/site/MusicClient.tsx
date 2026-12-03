@@ -21,6 +21,7 @@ import {
   Headphones,
 } from "lucide-react";
 import { useTheme } from "@/components/theme/ThemeProvider";
+import { SmartImage } from "@/components/ui/SmartImage";
 
 import { useSearchParams } from "next/navigation";
 
@@ -316,10 +317,12 @@ export default function MusicClient({ tracks }: MusicClientProps) {
                         <td className="py-4 px-4">
                           <div className="flex items-center space-x-3">
                             <div className="w-11 h-11 rounded-lg overflow-hidden border border-[var(--subtle-border)] shrink-0 bg-black relative">
-                              <img
+                              <SmartImage
                                 src={track.thumbnailUrl}
                                 alt={track.title}
-                                className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                                fill
+                                sizes="44px"
+                                className="object-cover group-hover:scale-105 transition-transform"
                               />
                             </div>
                             <div className="flex flex-col min-w-0">
@@ -434,10 +437,12 @@ export default function MusicClient({ tracks }: MusicClientProps) {
 
                 {/* Album Cover Art */}
                 <div className="relative w-56 h-56 sm:w-64 sm:h-64 rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-black z-10">
-                  <img
+                  <SmartImage
                     src={selectedTrack.thumbnailUrl}
                     alt={selectedTrack.title}
-                    className="w-full h-full object-cover"
+                    fill
+                    sizes="256px"
+                    className="object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                   <div className="absolute bottom-3 left-3 right-3">

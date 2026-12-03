@@ -6,6 +6,7 @@ import { GalleryCategory, GalleryItem } from "@music-label/shared";
 import { ArrowUpRight, ArrowRight, Play, Maximize2, Grid, LayoutGrid, Eye } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { useTheme } from "@/components/theme/ThemeProvider";
+import { SmartImage } from "@/components/ui/SmartImage";
 
 interface GalleryViewProps {
   categories: GalleryCategory[];
@@ -251,10 +252,12 @@ export default function GalleryView({ categories, items }: GalleryViewProps) {
                       }`}
                     >
                       <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden shrink-0 border border-black/10 relative aspect-square">
-                        <img
+                        <SmartImage
                           src={item.media.url}
                           alt={item.title}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                          fill
+                          sizes="64px"
+                          className="object-cover transition-transform duration-500 group-hover:scale-110"
                         />
                         <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
                           <Eye className="w-4 h-4 text-white" />
@@ -345,11 +348,12 @@ export default function GalleryView({ categories, items }: GalleryViewProps) {
                     : "border-black/10 bg-white hover:border-[#e11d48]/60"
                 }`}
               >
-                <img
+                <SmartImage
                   src={item.media.url}
                   alt={item.media.alt || item.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-108"
-                  loading="lazy"
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-108"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
 

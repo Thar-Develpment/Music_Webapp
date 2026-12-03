@@ -8,6 +8,7 @@ import { GlassTiltCard } from "@/components/animations/GlassTiltCard";
 import { HomePageContent } from "@music-label/shared";
 import { motion } from "motion/react";
 import { useTheme } from "@/components/theme/ThemeProvider";
+import { SmartImage } from "@/components/ui/SmartImage";
 
 interface AboutTeaserProps {
   content: HomePageContent["aboutTeaser"];
@@ -55,10 +56,12 @@ export default function AboutTeaser({ content }: AboutTeaserProps) {
               <GlassTiltCard className={`aspect-[4/5] border shadow-2xl group glass-shimmer ${
                 isDark ? "border-white/10" : "border-black/[0.1]"
               }`}>
-                <img
+                <SmartImage
                   src={content.imageUrl}
                   alt="One Roof Sound Studio"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 

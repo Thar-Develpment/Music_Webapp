@@ -17,6 +17,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { useTheme } from "@/components/theme/ThemeProvider";
+import { SmartImage } from "@/components/ui/SmartImage";
 
 interface MoviesClientProps {
   movies: MovieItem[];
@@ -131,15 +132,13 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
                   <div>
                     {/* Widescreen Thumbnail with Play Badge */}
                     <div className="relative aspect-[16/9] w-full overflow-hidden bg-black">
-                      <img
+                      <SmartImage
                         src={movie.thumbnailUrl || getYouTubeThumbnail(movie.youtubeUrl)}
+                        fallbackSrc={getYouTubeThumbnail(movie.youtubeUrl, "hq")}
                         alt={movie.title}
-                        onError={(e) => {
-                          const target = e.currentTarget;
-                          const hq = getYouTubeThumbnail(movie.youtubeUrl, "hq");
-                          if (target.src !== hq) target.src = hq;
-                        }}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 filter brightness-90 group-hover:brightness-100"
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105 filter brightness-90 group-hover:brightness-100"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
 
@@ -384,15 +383,13 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
                     />
                   ) : (
                     <div className="relative w-full h-full group">
-                      <img
+                      <SmartImage
                         src={selectedMovie.thumbnailUrl || getYouTubeThumbnail(selectedMovie.youtubeUrl)}
+                        fallbackSrc={getYouTubeThumbnail(selectedMovie.youtubeUrl, "hq")}
                         alt={selectedMovie.title}
-                        onError={(e) => {
-                          const target = e.currentTarget;
-                          const hq = getYouTubeThumbnail(selectedMovie.youtubeUrl, "hq");
-                          if (target.src !== hq) target.src = hq;
-                        }}
-                        className="w-full h-full object-cover filter brightness-90 group-hover:brightness-75 transition-all duration-300"
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 55vw"
+                        className="object-cover filter brightness-90 group-hover:brightness-75 transition-all duration-300"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
 

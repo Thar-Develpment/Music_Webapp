@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireAdminSession } from "@/lib/auth";
-import { deleteEnquiry, markEnquiryRead } from "@/lib/supabase/service";
+import { deleteEnquiry, markEnquiryRead, markEnquiryUnread } from "@/lib/supabase/service";
 
 export async function PATCH(
   request: Request,
@@ -15,6 +15,8 @@ export async function PATCH(
 
     if (body.markRead) {
       await markEnquiryRead(id);
+    } else if (body.markUnread) {
+      await markEnquiryUnread(id);
     }
 
     return NextResponse.json({ success: true });

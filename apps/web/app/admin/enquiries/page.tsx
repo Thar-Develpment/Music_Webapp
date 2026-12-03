@@ -119,10 +119,10 @@ export default function AdminEnquiriesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="text-xs font-semibold tracking-widest text-[#D4AF37] uppercase">
+          <span className="text-xs font-semibold tracking-widest text-[#e11d48] uppercase">
             Inbound Transmissions
           </span>
-          <h1 className="font-heading font-extrabold text-3xl text-white uppercase tracking-tight">
+          <h1 className="font-heading font-extrabold text-3xl text-[var(--foreground)] uppercase tracking-tight">
             Client Enquiries Inbox
           </h1>
           <p className="text-xs sm:text-sm text-zinc-600 font-light mt-1">
@@ -136,8 +136,8 @@ export default function AdminEnquiriesPage() {
             onClick={() => setActiveFilter("all")}
             className={`px-4 py-2 rounded-full text-xs font-semibold uppercase transition-all cursor-pointer ${
               activeFilter === "all"
-                ? "bg-[#D4AF37] text-[#070709]"
-                : "bg-white/[0.04] text-zinc-600 hover:text-white"
+                ? "bg-[#e11d48] text-white shadow-sm shadow-[#e11d48]/25"
+                : "border border-[var(--subtle-border)] bg-[var(--card)] text-zinc-600 hover:text-[var(--foreground)]"
             }`}
           >
             All Messages ({enquiries.length})
@@ -146,8 +146,8 @@ export default function AdminEnquiriesPage() {
             onClick={() => setActiveFilter("unread")}
             className={`px-4 py-2 rounded-full text-xs font-semibold uppercase transition-all cursor-pointer ${
               activeFilter === "unread"
-                ? "bg-[#D4AF37] text-[#070709]"
-                : "bg-white/[0.04] text-zinc-600 hover:text-white"
+                ? "bg-[#e11d48] text-white shadow-sm shadow-[#e11d48]/25"
+                : "border border-[var(--subtle-border)] bg-[var(--card)] text-zinc-600 hover:text-[var(--foreground)]"
             }`}
           >
             Unread ({unreadCount})
@@ -156,14 +156,14 @@ export default function AdminEnquiriesPage() {
       </div>
 
       {/* Messages List */}
-      <div className="rounded-2xl glass-panel overflow-hidden border border-white/10">
+      <div className="rounded-2xl overflow-hidden border border-[var(--subtle-border)] bg-[var(--card)] shadow-sm">
         {filtered.length === 0 ? (
           <div className="p-16 text-center text-zinc-600 flex flex-col items-center">
-            <Mail className="w-8 h-8 text-[#D4AF37]/40 mb-3" />
+            <Mail className="w-8 h-8 text-[#e11d48]/40 mb-3" />
             <p className="text-sm">No enquiries found in this view.</p>
           </div>
         ) : (
-          <div className="divide-y divide-white/[0.06]">
+          <div className="divide-y divide-[var(--subtle-border)]">
             {filtered.map((enq) => {
               const isUnread = !enq.readAt;
               const formattedDate = new Date(enq.createdAt).toLocaleDateString("en-US", {
@@ -178,18 +178,18 @@ export default function AdminEnquiriesPage() {
                   key={enq.id}
                   className={`p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors ${
                     isUnread
-                      ? "bg-white/[0.03] border-l-4 border-l-[#D4AF37]"
-                      : "hover:bg-white/[0.01]"
+                      ? "bg-[#e11d48]/[0.04] border-l-4 border-l-[#e11d48]"
+                      : "hover:bg-black/[0.02]"
                   }`}
                 >
                   <div className="flex items-start sm:items-center space-x-4 flex-1 min-w-0">
                     <button
                       onClick={() => toggleReadStatus(enq.id, enq.readAt)}
-                      className="mt-1 sm:mt-0 p-1.5 rounded-lg border border-white/10 text-zinc-600 hover:text-[#D4AF37] cursor-pointer"
+                      className="mt-1 sm:mt-0 p-1.5 rounded-lg border border-[var(--subtle-border)] text-zinc-600 hover:text-[#e11d48] cursor-pointer"
                       title={isUnread ? "Mark as Read" : "Mark as Unread"}
                     >
                       {isUnread ? (
-                        <Mail className="w-4 h-4 text-[#D4AF37]" />
+                        <Mail className="w-4 h-4 text-[#e11d48]" />
                       ) : (
                         <MailOpen className="w-4 h-4" />
                       )}
@@ -199,7 +199,7 @@ export default function AdminEnquiriesPage() {
                       <div className="flex items-center space-x-2">
                         <span
                           className={`text-sm ${
-                            isUnread ? "font-bold text-white" : "font-medium text-zinc-300"
+                            isUnread ? "font-bold text-[var(--foreground)]" : "font-medium text-zinc-700"
                           }`}
                         >
                           {enq.firstName}
@@ -214,14 +214,14 @@ export default function AdminEnquiriesPage() {
 
                   <div className="flex items-center justify-between sm:justify-end space-x-4 self-stretch sm:self-center shrink-0">
                     <span className="text-[14px] text-zinc-500 flex items-center space-x-1">
-                      <Clock className="w-3 h-3 text-[#D4AF37]" />
+                      <Clock className="w-3 h-3 text-[#e11d48]" />
                       <span>{formattedDate}</span>
                     </span>
 
                     <div className="flex items-center space-x-2">
                       <button
                         onClick={() => handleOpenView(enq)}
-                        className="px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.04] text-xs font-semibold text-zinc-200 hover:text-white hover:border-[#D4AF37] flex items-center space-x-1.5 cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg border border-[var(--subtle-border)] bg-[var(--background)] text-xs font-semibold text-[var(--foreground)] hover:border-[#e11d48] flex items-center space-x-1.5 cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>View</span>
@@ -229,7 +229,7 @@ export default function AdminEnquiriesPage() {
 
                       <button
                         onClick={() => handleDelete(enq.id)}
-                        className="p-1.5 rounded-lg border border-red-500/20 text-red-400 hover:bg-red-500/10 cursor-pointer"
+                        className="p-1.5 rounded-lg border border-red-500/20 text-[#e11d48] hover:bg-red-500/10 cursor-pointer"
                         title="Delete enquiry"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -245,15 +245,15 @@ export default function AdminEnquiriesPage() {
 
       {/* MODAL: VIEW FULL MESSAGE */}
       {selectedEnquiry && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-          <div className="w-full max-w-lg rounded-3xl glass-panel-gold p-8 border border-[#D4AF37]/40 shadow-2xl relative">
-            <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+          <div className="w-full max-w-lg rounded-3xl bg-[var(--card)] p-8 border border-[var(--subtle-border)] shadow-2xl relative">
+            <div className="flex items-center justify-between pb-4 border-b border-[var(--subtle-border)] mb-6">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37]">
+                <div className="w-10 h-10 rounded-full bg-[#e11d48]/10 border border-[#e11d48]/30 flex items-center justify-center text-[#e11d48]">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-heading font-extrabold text-lg text-white">
+                  <h3 className="font-heading font-extrabold text-lg text-[var(--foreground)]">
                     {selectedEnquiry.firstName}
                   </h3>
                   <span className="text-xs text-zinc-600">{selectedEnquiry.email}</span>
@@ -261,43 +261,43 @@ export default function AdminEnquiriesPage() {
               </div>
               <button
                 onClick={() => setSelectedEnquiry(null)}
-                className="text-zinc-600 hover:text-white"
+                className="text-zinc-600 hover:text-[var(--foreground)] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="space-y-4 text-xs sm:text-sm">
-              <div className="flex items-center space-x-2 text-zinc-300">
-                <Phone className="w-4 h-4 text-[#D4AF37]" />
-                <span className="font-medium text-white">{selectedEnquiry.phone}</span>
+              <div className="flex items-center space-x-2 text-zinc-700">
+                <Phone className="w-4 h-4 text-[#e11d48]" />
+                <span className="font-medium text-[var(--foreground)]">{selectedEnquiry.phone}</span>
               </div>
 
               <div className="flex items-center space-x-2 text-zinc-600">
-                <Calendar className="w-4 h-4 text-[#D4AF37]" />
+                <Calendar className="w-4 h-4 text-[#e11d48]" />
                 <span>{new Date(selectedEnquiry.createdAt).toLocaleString()}</span>
               </div>
 
-              <div className="p-5 rounded-2xl bg-black/50 border border-white/10 mt-4">
-                <span className="text-[13px] uppercase font-bold tracking-widest text-[#D4AF37] block mb-2">
-                  Message Body (180 chars max)
+              <div className="p-5 rounded-2xl bg-[var(--background)] border border-[var(--subtle-border)] mt-4">
+                <span className="text-[13px] uppercase font-bold tracking-widest text-[#e11d48] block mb-2">
+                  Message Body (500 chars max)
                 </span>
-                <p className="text-zinc-100 text-sm leading-relaxed font-light">
+                <p className="text-[var(--foreground)] text-sm leading-relaxed font-light whitespace-pre-wrap">
                   {selectedEnquiry.message}
                 </p>
               </div>
 
-              <div className="pt-4 flex items-center justify-between border-t border-white/10">
+              <div className="pt-4 flex items-center justify-between border-t border-[var(--subtle-border)]">
                 <a
                   href={`mailto:${selectedEnquiry.email}?subject=One Roof Entertainment Response`}
-                  className="px-5 py-2.5 rounded-full bg-[#D4AF37] text-[#070709] font-bold text-xs uppercase tracking-wider hover:bg-[#F5D77F] transition-all cursor-pointer"
+                  className="px-5 py-2.5 rounded-full bg-[#e11d48] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#D81A26] transition-all cursor-pointer"
                 >
                   Reply via Email
                 </a>
 
                 <button
                   onClick={() => handleDelete(selectedEnquiry.id)}
-                  className="px-4 py-2 rounded-full border border-red-500/30 text-red-400 hover:bg-red-500/10 text-xs font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-full border border-red-500/30 text-[#e11d48] hover:bg-red-500/10 text-xs font-semibold cursor-pointer"
                 >
                   Delete
                 </button>
