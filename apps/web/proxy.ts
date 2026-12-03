@@ -14,7 +14,7 @@ function getEdgeSessionSecret(): string | null {
   return configured || DEV_FALLBACK_SECRET;
 }
 
-// Lightweight HMAC verification for edge/proxy runtime using Web Crypto API
+// Lightweight HMAC verification for proxy runtime using Web Crypto API
 async function verifyTokenEdge(token: string | undefined): Promise<boolean> {
   if (!token || typeof token !== "string") return false;
   const parts = token.split(".");
@@ -59,7 +59,7 @@ async function verifyTokenEdge(token: string | undefined): Promise<boolean> {
   }
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const sessionCookie = request.cookies.get("admin_session");
   const isAuthenticated = await verifyTokenEdge(sessionCookie?.value);

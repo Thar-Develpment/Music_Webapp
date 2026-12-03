@@ -11,7 +11,11 @@
     "build": "npm run build --workspace=apps/web",
     "start": "npm run start --workspace=apps/web",
     "lint": "npm run lint --workspace=apps/web",
-    "test": "npx tsx apps/web/test-safety-net.mjs",
+    "test": "tsx apps/web/test-safety-net.mjs",
+    "test:e2e": "node apps/web/test-http-e2e.mjs",
     "verify": "npm run lint --workspace=apps/web && npx tsc --noEmit --project apps/web/tsconfig.json && npm run test && npm run build --workspace=apps/web"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2"
   }
 }
