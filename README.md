@@ -35,12 +35,13 @@ Official website and admin CMS for **One Roof Entertainment** (Tamil movies, ind
 
 - `npm run dev` — Start Next.js development server (`apps/web`)
 - `npm run test` — Run Node test suite (`apps/web/test-safety-net.mjs`)
+- `npm run test:e2e` — Run live HTTP integration tests against a production build (`apps/web/test-http-e2e.mjs`)
 - `npm run lint` — Run ESLint on `apps/web`
 - `npm run build` — Production build (`apps/web`)
 - `npm run verify` — Run lint, TypeScript type-check, tests, and production build
 
 ## Architecture Notes
 
-- **Single Runtime**: Public pages use React Server Components querying `apps/web/lib/supabase/service.ts` directly. Client mutations go through Next.js Route Handlers under `/api/public/*` and `/api/admin/*`.
-- **Authentication**: Admin sessions use HMAC-SHA256 signed HTTP-only cookies (`apps/web/lib/auth.ts`), verified both in `apps/web/middleware.ts` and inside every `/api/admin/*` route handler via `requireAdminSession()`.
+- **Single Runtime**: Public pages use React Server Components querying `apps/web/lib/supabase/service.ts` directly (with tag-based `unstable_cache` / `revalidateTag` when Supabase is configured). Client mutations go through Next.js Route Handlers under `/api/public/*` and `/api/admin/*`.
+- **Authentication**: Admin sessions use HMAC-SHA256 signed HTTP-only cookies (`apps/web/lib/auth.ts`), verified both in `apps/web/proxy.ts` and inside every `/api/admin/*` route handler via `requireAdminSession()`.
 - **Validation & Rate Limiting**: All payloads validate against `@music-label/shared` Zod schemas. Public enquiry submissions and admin login attempts are protected by sliding-window IP rate limiting (`apps/web/lib/rate-limit.ts`).
