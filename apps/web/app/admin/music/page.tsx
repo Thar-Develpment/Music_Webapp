@@ -416,7 +416,7 @@ export default function AdminMusicPage() {
                                 {track.title}
                               </span>
                               {track.featured && (
-                                <span className="px-2 py-0.5 rounded-full bg-[#e11d48]/10 text-[#e11d48] border border-[#e11d48]/30 text-[9px] font-bold uppercase">
+                                <span className="px-2 py-0.5 rounded-full bg-[#e11d48]/10 text-[#e11d48] border border-[#e11d48]/30 text-[12px] font-bold uppercase">
                                   Featured
                                 </span>
                               )}
@@ -429,14 +429,14 @@ export default function AdminMusicPage() {
                       {/* Genre & Duration */}
                       <td className="py-4 px-4 hidden sm:table-cell whitespace-nowrap">
                         <div className="text-[var(--foreground)] font-medium">{track.genre}</div>
-                        <div className="text-[11px] text-zinc-600 font-mono">
+                        <div className="text-[14px] text-zinc-600 font-mono">
                           {track.duration} • {track.year}
                         </div>
                       </td>
 
                       {/* Audio Source */}
                       <td className="py-4 px-4 hidden md:table-cell max-w-xs truncate">
-                        <span className="text-[11px] text-zinc-600 truncate block">
+                        <span className="text-[14px] text-zinc-600 truncate block">
                           {track.audioUrl || "Standard catalog audio"}
                         </span>
                       </td>
@@ -485,7 +485,7 @@ export default function AdminMusicPage() {
                   <h3 className="font-heading font-extrabold text-lg sm:text-xl uppercase tracking-wide text-[var(--foreground)]">
                     {editingMusic ? "Edit Audio Recording" : "Publish New Audio Track"}
                   </h3>
-                  <p className="text-[11px] text-zinc-600">
+                  <p className="text-[14px] text-zinc-600">
                     Configure master audio recording, artwork, metadata, and platform links
                   </p>
                 </div>
@@ -509,13 +509,13 @@ export default function AdminMusicPage() {
                     <Disc3 className="w-4 h-4 text-[#e11d48]" />
                     <span>Track Essentials &amp; Credits</span>
                   </div>
-                  <span className="text-[10px] text-zinc-600 uppercase tracking-widest font-mono">Catalog Metadata</span>
+                  <span className="text-[13px] text-zinc-600 uppercase tracking-widest font-mono">Catalog Metadata</span>
                 </div>
 
                 {/* Title & Artist Row */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 block">
+                    <label className="text-[14px] font-semibold uppercase tracking-wider text-zinc-600 block">
                       Track Title <span className="text-[#e11d48]">*</span>
                     </label>
                     <input
@@ -529,7 +529,7 @@ export default function AdminMusicPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 block">
+                    <label className="text-[14px] font-semibold uppercase tracking-wider text-zinc-600 block">
                       Artist / Producer Name <span className="text-[#e11d48]">*</span>
                     </label>
                     <input
@@ -546,7 +546,7 @@ export default function AdminMusicPage() {
                 {/* Genre, Duration, Year (3-column responsive grid) */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 block">
+                    <label className="text-[14px] font-semibold uppercase tracking-wider text-zinc-600 block">
                       Genre
                     </label>
                     <input
@@ -558,7 +558,7 @@ export default function AdminMusicPage() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 block">
+                    <label className="text-[14px] font-semibold uppercase tracking-wider text-zinc-600 block">
                       Duration
                     </label>
                     <input
@@ -570,7 +570,7 @@ export default function AdminMusicPage() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 block">
+                    <label className="text-[14px] font-semibold uppercase tracking-wider text-zinc-600 block">
                       Release Year
                     </label>
                     <input
@@ -586,10 +586,10 @@ export default function AdminMusicPage() {
                 {/* Description / Liner Notes (Non-blocking, Optional with Fallback) */}
                 <div className="space-y-1.5 pt-1">
                   <div className="flex items-center justify-between">
-                    <label className="text-[11px] font-semibold uppercase tracking-wider text-zinc-600">
+                    <label className="text-[14px] font-semibold uppercase tracking-wider text-zinc-600">
                       Track Description / Liner Notes
                     </label>
-                    <span className="text-[10px] text-zinc-500 italic">Optional — auto-fills if left blank</span>
+                    <span className="text-[13px] text-zinc-500 italic">Optional — auto-fills if left blank</span>
                   </div>
                   <textarea
                     rows={2}
@@ -608,7 +608,7 @@ export default function AdminMusicPage() {
                     <FileAudio className="w-4 h-4 text-[#e11d48]" />
                     <span>Master Audio Recording &amp; Stems</span>
                   </div>
-                  <span className="text-[10px] text-zinc-600 uppercase tracking-widest font-mono">MP3 • WAV • CDN</span>
+                  <span className="text-[13px] text-zinc-600 uppercase tracking-widest font-mono">MP3 • WAV • CDN</span>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-2.5">
@@ -660,12 +660,12 @@ export default function AdminMusicPage() {
                         <Headphones className="w-3.5 h-3.5 text-[#e11d48] shrink-0" />
                         <span>{formData.audioUrl ? "Audio Source Ready" : "Default Audio Stream"}</span>
                       </div>
-                      <div className="text-[11px] text-zinc-600 font-mono truncate max-w-[200px] sm:max-w-md">
+                      <div className="text-[14px] text-zinc-600 font-mono truncate max-w-[200px] sm:max-w-md">
                         {formData.audioUrl || "/audio/track-1.mp3 (Default Audio Preview)"}
                       </div>
                     </div>
                   </div>
-                  <span className={`text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full border shrink-0 ${
+                  <span className={`text-[13px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full border shrink-0 ${
                     modalAudioPlaying
                       ? "border-[#e11d48]/40 bg-[#e11d48]/10 text-[#e11d48]"
                       : "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
@@ -682,7 +682,7 @@ export default function AdminMusicPage() {
                     <Upload className="w-4 h-4 text-[#e11d48]" />
                     <span>Cover Artwork Thumbnail</span>
                   </div>
-                  <span className="text-[10px] text-zinc-600 uppercase tracking-widest font-mono">1:1 Square</span>
+                  <span className="text-[13px] text-zinc-600 uppercase tracking-widest font-mono">1:1 Square</span>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-2.5">
@@ -726,14 +726,14 @@ export default function AdminMusicPage() {
                     <div className="text-xs font-bold text-[var(--foreground)] uppercase tracking-wide">
                       {formData.thumbnailUrl ? "Active Cover Artwork" : "Default Label Artwork"}
                     </div>
-                    <p className="text-[11px] text-zinc-600">
+                    <p className="text-[14px] text-zinc-600">
                       Recommended: High resolution square image (at least 1000×1000 pixels) in JPG, PNG, or WebP.
                     </p>
                     {formData.thumbnailUrl && (
                       <button
                         type="button"
                         onClick={() => setFormData((prev) => ({ ...prev, thumbnailUrl: "" }))}
-                        className="text-[11px] text-[#e11d48] hover:underline font-semibold cursor-pointer"
+                        className="text-[14px] text-[#e11d48] hover:underline font-semibold cursor-pointer"
                       >
                         Reset to default artwork
                       </button>
@@ -749,12 +749,12 @@ export default function AdminMusicPage() {
                     <ExternalLink className="w-4 h-4 text-[#e11d48]" />
                     <span>External Streaming Platforms (Optional)</span>
                   </div>
-                  <span className="text-[10px] text-zinc-600 uppercase tracking-widest font-mono">DSP Links</span>
+                  <span className="text-[13px] text-zinc-600 uppercase tracking-widest font-mono">DSP Links</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div className="space-y-1">
-                    <label className="text-[10px] font-semibold uppercase tracking-wider text-zinc-600">Spotify Link</label>
+                    <label className="text-[13px] font-semibold uppercase tracking-wider text-zinc-600">Spotify Link</label>
                     <input
                       type="url"
                       value={formData.spotifyUrl}
@@ -764,7 +764,7 @@ export default function AdminMusicPage() {
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[10px] font-semibold uppercase tracking-wider text-zinc-600">SoundCloud Link</label>
+                    <label className="text-[13px] font-semibold uppercase tracking-wider text-zinc-600">SoundCloud Link</label>
                     <input
                       type="url"
                       value={formData.soundcloudUrl}
@@ -774,7 +774,7 @@ export default function AdminMusicPage() {
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[10px] font-semibold uppercase tracking-wider text-zinc-600">Apple Music Link</label>
+                    <label className="text-[13px] font-semibold uppercase tracking-wider text-zinc-600">Apple Music Link</label>
                     <input
                       type="url"
                       value={formData.appleMusicUrl}
@@ -784,7 +784,7 @@ export default function AdminMusicPage() {
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[10px] font-semibold uppercase tracking-wider text-zinc-600">YouTube Music Link</label>
+                    <label className="text-[13px] font-semibold uppercase tracking-wider text-zinc-600">YouTube Music Link</label>
                     <input
                       type="url"
                       value={formData.youtubeUrl}
@@ -803,7 +803,7 @@ export default function AdminMusicPage() {
                     <Sparkles className="w-3.5 h-3.5 text-[#e11d48]" />
                     <span>Spotlight on Master Audio Deck</span>
                   </div>
-                  <p className="text-[11px] text-zinc-600">
+                  <p className="text-[14px] text-zinc-600">
                     Pins this master track to the primary audio deck player on the music catalog view.
                   </p>
                 </div>
@@ -822,7 +822,7 @@ export default function AdminMusicPage() {
 
             {/* Modal Footer (Sticky) */}
             <div className="p-4 sm:p-5 border-t border-[var(--subtle-border)] bg-[var(--card)]/95 backdrop-blur-sm flex items-center justify-between shrink-0 z-10">
-              <div className="hidden sm:block text-[11px] text-zinc-600">
+              <div className="hidden sm:block text-[14px] text-zinc-600">
                 All changes persist to Supabase database &amp; media storage.
               </div>
               <div className="flex items-center space-x-3 w-full sm:w-auto justify-end">

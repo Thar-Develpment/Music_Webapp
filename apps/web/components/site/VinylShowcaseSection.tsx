@@ -115,11 +115,11 @@ export default function VinylShowcaseSection({ tracks = initialTracks }: VinylSh
                         }`}>
                           One Roof Originals
                         </span>
-                        <span className="text-[10px] font-extrabold bg-[#e11d48] text-white px-1.5 py-0.5 rounded uppercase">
+                        <span className="text-[12px] font-extrabold bg-[#e11d48] text-white px-1.5 py-0.5 rounded uppercase">
                           NEW
                         </span>
                       </div>
-                      <span className="text-[11px] text-zinc-500 uppercase tracking-widest font-semibold block">
+                      <span className="text-[14px] text-zinc-500 uppercase tracking-widest font-semibold block">
                         Now Playing • One Roof Original
                       </span>
                     </div>
@@ -192,7 +192,7 @@ export default function VinylShowcaseSection({ tracks = initialTracks }: VinylSh
                             >
                               {track.title}
                             </h4>
-                            <span className="text-[10px] text-zinc-600 uppercase tracking-widest font-semibold block">
+                            <span className="text-[13px] text-zinc-600 uppercase tracking-widest font-semibold block">
                               {track.artist} • {track.badge}
                             </span>
                           </div>

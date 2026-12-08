@@ -171,7 +171,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
           <button
             type="button"
             onClick={onClose}
-            className="px-2 py-1 rounded-md border border-zinc-700/50 text-[10px] font-mono text-zinc-600 uppercase tracking-wider hover:text-white transition-colors cursor-pointer"
+            className="px-2 py-1 rounded-md border border-zinc-700/50 text-[13px] font-mono text-zinc-600 uppercase tracking-wider hover:text-white transition-colors cursor-pointer"
           >
             ESC
           </button>
@@ -196,7 +196,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
               {/* Movies Section */}
               {matchedMovies.length > 0 && (
                 <div>
-                  <div className="flex items-center space-x-2 text-[11px] font-bold uppercase tracking-widest text-amber-500 mb-3 px-1">
+                  <div className="flex items-center space-x-2 text-[14px] font-bold uppercase tracking-widest text-amber-500 mb-3 px-1">
                     <Film className="w-3.5 h-3.5" />
                     <span>Cinema &amp; Feature Films ({matchedMovies.length})</span>
                   </div>
@@ -225,7 +225,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
                             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wide truncate group-hover:text-[#e11d48] transition-colors">
                               {movie.title}
                             </h4>
-                            <div className="text-[10px] text-zinc-600 flex items-center space-x-1.5 mt-0.5">
+                            <div className="text-[13px] text-zinc-600 flex items-center space-x-1.5 mt-0.5">
                               <span>Dir. {movie.director}</span>
                               <span>•</span>
                               <span>{movie.year}</span>
@@ -236,7 +236,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
                         </div>
 
                         <div className="flex items-center space-x-2 shrink-0 pl-2">
-                          <span className="hidden sm:inline-block px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-zinc-500/10 text-zinc-600 border border-zinc-500/20">
+                          <span className="hidden sm:inline-block px-2 py-0.5 rounded-full text-[12px] font-bold uppercase tracking-wider bg-zinc-500/10 text-zinc-600 border border-zinc-500/20">
                             {movie.year}
                           </span>
                           <ArrowRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-[#e11d48] group-hover:translate-x-0.5 transition-all" />
@@ -250,7 +250,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
               {/* Music Section */}
               {matchedMusic.length > 0 && (
                 <div>
-                  <div className="flex items-center space-x-2 text-[11px] font-bold uppercase tracking-widest text-[#e11d48] mb-3 px-1">
+                  <div className="flex items-center space-x-2 text-[14px] font-bold uppercase tracking-widest text-[#e11d48] mb-3 px-1">
                     <Music className="w-3.5 h-3.5" />
                     <span>Master Audio Tracks ({matchedMusic.length})</span>
                   </div>
@@ -279,7 +279,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
                             <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wide truncate group-hover:text-[#e11d48] transition-colors">
                               {track.title}
                             </h4>
-                            <div className="text-[10px] text-zinc-600 flex items-center space-x-1.5 mt-0.5">
+                            <div className="text-[13px] text-zinc-600 flex items-center space-x-1.5 mt-0.5">
                               <span>{track.artist}</span>
                               <span>•</span>
                               <span>{track.genre}</span>
@@ -288,7 +288,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
                         </div>
 
                         <div className="flex items-center space-x-2 shrink-0 pl-2">
-                          <span className="hidden sm:inline-block font-mono text-[10px] text-zinc-600">
+                          <span className="hidden sm:inline-block font-mono text-[13px] text-zinc-600">
                             {track.duration}
                           </span>
                           <ArrowRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-[#e11d48] group-hover:translate-x-0.5 transition-all" />
@@ -302,7 +302,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
               {/* Navigation Pages */}
               {matchedPages.length > 0 && (
                 <div>
-                  <div className="flex items-center space-x-2 text-[11px] font-bold uppercase tracking-widest text-zinc-600 mb-3 px-1">
+                  <div className="flex items-center space-x-2 text-[14px] font-bold uppercase tracking-widest text-zinc-600 mb-3 px-1">
                     <Compass className="w-3.5 h-3.5 text-zinc-600" />
                     <span>Navigation &amp; Pages</span>
                   </div>
@@ -321,7 +321,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
                           <div className="text-xs font-bold uppercase tracking-wide group-hover:text-[#e11d48] transition-colors">
                             {page.name}
                           </div>
-                          <div className="text-[10px] text-zinc-500 truncate mt-0.5">
+                          <div className="text-[13px] text-zinc-500 truncate mt-0.5">
                             {page.description}
                           </div>
                         </div>
@@ -337,7 +337,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
 
         {/* Modal Footer Tip */}
         <div
-          className={`px-4 py-2.5 border-t flex items-center justify-between text-[11px] text-zinc-500 ${
+          className={`px-4 py-2.5 border-t flex items-center justify-between text-[14px] text-zinc-500 ${
             isDark ? "border-white/10 bg-[#12121A]" : "border-black/10 bg-zinc-100"
           }`}
         >
@@ -345,7 +345,7 @@ export default function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModal
             <span className="font-semibold text-zinc-600">Tip:</span>
             <span>Press Enter to select or Esc to dismiss</span>
           </div>
-          <span className="text-[10px] uppercase font-mono tracking-widest text-[#e11d48]">
+          <span className="text-[13px] uppercase font-mono tracking-widest text-[#e11d48]">
             One Roof Global Search
           </span>
         </div>

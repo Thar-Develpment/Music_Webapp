@@ -64,7 +64,7 @@ export default function HeroSection({ content }: HeroSectionProps) {
             <Headphones className="w-5 h-5 animate-pulse" />
           </div>
           <div>
-            <span className="text-[10px] font-bold tracking-widest text-[#224690] uppercase block">
+            <span className="text-[13px] font-bold tracking-widest text-[#224690] uppercase block">
               TAMIL ENTERTAINMENT
             </span>
             <span className={`text-xs font-bold ${isDark ? "text-white" : "text-zinc-900"}`}>
@@ -82,7 +82,7 @@ export default function HeroSection({ content }: HeroSectionProps) {
             <Disc3 className="w-5 h-5 animate-[spin_6s_linear_infinite]" />
           </div>
           <div>
-            <span className="text-[10px] font-bold tracking-widest text-[#ea580c] uppercase block">
+            <span className="text-[13px] font-bold tracking-widest text-[#ea580c] uppercase block">
               ONE ROOF PRODUCTIONS
             </span>
             <span className={`text-xs font-bold ${isDark ? "text-white" : "text-zinc-900"}`}>

@@ -151,11 +151,11 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
                       </div>
 
                       {/* Duration & Year Badges */}
-                      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] text-white font-medium">
-                        <span className="px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md border border-white/20 font-bold uppercase tracking-wider text-[10px]">
+                      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[14px] text-white font-medium">
+                        <span className="px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md border border-white/20 font-bold uppercase tracking-wider text-[13px]">
                           {movie.year}
                         </span>
-                        <span className="px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md border border-white/20 font-mono text-[10px]">
+                        <span className="px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md border border-white/20 font-mono text-[13px]">
                           {movie.duration}
                         </span>
                       </div>
@@ -163,7 +163,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
 
                     {/* Movie Card Summary Info */}
                     <div className="p-6">
-                      <div className="flex items-center space-x-2 text-[11px] text-zinc-600 mb-2">
+                      <div className="flex items-center space-x-2 text-[14px] text-zinc-600 mb-2">
                         <span>{movie.year}</span>
                         <span>•</span>
                         <span>Dir. {movie.director}</span>
@@ -174,7 +174,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
                       </h3>
 
                       {movie.featured && (
-                        <div className="mt-2.5 inline-flex items-center space-x-1 text-[10px] font-bold uppercase tracking-widest text-amber-500">
+                        <div className="mt-2.5 inline-flex items-center space-x-1 text-[13px] font-bold uppercase tracking-widest text-amber-500">
                           <Sparkles className="w-3 h-3" />
                           <span>Official Premiere</span>
                         </div>
@@ -189,7 +189,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
                       <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                     </span>
 
-                    <span className="text-zinc-500 text-[11px]">Tamil Cinema</span>
+                    <span className="text-zinc-500 text-[14px]">Tamil Cinema</span>
                   </div>
                 </div>
               );
@@ -228,7 +228,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
               </button>
 
               <div className="flex items-center space-x-3">
-                <span className="text-[11px] font-mono text-zinc-600 hidden sm:inline-block">
+                <span className="text-[14px] font-mono text-zinc-600 hidden sm:inline-block">
                   Press ESC to close
                 </span>
                 <button
@@ -250,21 +250,21 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
                   {/* Duration, Year, Featured Badges */}
                   <div className="flex flex-wrap items-center gap-2 mb-4">
                     <span
-                      className={`px-3 py-1 rounded-full border text-[11px] font-semibold ${
+                      className={`px-3 py-1 rounded-full border text-[14px] font-semibold ${
                         isDark ? "border-white/15 text-zinc-300" : "border-black/15 text-zinc-700"
                       }`}
                     >
                       {selectedMovie.duration}
                     </span>
                     <span
-                      className={`px-3 py-1 rounded-full border text-[11px] font-semibold ${
+                      className={`px-3 py-1 rounded-full border text-[14px] font-semibold ${
                         isDark ? "border-white/15 text-zinc-300" : "border-black/15 text-zinc-700"
                       }`}
                     >
                       {selectedMovie.year}
                     </span>
                     {selectedMovie.featured && (
-                      <span className="px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1">
+                      <span className="px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 text-[14px] font-bold uppercase tracking-wider flex items-center gap-1">
                         <Sparkles className="w-3 h-3" />
                         <span>Premiere</span>
                       </span>
@@ -321,7 +321,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
                         isDark ? "bg-white/[0.03] border-white/5" : "bg-black/[0.02] border-black/5"
                       }`}
                     >
-                      <span className="text-[10px] text-zinc-600 uppercase tracking-wider block font-semibold">
+                      <span className="text-[13px] text-zinc-600 uppercase tracking-wider block font-semibold">
                         Cinema Master
                       </span>
                       <span className={`font-bold ${isDark ? "text-white" : "text-black"}`}>
@@ -333,7 +333,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
                         isDark ? "bg-white/[0.03] border-white/5" : "bg-black/[0.02] border-black/5"
                       }`}
                     >
-                      <span className="text-[10px] text-zinc-600 uppercase tracking-wider block font-semibold">
+                      <span className="text-[13px] text-zinc-600 uppercase tracking-wider block font-semibold">
                         Acoustic Format
                       </span>
                       <span className={`font-bold ${isDark ? "text-white" : "text-black"}`}>
@@ -408,7 +408,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
                           </div>
                           <span>Play Feature Trailer</span>
                         </button>
-                        <span className="text-[11px] text-zinc-300 mt-3 font-mono drop-shadow">
+                        <span className="text-[14px] text-zinc-300 mt-3 font-mono drop-shadow">
                           Official YouTube 4K Stream
                         </span>
                       </div>
@@ -418,7 +418,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
 
                 {/* Subtitle / Tip under video on right */}
                 <div className="flex items-center justify-between text-xs text-zinc-600 px-1">
-                  <span className="flex items-center gap-1.5 font-mono text-[11px]">
+                  <span className="flex items-center gap-1.5 font-mono text-[14px]">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                     4K Ultra HD • High Bitrate
                   </span>
@@ -426,7 +426,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
                     <button
                       type="button"
                       onClick={() => setIsPlayingTrailer(false)}
-                      className="text-[#e11d48] hover:underline font-bold text-[11px] uppercase tracking-wider cursor-pointer"
+                      className="text-[#e11d48] hover:underline font-bold text-[14px] uppercase tracking-wider cursor-pointer"
                     >
                       Show Poster
                     </button>

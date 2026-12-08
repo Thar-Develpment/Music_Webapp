@@ -82,7 +82,7 @@ export default function AboutTeaser({ content }: AboutTeaserProps) {
                   }`}
                 >
                   <span className={`w-2 h-2 rounded-full ${isPlaying ? "bg-white animate-pulse" : "bg-[#e11d48] animate-ping"}`} />
-                  <span className="text-[10px] font-bold tracking-widest uppercase">
+                  <span className="text-[12px] font-bold tracking-widest uppercase">
                     {isPlaying ? "NOW PLAYING • TAP TO PAUSE" : "NOW PLAYING • TAP TO LISTEN"}
                   </span>
                 </button>
@@ -91,7 +91,7 @@ export default function AboutTeaser({ content }: AboutTeaserProps) {
                 <motion.div
                   animate={{ y: [-4, 4, -4] }}
                   transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                  className={`absolute top-5 right-5 px-3 py-1.5 rounded-xl border text-[10px] font-mono shadow-md ${
+                  className={`absolute top-5 right-5 px-3 py-1.5 rounded-xl border text-[12px] font-mono shadow-md ${
                     isDark ? "bg-[#121217]/90 border-white/10 text-zinc-300" : "glass-frosted border-black/10 text-zinc-800"
                   }`}
                 >
@@ -105,13 +105,13 @@ export default function AboutTeaser({ content }: AboutTeaserProps) {
                   <div className="flex items-center justify-between mb-2.5">
                     <div className="flex items-center space-x-2">
                       <Activity className="w-3.5 h-3.5 text-[#e11d48] animate-pulse" />
-                      <span className={`text-[11px] font-bold uppercase tracking-wider ${
+                      <span className={`text-[13px] font-bold uppercase tracking-wider ${
                         isDark ? "text-white" : "text-zinc-900"
                       }`}>
                         WHAT WE HAVE PUT OUT SO FAR
                       </span>
                     </div>
-                    <span className="text-[10px] font-mono text-[#e11d48] font-bold">
+                    <span className="text-[12px] font-mono text-[#e11d48] font-bold">
                       10+ MOVIES &amp; VIDEOS
                     </span>
                   </div>
@@ -151,7 +151,7 @@ export default function AboutTeaser({ content }: AboutTeaserProps) {
                     }`}>
                       ONE TEAM, START TO FINISH
                     </p>
-                    <p className={`text-[11px] font-light mt-0.5 truncate ${
+                    <p className={`text-[13px] font-light mt-0.5 truncate ${
                       isDark ? "text-zinc-400" : "text-zinc-600"
                     }`}>
                       Release, protect and promote your work in one place
@@ -190,7 +190,7 @@ export default function AboutTeaser({ content }: AboutTeaserProps) {
               <div className={`mt-8 p-4 rounded-2xl glass-panel border ${
                 isDark ? "border-white/10" : "border-black/10"
               }`}>
-                <div className={`text-[11px] font-bold tracking-widest uppercase mb-3 flex items-center justify-between ${
+                <div className={`text-[14px] font-bold tracking-widest uppercase mb-3 flex items-center justify-between ${
                   isDark ? "text-zinc-400" : "text-zinc-500"
                 }`}>
                   <span>WHAT WE DO</span>
@@ -219,8 +219,8 @@ export default function AboutTeaser({ content }: AboutTeaserProps) {
                           }`}>{ch.name}</span>
                           {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-[#e11d48] animate-ping" />}
                         </div>
-                        <span className="text-[10px] text-zinc-500 block font-mono">{ch.mode}</span>
-                        <span className="text-[10px] text-[#e11d48] font-mono font-bold block mt-1">{ch.rate}</span>
+                        <span className="text-[13px] text-zinc-500 block font-mono">{ch.mode}</span>
+                        <span className="text-[13px] text-[#e11d48] font-mono font-bold block mt-1">{ch.rate}</span>
                       </button>
                     );
                   })}
@@ -243,7 +243,7 @@ export default function AboutTeaser({ content }: AboutTeaserProps) {
                     }`}>
                       YOUR WORK, PROTECTED
                     </span>
-                    <span className={`text-[11px] font-light ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
+                    <span className={`text-[14px] font-light ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
                       Content ID set up on every release
                     </span>
                   </div>
@@ -263,7 +263,7 @@ export default function AboutTeaser({ content }: AboutTeaserProps) {
                     }`}>
                       TAMIL FIRST
                     </span>
-                    <span className={`text-[11px] font-light ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
+                    <span className={`text-[14px] font-light ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
                       Made for Tamil listeners in India and abroad
                     </span>
                   </div>

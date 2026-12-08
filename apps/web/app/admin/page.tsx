@@ -71,10 +71,10 @@ export default function AdminDashboardPage() {
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-[10px] uppercase font-bold tracking-widest text-[#e11d48] bg-[#e11d48]/10 px-2.5 py-0.5 rounded-full border border-[#e11d48]/20">
+              <span className="text-[13px] uppercase font-bold tracking-widest text-[#e11d48] bg-[#e11d48]/10 px-2.5 py-0.5 rounded-full border border-[#e11d48]/20">
                 One Roof Central CMS
               </span>
-              <span className="text-[10px] font-semibold text-emerald-500 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20 inline-flex items-center gap-1">
+              <span className="text-[13px] font-semibold text-emerald-500 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20 inline-flex items-center gap-1">
                 <ShieldCheck className="w-3 h-3" />
                 Protected Session
               </span>
@@ -132,7 +132,7 @@ export default function AdminDashboardPage() {
           <div className="text-xs font-bold uppercase tracking-wider text-zinc-600">
             Cinema Films & Teasers
           </div>
-          <div className="mt-3 pt-3 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-[11px] text-zinc-500">
+          <div className="mt-3 pt-3 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-[14px] text-zinc-500">
             <span>Live on /movies</span>
             <span className="text-amber-500 font-semibold">
               {movies.filter((m) => m.featured).length} Featured
@@ -163,7 +163,7 @@ export default function AdminDashboardPage() {
           <div className="text-xs font-bold uppercase tracking-wider text-zinc-600">
             Master Audio Tracks
           </div>
-          <div className="mt-3 pt-3 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-[11px] text-zinc-500">
+          <div className="mt-3 pt-3 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-[14px] text-zinc-500">
             <span>Live on /music</span>
             <span className="text-[#e11d48] font-semibold">
               {musicList.filter((m) => m.featured).length} Spotlight
@@ -194,10 +194,10 @@ export default function AdminDashboardPage() {
           <div className="text-xs font-bold uppercase tracking-wider text-zinc-600">
             Press & Booking Enquiries
           </div>
-          <div className="mt-3 pt-3 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-[11px] text-zinc-500">
+          <div className="mt-3 pt-3 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-[14px] text-zinc-500">
             <span>Inbound Messages</span>
             {unreadCount > 0 ? (
-              <span className="px-2 py-0.5 rounded-full bg-[#e11d48] text-white font-bold text-[10px]">
+              <span className="px-2 py-0.5 rounded-full bg-[#e11d48] text-white font-bold text-[13px]">
                 {unreadCount} Unread
               </span>
             ) : (
@@ -260,7 +260,7 @@ export default function AdminDashboardPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="text-xs font-bold truncate">{movie.title}</div>
-                      <div className="text-[11px] text-zinc-600 flex items-center gap-2 mt-0.5">
+                      <div className="text-[14px] text-zinc-600 flex items-center gap-2 mt-0.5">
                         <span>{movie.year}</span>
                         <span>•</span>
                         <span>{movie.duration}</span>
@@ -269,7 +269,7 @@ export default function AdminDashboardPage() {
                       </div>
                     </div>
                     {movie.featured && (
-                      <span className="text-[9px] uppercase font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 shrink-0">
+                      <span className="text-[12px] uppercase font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 shrink-0">
                         Featured
                       </span>
                     )}
@@ -349,14 +349,14 @@ export default function AdminDashboardPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="text-xs font-bold truncate">{item.title}</div>
-                      <div className="text-[11px] text-zinc-600 flex items-center gap-2 mt-0.5">
+                      <div className="text-[14px] text-zinc-600 flex items-center gap-2 mt-0.5">
                         <span className="truncate">{item.artist}</span>
                         <span>•</span>
                         <span>{item.duration}</span>
                       </div>
                     </div>
                     {item.featured && (
-                      <span className="text-[9px] uppercase font-bold px-2 py-0.5 rounded-full bg-rose-500/10 text-[#e11d48] border border-rose-500/20 shrink-0">
+                      <span className="text-[12px] uppercase font-bold px-2 py-0.5 rounded-full bg-rose-500/10 text-[#e11d48] border border-rose-500/20 shrink-0">
                         Spotlight
                       </span>
                     )}

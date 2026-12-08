@@ -142,7 +142,7 @@ export default function AboutArchitecturalHero() {
               >
                 ONE ROOF
               </span>
-              <span className="text-[10px] text-zinc-500 uppercase tracking-wider block">
+              <span className="text-[13px] text-zinc-500 uppercase tracking-wider block">
                 ENTERTAINMENT · SINCE 2025
               </span>
             </div>
@@ -152,12 +152,12 @@ export default function AboutArchitecturalHero() {
           <div className="flex items-center space-x-8 text-right">
             <div>
               <span className="text-xs font-mono font-bold text-[#e11d48] block">SINCE 2025</span>
-              <span className="text-[11px] text-zinc-500 tracking-wide block">
+              <span className="text-[14px] text-zinc-500 tracking-wide block">
                 Everything a Tamil Artist Needs, Under One Roof
               </span>
             </div>
 
-            <div className="hidden sm:flex flex-col text-left text-[11px] text-zinc-500 space-y-0.5 font-mono">
+            <div className="hidden sm:flex flex-col text-left text-[14px] text-zinc-500 space-y-0.5 font-mono">
               <span className="hover:text-[#e11d48] transition-colors">— Release</span>
               <span className="hover:text-[#e11d48] transition-colors">— Protect</span>
               <span className="hover:text-[#e11d48] transition-colors">— Promote</span>
@@ -230,7 +230,7 @@ export default function AboutArchitecturalHero() {
                     >
                       <div className="flex items-center space-x-1.5 mb-1 text-[#e11d48]">
                         <Compass className="w-3.5 h-3.5" />
-                        <span className="text-[10px] font-bold uppercase tracking-wider">
+                        <span className="text-[13px] font-bold uppercase tracking-wider">
                           Acoustic Engineering
                         </span>
                       </div>
@@ -242,7 +242,7 @@ export default function AboutArchitecturalHero() {
                         {spot.title}
                       </h4>
                       <p
-                        className={`text-[11px] mt-1 leading-relaxed font-light ${
+                        className={`text-[14px] mt-1 leading-relaxed font-light ${
                           isDark ? "text-zinc-300" : "text-zinc-600"
                         }`}
                       >
@@ -336,7 +336,7 @@ export default function AboutArchitecturalHero() {
               {["YT", "IG", "FB"].map((net) => (
                 <span
                   key={net}
-                  className={`w-8 h-8 rounded-full border flex items-center justify-center text-[10px] font-bold transition-colors cursor-pointer shadow-sm ${
+                  className={`w-9 h-9 rounded-full border flex items-center justify-center text-[12px] font-bold transition-colors cursor-pointer shadow-sm ${
                     isDark
                       ? "bg-[#16161D] border-white/10 text-zinc-300 hover:text-[#e11d48] hover:border-[#e11d48]"
                       : "bg-white border-black/10 text-zinc-700 hover:text-[#e11d48] hover:border-[#e11d48]"

@@ -58,7 +58,7 @@ function LoginForm() {
         <OneRoofLogo size="lg" variant="stacked" className="mb-4" />
         <div className="flex items-center space-x-1.5 mt-2">
           <ShieldCheck className="w-3.5 h-3.5 text-[#e11d48]" />
-          <p className="text-[11px] text-[#e11d48] font-bold tracking-widest uppercase">
+          <p className="text-[14px] text-[#e11d48] font-bold tracking-widest uppercase">
             Secured Access Portal
           </p>
         </div>
@@ -94,7 +94,7 @@ function LoginForm() {
             <label className="text-xs font-semibold tracking-wider text-zinc-600 uppercase">
               Password
             </label>
-            <span className="text-[11px] text-zinc-500">Default: admin123</span>
+            <span className="text-[14px] text-zinc-500">Default: admin123</span>
           </div>
           <div className="relative">
             <input

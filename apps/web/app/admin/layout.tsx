@@ -125,7 +125,7 @@ export default function AdminLayout({
                 </div>
                 {item.badge && unreadCount > 0 && (
                   <span
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                    className={`px-2 py-0.5 rounded-full text-[12px] font-bold ${
                       isActive
                         ? "bg-white text-[#e11d48]"
                         : "bg-[#e11d48] text-white"

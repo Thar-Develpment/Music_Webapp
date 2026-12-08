@@ -192,7 +192,7 @@ export default function AdminEnquiriesPage() {
                   </div>
 
                   <div className="flex items-center justify-between sm:justify-end space-x-4 self-stretch sm:self-center shrink-0">
-                    <span className="text-[11px] text-zinc-500 flex items-center space-x-1">
+                    <span className="text-[14px] text-zinc-500 flex items-center space-x-1">
                       <Clock className="w-3 h-3 text-[#D4AF37]" />
                       <span>{formattedDate}</span>
                     </span>
@@ -258,7 +258,7 @@ export default function AdminEnquiriesPage() {
               </div>
 
               <div className="p-5 rounded-2xl bg-black/50 border border-white/10 mt-4">
-                <span className="text-[10px] uppercase font-bold tracking-widest text-[#D4AF37] block mb-2">
+                <span className="text-[13px] uppercase font-bold tracking-widest text-[#D4AF37] block mb-2">
                   Message Body (180 chars max)
                 </span>
                 <p className="text-zinc-100 text-sm leading-relaxed font-light">

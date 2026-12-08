@@ -156,7 +156,7 @@ export default function ArtistsGrid({ artists = [], managers = [] }: ArtistsGrid
                     />
                   </div>
                   <span
-                    className={`mt-2 text-[11px] font-bold tracking-wider uppercase truncate max-w-[85px] transition-colors ${
+                    className={`mt-2 text-[13px] font-bold tracking-wider uppercase truncate max-w-[85px] transition-colors ${
                       isSelected
                         ? "text-[#e11d48]"
                         : isDark
@@ -180,7 +180,7 @@ export default function ArtistsGrid({ artists = [], managers = [] }: ArtistsGrid
           {/* Top Brand Pill */}
           <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glass-frosted border border-[#e11d48]/35 shadow-sm mb-8">
             <Radio className="w-3.5 h-3.5 text-[#e11d48] animate-pulse" />
-            <span className="text-[11px] font-bold tracking-[0.25em] text-[#e11d48] uppercase">
+            <span className="text-[14px] font-bold tracking-[0.25em] text-[#e11d48] uppercase">
               ONE ROOF ORIGINALS
             </span>
           </div>
@@ -289,7 +289,7 @@ export default function ArtistsGrid({ artists = [], managers = [] }: ArtistsGrid
                     {/* Top Status Badge */}
                     <div className="absolute top-4 right-4 flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/20">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#e11d48] animate-ping" />
-                      <span className="text-[10px] uppercase font-bold tracking-wider text-white">
+                      <span className="text-[13px] uppercase font-bold tracking-wider text-white">
                         {artist.genre}
                       </span>
                     </div>
@@ -424,7 +424,7 @@ export default function ArtistsGrid({ artists = [], managers = [] }: ArtistsGrid
                   }`}>
                     {activeArtist.name || "One Roof Artist"}
                   </span>
-                  <span className={`text-[10px] font-mono truncate max-w-[140px] ${
+                  <span className={`text-[13px] font-mono truncate max-w-[140px] ${
                     isDark ? "text-zinc-600" : "text-zinc-500"
                   }`}>
                     One Roof Artist

@@ -339,7 +339,7 @@ export default function AdminMoviesPage() {
             <div className="font-bold uppercase tracking-wider text-amber-200">
               Supabase Database Not Configured in Production
             </div>
-            <p className="text-zinc-300 leading-relaxed text-[11px]">
+            <p className="text-zinc-300 leading-relaxed text-[14px]">
               The app is currently falling back to temporary in-memory storage because production environment variables
               (<code className="bg-black/40 px-1 py-0.5 rounded text-amber-300 font-mono">NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
               <code className="bg-black/40 px-1 py-0.5 rounded text-amber-300 font-mono">SUPABASE_SERVICE_ROLE_KEY</code>) are missing.
@@ -443,7 +443,7 @@ export default function AdminMoviesPage() {
                           {movie.title}
                         </span>
                         {movie.featured && (
-                          <span className="px-2 py-0.5 rounded-full bg-[#e11d48]/10 text-[#e11d48] border border-[#e11d48]/30 text-[9px] font-bold uppercase">
+                          <span className="px-2 py-0.5 rounded-full bg-[#e11d48]/10 text-[#e11d48] border border-[#e11d48]/30 text-[12px] font-bold uppercase">
                             Featured
                           </span>
                         )}
@@ -458,7 +458,7 @@ export default function AdminMoviesPage() {
                       <div className="text-[var(--foreground)] font-bold text-xs uppercase tracking-wide">
                         {movie.year} • {movie.duration}
                       </div>
-                      <div className="text-[11px] text-zinc-600 mt-0.5">
+                      <div className="text-[14px] text-zinc-600 mt-0.5">
                         Dir. {movie.director}
                       </div>
                     </td>
@@ -519,7 +519,7 @@ export default function AdminMoviesPage() {
                   <h3 className="font-heading font-extrabold text-lg sm:text-xl uppercase tracking-wide text-[var(--foreground)]">
                     {editingMovie ? "Edit Cinema Release" : "Publish New Movie"}
                   </h3>
-                  <p className="text-[11px] text-zinc-600">
+                  <p className="text-[14px] text-zinc-600">
                     Configure YouTube video stream, metadata, cinema poster, and hero spotlight
                   </p>
                 </div>
@@ -544,7 +544,7 @@ export default function AdminMoviesPage() {
                     <span>YouTube Stream &amp; Auto-Sync</span>
                   </div>
                   {fetchingYouTube && (
-                    <span className="text-[11px] text-[#e11d48] flex items-center space-x-1 font-medium">
+                    <span className="text-[14px] text-[#e11d48] flex items-center space-x-1 font-medium">
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
                       <span>Syncing YouTube data...</span>
                     </span>
@@ -573,7 +573,7 @@ export default function AdminMoviesPage() {
                 </div>
 
                 {youtubeMeta ? (
-                  <div className="flex items-center justify-between text-[11px] text-zinc-600 p-2.5 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.05]">
+                  <div className="flex items-center justify-between text-[14px] text-zinc-600 p-2.5 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.05]">
                     <span className="truncate pr-2">
                       Linked: <strong className="text-[var(--foreground)]">{youtubeMeta.title}</strong>
                     </span>
@@ -583,7 +583,7 @@ export default function AdminMoviesPage() {
                     </span>
                   </div>
                 ) : (
-                  <p className="text-[11px] text-zinc-500">
+                  <p className="text-[14px] text-zinc-500">
                     Paste a link to auto-fill title, description, and thumbnail from YouTube. You can also customize them below.
                   </p>
                 )}
@@ -596,18 +596,18 @@ export default function AdminMoviesPage() {
                     <Clapperboard className="w-4 h-4 text-[#e11d48]" />
                     <span>Film Details &amp; Synopsis</span>
                   </div>
-                  <span className="text-[10px] text-zinc-600 uppercase tracking-widest font-mono">Cinema Metadata</span>
+                  <span className="text-[13px] text-zinc-600 uppercase tracking-widest font-mono">Cinema Metadata</span>
                 </div>
 
                 {/* Title */}
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-[11px] font-semibold uppercase tracking-wider text-zinc-600">
+                    <label className="text-[14px] font-semibold uppercase tracking-wider text-zinc-600">
                       Movie Title
                     </label>
                     {userEditedFields.title ? (
                       <div className="flex items-center space-x-2">
-                        <span className="text-[10px] font-semibold text-amber-500 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
+                        <span className="text-[13px] font-semibold text-amber-500 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
                           Custom Title
                         </span>
                         {youtubeMeta?.title && (
@@ -617,7 +617,7 @@ export default function AdminMoviesPage() {
                               setFormData((prev) => ({ ...prev, title: youtubeMeta.title }));
                               setUserEditedFields((prev) => ({ ...prev, title: false }));
                             }}
-                            className="text-[10px] text-[#e11d48] hover:underline flex items-center space-x-1 cursor-pointer"
+                            className="text-[13px] text-[#e11d48] hover:underline flex items-center space-x-1 cursor-pointer"
                           >
                             <RotateCcw className="w-2.5 h-2.5" />
                             <span>Revert to YouTube</span>
@@ -625,7 +625,7 @@ export default function AdminMoviesPage() {
                         )}
                       </div>
                     ) : (
-                      <span className="text-[10px] font-semibold text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full flex items-center space-x-1">
+                      <span className="text-[13px] font-semibold text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full flex items-center space-x-1">
                         <Sparkles className="w-2.5 h-2.5" />
                         <span>YouTube Fallback</span>
                       </span>
@@ -646,12 +646,12 @@ export default function AdminMoviesPage() {
                 {/* Description */}
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-[11px] font-semibold uppercase tracking-wider text-zinc-600">
+                    <label className="text-[14px] font-semibold uppercase tracking-wider text-zinc-600">
                       Synopsis / Description
                     </label>
                     {userEditedFields.description ? (
                       <div className="flex items-center space-x-2">
-                        <span className="text-[10px] font-semibold text-amber-500 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
+                        <span className="text-[13px] font-semibold text-amber-500 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
                           Custom Description
                         </span>
                         {youtubeMeta?.description && (
@@ -661,7 +661,7 @@ export default function AdminMoviesPage() {
                               setFormData((prev) => ({ ...prev, description: youtubeMeta.description }));
                               setUserEditedFields((prev) => ({ ...prev, description: false }));
                             }}
-                            className="text-[10px] text-[#e11d48] hover:underline flex items-center space-x-1 cursor-pointer"
+                            className="text-[13px] text-[#e11d48] hover:underline flex items-center space-x-1 cursor-pointer"
                           >
                             <RotateCcw className="w-2.5 h-2.5" />
                             <span>Revert to YouTube</span>
@@ -669,7 +669,7 @@ export default function AdminMoviesPage() {
                         )}
                       </div>
                     ) : (
-                      <span className="text-[10px] font-semibold text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full flex items-center space-x-1">
+                      <span className="text-[13px] font-semibold text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full flex items-center space-x-1">
                         <Sparkles className="w-2.5 h-2.5" />
                         <span>YouTube Fallback</span>
                       </span>
@@ -690,7 +690,7 @@ export default function AdminMoviesPage() {
                 {/* Director, Year, Duration (Clean 3-column layout; genre is permanently removed) */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 block">
+                    <label className="text-[14px] font-semibold uppercase tracking-wider text-zinc-600 block">
                       Director / Creator
                     </label>
                     <input
@@ -705,7 +705,7 @@ export default function AdminMoviesPage() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 block">
+                    <label className="text-[14px] font-semibold uppercase tracking-wider text-zinc-600 block">
                       Release Year
                     </label>
                     <input
@@ -717,7 +717,7 @@ export default function AdminMoviesPage() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 block">
+                    <label className="text-[14px] font-semibold uppercase tracking-wider text-zinc-600 block">
                       Duration
                     </label>
                     <input
@@ -739,13 +739,13 @@ export default function AdminMoviesPage() {
                     <span>Cinematic Poster Artwork</span>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <span className="text-[10px] text-zinc-600 uppercase tracking-widest font-mono">16:9 Widescreen</span>
+                    <span className="text-[13px] text-zinc-600 uppercase tracking-widest font-mono">16:9 Widescreen</span>
                     {userEditedFields.thumbnailUrl ? (
-                      <span className="text-[10px] font-semibold text-amber-500 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
+                      <span className="text-[13px] font-semibold text-amber-500 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
                         Custom File
                       </span>
                     ) : (
-                      <span className="text-[10px] font-semibold text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+                      <span className="text-[13px] font-semibold text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
                         YouTube Fallback
                       </span>
                     )}
@@ -800,7 +800,7 @@ export default function AdminMoviesPage() {
                     <div className="text-xs font-bold text-[var(--foreground)] uppercase tracking-wide">
                       {userEditedFields.thumbnailUrl ? "Custom Poster Active" : "Original YouTube Thumbnail"}
                     </div>
-                    <p className="text-[11px] text-zinc-600">
+                    <p className="text-[14px] text-zinc-600">
                       Standard 16:9 cinema aspect ratio. The thumbnail automatically adapts to desktop banners and mobile previews.
                     </p>
                     {userEditedFields.thumbnailUrl && youtubeMeta?.thumbnailUrl && (
@@ -810,7 +810,7 @@ export default function AdminMoviesPage() {
                           setFormData((prev) => ({ ...prev, thumbnailUrl: youtubeMeta.thumbnailUrl }));
                           setUserEditedFields((prev) => ({ ...prev, thumbnailUrl: false }));
                         }}
-                        className="text-[11px] text-[#e11d48] hover:underline font-semibold flex items-center space-x-1 cursor-pointer pt-0.5"
+                        className="text-[14px] text-[#e11d48] hover:underline font-semibold flex items-center space-x-1 cursor-pointer pt-0.5"
                       >
                         <RotateCcw className="w-3 h-3" />
                         <span>Revert to original YouTube thumbnail</span>
@@ -827,7 +827,7 @@ export default function AdminMoviesPage() {
                     <Sparkles className="w-3.5 h-3.5 text-[#e11d48]" />
                     <span>Hero Premiere Spotlight</span>
                   </div>
-                  <p className="text-[11px] text-zinc-600">
+                  <p className="text-[14px] text-zinc-600">
                     Feature this film prominently in the hero video banner on the cinema portal.
                   </p>
                 </div>
@@ -846,7 +846,7 @@ export default function AdminMoviesPage() {
 
             {/* Modal Footer (Sticky) */}
             <div className="p-4 sm:p-5 border-t border-[var(--subtle-border)] bg-[var(--card)]/95 backdrop-blur-sm flex items-center justify-between shrink-0 z-10">
-              <div className="hidden sm:block text-[11px] text-zinc-600">
+              <div className="hidden sm:block text-[14px] text-zinc-600">
                 All cinema metadata persists to Supabase database.
               </div>
               <div className="flex items-center space-x-3 w-full sm:w-auto justify-end">

@@ -339,7 +339,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
 
                         {/* Genre */}
                         <td className="py-4 px-4 hidden sm:table-cell whitespace-nowrap">
-                          <span className="px-2.5 py-1 rounded-full border border-[var(--subtle-border)] text-[10px] font-semibold text-zinc-600">
+                          <span className="px-2.5 py-1 rounded-full border border-[var(--subtle-border)] text-[13px] font-semibold text-zinc-600">
                             {track.genre}
                           </span>
                         </td>
@@ -441,7 +441,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                   <div className="absolute bottom-3 left-3 right-3">
-                    <span className="px-2.5 py-1 rounded-full bg-[#e11d48] text-white text-[10px] font-bold uppercase tracking-wider">
+                    <span className="px-2.5 py-1 rounded-full bg-[#e11d48] text-white text-[13px] font-bold uppercase tracking-wider">
                       {selectedTrack.genre}
                     </span>
                   </div>
@@ -465,7 +465,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
               <div className="flex items-end justify-center space-x-1.5 h-8 py-1 bg-black/40 rounded-xl px-4 border border-white/5 mt-4 w-full max-w-sm">
                 <div className="flex items-center space-x-1 text-xs text-zinc-600 mr-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#e11d48] animate-ping" />
-                  <span className="text-[9px] font-bold uppercase tracking-widest text-[#e11d48]">
+                  <span className="text-[12px] font-bold uppercase tracking-widest text-[#e11d48]">
                     {isPlaying ? "Transmitting" : "Ready"}
                   </span>
                 </div>
@@ -569,7 +569,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
 
               {/* External Streaming Platform Hub */}
               <div className="pt-4 border-t border-white/10 space-y-3">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 block">
+                <span className="text-[14px] font-bold uppercase tracking-wider text-zinc-600 block">
                   Listen on Streaming Platforms
                 </span>
                 <div className="flex flex-wrap items-center gap-2.5">

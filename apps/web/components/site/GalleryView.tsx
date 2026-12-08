@@ -159,14 +159,14 @@ export default function GalleryView({ categories, items }: GalleryViewProps) {
             </span>
 
             <span
-              className={`rotate-[-90deg] origin-left translate-y-12 text-[10px] font-mono tracking-[0.3em] uppercase whitespace-nowrap ${
+              className={`rotate-[-90deg] origin-left translate-y-12 text-[12px] font-mono tracking-[0.3em] uppercase whitespace-nowrap ${
                 isDark ? "text-zinc-600" : "text-zinc-500"
               }`}
             >
               ▾ NOVEMBER 2026 ▾
             </span>
 
-            <span className="text-[9px] font-mono text-zinc-500 tracking-widest">
+            <span className="text-[12px] font-mono text-zinc-500 tracking-widest">
               © One Roof Entertainment
             </span>
           </div>
@@ -231,7 +231,7 @@ export default function GalleryView({ categories, items }: GalleryViewProps) {
                 >
                   {/* Subtle Grid Index Stamp */}
                   <div
-                    className={`flex items-center justify-between text-[10px] font-mono z-20 ${
+                    className={`flex items-center justify-between text-[13px] font-mono z-20 ${
                       isDark ? "text-zinc-600" : "text-zinc-500"
                     }`}
                   >
@@ -268,7 +268,7 @@ export default function GalleryView({ categories, items }: GalleryViewProps) {
                         >
                           {item.title}
                         </h4>
-                        <span className="text-[10px] font-bold text-[#e11d48] uppercase tracking-wider flex items-center space-x-1 mt-1">
+                        <span className="text-[13px] font-bold text-[#e11d48] uppercase tracking-wider flex items-center space-x-1 mt-1">
                           <span>FEATURED REEL</span>
                           <ArrowRight className="w-3 h-3" />
                         </span>
@@ -285,7 +285,7 @@ export default function GalleryView({ categories, items }: GalleryViewProps) {
                         {item.title}
                       </h4>
                       <div
-                        className={`mt-2 flex items-center space-x-1.5 text-[11px] font-bold transition-colors ${
+                        className={`mt-2 flex items-center space-x-1.5 text-[14px] font-bold transition-colors ${
                           isDark
                             ? "text-zinc-600 group-hover:text-white"
                             : "text-zinc-500 group-hover:text-black"
@@ -314,7 +314,7 @@ export default function GalleryView({ categories, items }: GalleryViewProps) {
               isDark ? "border-white/10 text-zinc-400" : "border-black/[0.08] text-zinc-600"
             }`}
           >
-            <span className="font-mono text-[11px]">
+            <span className="font-mono text-[14px]">
               Hover a photo to preview it. Click to see it full screen.
             </span>
             <button
@@ -366,7 +366,7 @@ export default function GalleryView({ categories, items }: GalleryViewProps) {
                   </div>
 
                   <div>
-                    <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-bold tracking-widest text-white uppercase mb-2 border border-white/30">
+                    <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[13px] font-bold tracking-widest text-white uppercase mb-2 border border-white/30">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#e11d48]" />
                       <span>
                         {item.media.kind === "video" ? "Master Film Reel" : "35mm Photography"}
