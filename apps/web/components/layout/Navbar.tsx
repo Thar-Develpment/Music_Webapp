@@ -10,7 +10,7 @@ import {
   Lock,
   ArrowUpRight,
 } from "lucide-react";
-import { InstagramIcon, YoutubeIcon, FacebookIcon } from "@/components/ui/SocialIcons";
+import { InstagramIcon, YoutubeIcon } from "@/components/ui/SocialIcons";
 import { motion, AnimatePresence } from "motion/react";
 import { useTheme } from "@/components/theme/ThemeProvider";
 import OneRoofLogo from "@/components/ui/OneRoofLogo";
@@ -143,21 +143,6 @@ export default function Navbar({
                   aria-label="YouTube"
                 >
                   <YoutubeIcon className="w-4 h-4" />
-                </a>
-              )}
-              {socialLinks.facebook && (
-                <a
-                  href={socialLinks.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-200 ${
-                    isDark
-                      ? "border-white/10 bg-white/[0.04] text-zinc-300 hover:text-[#e11d48] hover:border-[#e11d48]/40"
-                      : "border-black/[0.08] bg-black/[0.02] text-zinc-600 hover:text-[#e11d48] hover:border-[#e11d48]/40"
-                  }`}
-                  aria-label="Facebook"
-                >
-                  <FacebookIcon className="w-4 h-4" />
                 </a>
               )}
             </div>

@@ -6,6 +6,7 @@ import { Testimonial } from "@music-label/shared";
 import { MotionReveal } from "@/components/animations/MotionReveal";
 import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
 import { useTheme } from "@/components/theme/ThemeProvider";
+import { SmartImage } from "@/components/ui/SmartImage";
 
 interface TestimonialSliderProps {
   testimonials: Testimonial[];
@@ -96,11 +97,13 @@ export default function TestimonialSlider({
                     <div className={`mt-10 flex items-center space-x-4 pt-8 border-t w-full justify-center ${
                       isDark ? "border-white/10" : "border-black/[0.08]"
                     }`}>
-                      <div className="w-14 h-14 rounded-full overflow-hidden border-2 border-[#e11d48]/50 shadow-md shadow-[#e11d48]/15">
-                        <img
+                      <div className="relative w-14 h-14 rounded-full overflow-hidden border-2 border-[#e11d48]/50 shadow-md shadow-[#e11d48]/15">
+                        <SmartImage
                           src={t?.photoUrl || "/logo-icon.png"}
                           alt={t?.name || "Testimonial"}
-                          className="w-full h-full object-cover"
+                          fill
+                          sizes="56px"
+                          className="object-cover"
                         />
                       </div>
                       <div className="text-left">

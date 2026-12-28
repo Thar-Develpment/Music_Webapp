@@ -8,6 +8,7 @@ interface OneRoofLogoProps {
   size?: "sm" | "md" | "lg" | "xl";
   variant?: "horizontal" | "stacked" | "icon";
   showText?: boolean;
+  tone?: "default" | "white";
   className?: string;
   priority?: boolean;
 }
@@ -16,10 +17,12 @@ export default function OneRoofLogo({
   size = "md",
   variant = "horizontal",
   showText = true,
+  tone = "default",
   className = "",
   priority = false,
 }: OneRoofLogoProps) {
   const { isDark } = useTheme();
+  const isWhite = tone === "white";
 
   // Size configurations
   const iconSizes = {
@@ -65,7 +68,9 @@ export default function OneRoofLogo({
           <img
             src="/logo-icon.png"
             alt="One Roof Logo"
-            className="w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+            className={`w-auto object-contain transition-transform duration-300 group-hover:scale-105 ${
+              isWhite ? "brightness-0 invert" : ""
+            }`}
             style={{ height: iconDim.height }}
           />
         </div>
@@ -82,27 +87,35 @@ export default function OneRoofLogo({
           <img
             src="/logo-icon.png"
             alt="One Roof"
-            className="w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-md"
+            className={`w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-md ${
+              isWhite ? "brightness-0 invert" : ""
+            }`}
             style={{ height: iconDim.height * 1.3 }}
           />
         </div>
         <div className="flex flex-col items-center">
           <span
             className={`font-heading font-black leading-none uppercase ${
-              isDark ? "text-white" : "text-[#09090B]"
+              isWhite || isDark ? "text-white" : "text-[#09090B]"
             } ${textDim.title}`}
           >
             ONE ROOF
           </span>
           <span
             className={`font-medium uppercase leading-relaxed mt-1 ${
-              isDark ? "text-zinc-300" : "text-zinc-700"
+              isWhite ? "text-white/90" : isDark ? "text-zinc-300" : "text-zinc-700"
             } ${textDim.subtitle}`}
           >
             ENTERTAINMENT
           </span>
           {/* Prismatic rainbow underline matching logo */}
-          <div className="w-full mt-1.5 h-[2px] rounded-full bg-gradient-to-r from-[#2563EB] via-[#7C3AED] via-[#E11D48] via-[#EA580C] to-[#FACC15]" />
+          <div
+            className={`w-full mt-1.5 h-[2px] rounded-full ${
+              isWhite
+                ? "bg-white/60"
+                : "bg-gradient-to-r from-[#2563EB] via-[#7C3AED] via-[#E11D48] via-[#EA580C] to-[#FACC15]"
+            }`}
+          />
         </div>
       </div>
     );
@@ -117,7 +130,9 @@ export default function OneRoofLogo({
         <img
           src="/logo-icon.png"
           alt="One Roof Icon"
-          className="w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-sm"
+          className={`w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-sm ${
+            isWhite ? "brightness-0 invert" : ""
+          }`}
           style={{ height: iconDim.height }}
         />
       </div>
@@ -125,7 +140,7 @@ export default function OneRoofLogo({
       <div className="flex flex-col justify-center">
         <span
           className={`font-heading font-black leading-none uppercase ${
-            isDark ? "text-white" : "text-[#09090B]"
+            isWhite || isDark ? "text-white" : "text-[#09090B]"
           } ${textDim.title}`}
         >
           ONE ROOF
@@ -133,13 +148,19 @@ export default function OneRoofLogo({
         <div className="relative inline-block mt-1">
           <span
             className={`font-bold uppercase block leading-none ${
-              isDark ? "text-zinc-300" : "text-zinc-800"
+              isWhite ? "text-white/90" : isDark ? "text-zinc-300" : "text-zinc-800"
             } ${textDim.subtitle}`}
           >
             ENTERTAINMENT
           </span>
           {/* Signature Multi-Color Spectrum Accent Underline */}
-          <div className="w-full mt-1 h-[2px] rounded-full bg-gradient-to-r from-[#2563EB] via-[#7C3AED] via-[#E11D48] via-[#EA580C] to-[#FACC15]" />
+          <div
+            className={`w-full mt-1 h-[2px] rounded-full ${
+              isWhite
+                ? "bg-white/60"
+                : "bg-gradient-to-r from-[#2563EB] via-[#7C3AED] via-[#E11D48] via-[#EA580C] to-[#FACC15]"
+            }`}
+          />
         </div>
       </div>
     </div>

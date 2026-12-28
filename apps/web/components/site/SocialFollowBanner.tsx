@@ -71,24 +71,7 @@ export default function SocialFollowBanner({ socialLinks }: SocialFollowBannerPr
                 }`}
               >
                 <YoutubeIcon className="w-4 h-4 text-[#e11d48]" />
-                <span>YouTube Channel</span>
-                <ArrowUpRight className="w-4 h-4 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-[#e11d48]" />
-              </a>
-            )}
-
-            {socialLinks.facebook && (
-              <a
-                href={socialLinks.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`group inline-flex items-center space-x-3 px-6 py-3.5 rounded-full border hover:border-[#e11d48] font-medium text-sm transition-all shadow-sm ${
-                  isDark
-                    ? "bg-[#121217] border-white/10 text-white"
-                    : "bg-white border-black/10 text-zinc-900"
-                }`}
-              >
-                <FacebookIcon className="w-4 h-4 text-[#e11d48]" />
-                <span>Facebook</span>
+                <span>YouTube</span>
                 <ArrowUpRight className="w-4 h-4 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-[#e11d48]" />
               </a>
             )}

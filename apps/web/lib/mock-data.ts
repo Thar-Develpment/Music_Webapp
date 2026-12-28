@@ -35,7 +35,7 @@ export const initialSettings: Setting = {
   theme: "white",
   socialLinks: {
     instagram: "https://instagram.com/oneroofentertainment",
-    youtube: "https://youtube.com/@oneroofentertainment",
+    youtube: "https://www.youtube.com/@oneroofentertainment",
     facebook: "https://facebook.com/oneroofentertainment",
     spotify: "https://open.spotify.com",
     soundcloud: "https://soundcloud.com",
@@ -57,15 +57,14 @@ export const initialHomeContent: HomePageContent = {
       "Tamil movies, devotional and independent music, and the people who help artists release, protect and grow their work.",
     introText:
       "We make Tamil movies, comedy and music, and we help artists put their own songs out into the world. Distribution, copyright, YouTube and visuals, handled by one team under one roof.",
-    featuredVideoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    featuredVideoUrl: "https://www.youtube.com/@oneroofentertainment",
     ctaPrimaryText: "Meet Our Artists",
     ctaSecondaryText: "Watch on YouTube",
   },
   aboutTeaser: {
     heading: "EVERYTHING AN ARTIST NEEDS, IN ONE PLACE",
     bio: "Most artists end up chasing a distributor, an editor, a poster designer and someone who \"knows YouTube\". We started One Roof so you could deal with one team instead. We release your song, protect it from re-uploads, shoot the video and push it on our own channel.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=1200&auto=format&fit=crop",
+    imageUrl: "/images/studio-chennai.jpg",
     buttonText: "Read Our Story",
   },
 };
@@ -78,9 +77,9 @@ export const initialAboutContent: AboutPageContent = {
   mission:
     "To help Tamil artists release their work properly, keep the credit and the earnings, and reach the people it was made for.",
   collageImages: [
-    "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1000&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1000&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?q=80&w=1000&auto=format&fit=crop",
+    "/images/studio-chennai.jpg",
+    "/images/hero-tamil-stage.jpg",
+    "/images/movie-madurai-veedhi.jpg",
     "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1000&auto=format&fit=crop",
   ],
 };
@@ -118,7 +117,7 @@ export const initialTracks: Track[] = [
     artist: "Karthik Raja & Shreya",
     album: "One Roof Originals",
     duration: "4:12",
-    audioUrl: "/audio/track-2.mp3",
+    audioUrl: "/audio/track-1.mp3",
     coverUrl:
       "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop",
     badge: "Melody",
@@ -133,7 +132,7 @@ export const initialTracks: Track[] = [
     artist: "Muthu & Team",
     album: "Gramathu Isai Vol. 1",
     duration: "3:20",
-    audioUrl: "/audio/track-3.mp3",
+    audioUrl: "/audio/track-1.mp3",
     coverUrl:
       "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=800&auto=format&fit=crop",
     badge: "Folk",
@@ -148,7 +147,7 @@ export const initialTracks: Track[] = [
     artist: "Dharshan",
     album: "Rise Up Tamil",
     duration: "3:10",
-    audioUrl: "/audio/track-4.mp3",
+    audioUrl: "/audio/track-1.mp3",
     coverUrl:
       "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=800&auto=format&fit=crop",
     badge: "Motivational",
@@ -177,7 +176,7 @@ export const initialArtists: Artist[] = [
     photoUrl:
       "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop",
     spotifyUrl: "https://open.spotify.com",
-    audioUrl: "/audio/track-2.mp3",
+    audioUrl: "/audio/track-1.mp3",
     featuredTrackTitle: "Kanden Unnai",
     order: 2,
   },
@@ -188,7 +187,7 @@ export const initialArtists: Artist[] = [
     photoUrl:
       "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=800&auto=format&fit=crop",
     spotifyUrl: "https://open.spotify.com",
-    audioUrl: "/audio/track-3.mp3",
+    audioUrl: "/audio/track-1.mp3",
     featuredTrackTitle: "Oor Kuruvi",
     order: 3,
   },
@@ -199,7 +198,7 @@ export const initialArtists: Artist[] = [
     photoUrl:
       "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop",
     spotifyUrl: "https://open.spotify.com",
-    audioUrl: "/audio/track-4.mp3",
+    audioUrl: "/audio/track-1.mp3",
     featuredTrackTitle: "Vetri Namadhe",
     order: 4,
   },
@@ -232,8 +231,7 @@ export const initialUpcomingProjects: UpcomingProject[] = [
     title: "Murugan devotional Album",
     releaseDate: "Thai 2027",
     category: "Devotional Album",
-    coverUrl:
-      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop",
+    coverUrl: "/images/movie-madurai-veedhi.jpg",
     description: "Special devotional songs for Thaipusam, featuring live nadaswaram and traditional thavil.",
     order: 1,
   },
@@ -242,8 +240,7 @@ export const initialUpcomingProjects: UpcomingProject[] = [
     title: "Kalyana Galatta (Feature Film)",
     releaseDate: "Summer 2027",
     category: "Tamil Movie",
-    coverUrl:
-      "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=800&auto=format&fit=crop",
+    coverUrl: "/images/hero-tamil-stage.jpg",
     description: "A full-length family comedy celebrating town relationships, lively humor, and music.",
     order: 2,
   },
@@ -252,8 +249,7 @@ export const initialUpcomingProjects: UpcomingProject[] = [
     title: "Kanave Kanave (Single)",
     releaseDate: "Coming Soon",
     category: "Independent Single",
-    coverUrl:
-      "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=800&auto=format&fit=crop",
+    coverUrl: "/images/studio-chennai.jpg",
     description: "A fresh independent single from upcoming Tamil songwriters and indie vocalists.",
     order: 3,
   },
@@ -280,7 +276,7 @@ export const initialGalleryItems: GalleryItem[] = [
       id: "med-1",
       kind: "image",
       source: "upload",
-      url: "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=1400&auto=format&fit=crop",
+      url: "/images/studio-chennai.jpg",
       title: "Devotional Song Vocal Tracking Session",
       alt: "Recording session in studio control room",
       width: 1400,
@@ -328,7 +324,7 @@ export const initialGalleryItems: GalleryItem[] = [
       id: "med-4",
       kind: "image",
       source: "upload",
-      url: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1400&auto=format&fit=crop",
+      url: "/images/hero-tamil-stage.jpg",
       title: "Music Audio Launch & First Look Ceremony",
       alt: "Audio launch celebration on stage",
       width: 1400,
@@ -376,7 +372,7 @@ export const initialGalleryItems: GalleryItem[] = [
       id: "med-7",
       kind: "image",
       source: "upload",
-      url: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1400&auto=format&fit=crop",
+      url: "/images/hero-tamil-stage.jpg",
       title: "Artist Felicitation & YouTube Silver Creator Event",
       alt: "Team celebrating milestones together",
       width: 1400,
@@ -392,7 +388,7 @@ export const initialGalleryItems: GalleryItem[] = [
       id: "med-8",
       kind: "image",
       source: "upload",
-      url: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?q=80&w=1400&auto=format&fit=crop",
+      url: "/images/movie-madurai-veedhi.jpg",
       title: "Feature Film Theatrical First Look Poster",
       alt: "Movie promotional poster design",
       width: 1400,
@@ -461,8 +457,7 @@ export const initialMovies: MovieItem[] = [
     description:
       "An action drama following three loyal friends navigating friendship, loyalty, and street rivalries in the heart of Madurai.",
     youtubeUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-    thumbnailUrl:
-      "https://images.unsplash.com/photo-1539185441755-769473a23570?q=80&w=1200&auto=format&fit=crop",
+    thumbnailUrl: "/images/movie-madurai-veedhi.jpg",
     director: "Dir. M. Pandian",
     year: "2025",
     duration: "2h 12m",
@@ -529,7 +524,7 @@ export const initialMusicItems: MusicItem[] = [
     description: "Melodious acoustic Tamil romantic single with gentle acoustic guitars and violins.",
     thumbnailUrl:
       "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop",
-    audioUrl: "/audio/track-2.mp3",
+    audioUrl: "/audio/track-1.mp3",
     duration: "4:12",
     genre: "Melody",
     year: "2026",
@@ -548,7 +543,7 @@ export const initialMusicItems: MusicItem[] = [
     description: "Energetic Tamil rural folk celebration recorded with authentic parai and folk percussion.",
     thumbnailUrl:
       "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=800&auto=format&fit=crop",
-    audioUrl: "/audio/track-3.mp3",
+    audioUrl: "/audio/track-1.mp3",
     duration: "3:20",
     genre: "Folk",
     year: "2025",
@@ -567,7 +562,7 @@ export const initialMusicItems: MusicItem[] = [
     description: "Inspirational Tamil track driving motivation, perseverance, and confidence.",
     thumbnailUrl:
       "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=800&auto=format&fit=crop",
-    audioUrl: "/audio/track-4.mp3",
+    audioUrl: "/audio/track-1.mp3",
     duration: "3:10",
     genre: "Motivational",
     year: "2026",
@@ -584,9 +579,8 @@ export const initialMusicItems: MusicItem[] = [
     title: "Thendral Thottu Ponaal (Film Song)",
     artist: "One Roof Studios",
     description: "Cinematic soundtrack version composed for feature film audio launch.",
-    thumbnailUrl:
-      "https://images.unsplash.com/photo-1507838153414-b4b713384a76?q=80&w=800&auto=format&fit=crop",
-    audioUrl: "/audio/acoustic-feed.mp3",
+    thumbnailUrl: "/images/hero-tamil-stage.jpg",
+    audioUrl: "/audio/track-1.mp3",
     duration: "4:30",
     genre: "Film Songs",
     year: "2025",
@@ -620,11 +614,19 @@ class MockDatabase {
   musicItems: MusicItem[] = [...initialMusicItems];
 }
 
+const MOCK_SEED_VERSION = "2026-12-28-indian-assets-v2";
+
 declare global {
   var __mockDb: MockDatabase | undefined;
+  var __mockDbVersion: string | undefined;
 }
 
-export const db: MockDatabase = global.__mockDb ?? new MockDatabase();
+const existingMockDb = global.__mockDb;
+export const db: MockDatabase =
+  existingMockDb && global.__mockDbVersion === MOCK_SEED_VERSION
+    ? existingMockDb
+    : new MockDatabase();
+
 if (!db.settings.theme) {
   db.settings.theme = "white";
 }
@@ -635,3 +637,4 @@ if (!db.musicItems) {
   db.musicItems = [...initialMusicItems];
 }
 global.__mockDb = db;
+global.__mockDbVersion = MOCK_SEED_VERSION;

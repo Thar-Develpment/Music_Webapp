@@ -1,379 +1,189 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { Compass } from "lucide-react";
+import React from "react";
+import Link from "next/link";
+import { ArrowRight, ArrowDown } from "lucide-react";
+import { useReducedMotion } from "motion/react";
+import { MotionReveal } from "@/components/animations/MotionReveal";
 import { useTheme } from "@/components/theme/ThemeProvider";
 
-interface Hotspot {
-  id: string;
-  top: string;
-  left: string;
-  title: string;
-  detail: string;
+interface AboutArchitecturalHeroProps {
+  imageUrl?: string;
 }
 
-const hotspots: Hotspot[] = [
-  {
-    id: "hotspot-1",
-    top: "58%",
-    left: "29%",
-    title: "Decoupled Foundation",
-    detail: "Floating dual-slab concrete foundation with elastomeric bearings yielding STC 74 ground isolation.",
-  },
-  {
-    id: "hotspot-2",
-    top: "49%",
-    left: "56%",
-    title: "Triple-Glazed Sound Wall",
-    detail: "Argon-filled laminated acoustic glass panels canted at 12° to eliminate internal standing reflections.",
-  },
-  {
-    id: "hotspot-3",
-    top: "74%",
-    left: "68%",
-    title: "Spatial Mixing Array",
-    detail: "Dolby Atmos 9.1.6 Genelec Smart Active Monitors flush-mounted into charred cedar Helmholtz diffusers.",
-  },
+const keyFacts = [
+  { label: "Based In", value: "Tamil Nadu, India" },
+  { label: "Focus", value: "Movies · Music · Copyright" },
+  { label: "Audience", value: "Tamil Listeners Worldwide" },
+  { label: "Founded", value: "2025" },
 ];
 
-export default function AboutArchitecturalHero() {
+export default function AboutArchitecturalHero({
+  imageUrl = "/images/studio-chennai.jpg",
+}: AboutArchitecturalHeroProps) {
   const { isDark } = useTheme();
-  const [activeHotspot, setActiveHotspot] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState("OUR STORY");
+  const shouldReduceMotion = useReducedMotion();
 
-  const tabs = ["OUR STORY", "WHAT WE DO", "OUR WORK", "TEAM"];
+  const handleScrollToStory = () => {
+    const target = document.getElementById("our-story");
+    if (target) {
+      target.scrollIntoView({
+        behavior: shouldReduceMotion ? "auto" : "smooth",
+        block: "start",
+      });
+    }
+  };
 
   return (
     <section
-      className={`relative w-full px-4 sm:px-6 lg:px-8 pt-24 pb-16 select-none overflow-hidden transition-colors duration-300 ${
+      className={`relative w-full pt-32 pb-16 sm:pt-36 sm:pb-24 px-6 lg:px-12 overflow-hidden transition-colors duration-300 ${
         isDark ? "bg-[#08080A]" : "bg-[#FAFAFC]"
       }`}
     >
-      {/* Outer Editorial Glass Stage matching Reference Image 2 in White & Red or Black & Red Theme */}
+      {/* Subtle One Roof Spectrum Ambient Glow */}
       <div
-        className={`relative max-w-7xl mx-auto rounded-3xl overflow-hidden border transition-all duration-300 ${
-          isDark
-            ? "border-white/10 bg-[#121217] shadow-[0_20px_70px_rgba(0,0,0,0.7)]"
-            : "border-black/10 bg-white shadow-[0_20px_70px_rgba(0,0,0,0.08)]"
-        } min-h-[720px] lg:min-h-[820px] flex flex-col justify-between p-6 sm:p-10 lg:p-12`}
-      >
-        {/* =========================================================
-            BACKGROUND ARCHITECTURAL ATMOSPHERE & MIST
-           ========================================================= */}
-        <div className="absolute inset-0 z-0 overflow-hidden">
-          {/* Architectural Concrete / Glass Pavilion Building Visual */}
-          <div className="absolute inset-x-0 bottom-0 h-[68%] sm:h-[72%] lg:h-[76%] z-10">
-            <img
-              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2000&auto=format&fit=crop"
-              alt="One Roof Acoustic Sanctuary"
-              className={`w-full h-full object-cover object-center ${
-                isDark ? "brightness-[0.7] contrast-[1.15]" : "brightness-[0.92] contrast-[1.05]"
-              }`}
-            />
-            {/* Vignette and atmospheric gradient overlay */}
-            <div
-              className={`absolute inset-0 bg-gradient-to-t ${
-                isDark
-                  ? "from-[#121217] via-[#121217]/50 to-transparent"
-                  : "from-white via-white/40 to-transparent"
-              }`}
-            />
-            <div
-              className={`absolute inset-0 bg-gradient-to-r ${
-                isDark
-                  ? "from-[#121217]/80 via-transparent to-[#121217]/80"
-                  : "from-white/70 via-transparent to-white/70"
-              }`}
-            />
-            <div className="absolute inset-0 bg-[#e11d48]/[0.02] mix-blend-color" />
-          </div>
-        </div>
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full blur-[140px] opacity-[0.14]"
+        style={{
+          background:
+            "linear-gradient(90deg, #1E3A8A 0%, #6B21A8 35%, #E11D48 70%, #EA580C 100%)",
+        }}
+      />
 
-        {/* =========================================================
-            ROW 1: TOP ARCHITECTURAL PILL NAV & MINIMAL METADATA
-           ========================================================= */}
-        <div
-          className={`relative z-30 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-6 border-b ${
-            isDark ? "border-white/10" : "border-black/[0.08]"
-          }`}
-        >
-          {/* Left: Pill Navigation Badges */}
-          <div className="flex flex-wrap items-center gap-2">
-            {tabs.map((tab) => {
-              const isSelected = activeTab === tab;
-              return (
-                <button
-                  key={tab}
-                  onClick={() => setActiveTab(tab)}
-                  className={`px-4 sm:px-5 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-300 cursor-pointer ${
-                    isSelected
-                      ? "bg-[#e11d48] text-white shadow-md shadow-red-500/20 scale-105"
-                      : isDark
-                      ? "bg-black/60 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-white/10"
-                      : "bg-white/90 hover:bg-zinc-100 text-zinc-700 hover:text-black border border-black/10"
-                  }`}
-                >
-                  {tab}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Center: Studio Architecture Mark */}
-          <div className="flex items-center space-x-3">
-            <div
-              className={`grid grid-cols-3 gap-0.5 p-1 rounded-md border ${
-                isDark ? "bg-zinc-800 border-white/10" : "bg-zinc-100 border-black/10"
-              }`}
-            >
-              {[...Array(9)].map((_, i) => (
+      <div className="relative z-10 max-w-7xl mx-auto">
+        {/* Main Editorial Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Left: Clean Editorial Intro */}
+          <div className="lg:col-span-7">
+            <MotionReveal direction="up" duration={0.6}>
+              <div
+                className={`inline-flex items-center space-x-3 mb-6 text-xs font-bold tracking-[0.22em] uppercase ${
+                  isDark ? "text-zinc-300" : "text-zinc-600"
+                }`}
+              >
                 <span
-                  key={i}
-                  className={`w-1 h-1 rounded-full ${isDark ? "bg-zinc-300" : "bg-zinc-800"}`}
+                  aria-hidden="true"
+                  className="w-8 h-[2px] rounded-full"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, #1E3A8A 0%, #6B21A8 35%, #E11D48 70%, #EA580C 100%)",
+                  }}
                 />
-              ))}
-            </div>
-            <div>
-              <span
-                className={`text-xs font-extrabold uppercase tracking-widest block ${
+                <span>About One Roof Entertainment</span>
+              </div>
+
+              <h1
+                className={`font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.06] ${
                   isDark ? "text-white" : "text-[#09090B]"
                 }`}
               >
-                ONE ROOF
-              </span>
-              <span className="text-[13px] text-zinc-500 uppercase tracking-wider block">
-                ENTERTAINMENT · SINCE 2025
-              </span>
-            </div>
-          </div>
-
-          {/* Right: Year & Specification List */}
-          <div className="flex items-center space-x-8 text-right">
-            <div>
-              <span className="text-xs font-mono font-bold text-[#e11d48] block">SINCE 2025</span>
-              <span className="text-[14px] text-zinc-500 tracking-wide block">
                 Everything a Tamil Artist Needs, Under One Roof
-              </span>
-            </div>
+              </h1>
 
-            <div className="hidden sm:flex flex-col text-left text-[14px] text-zinc-500 space-y-0.5 font-mono">
-              <span className="hover:text-[#e11d48] transition-colors">— Release</span>
-              <span className="hover:text-[#e11d48] transition-colors">— Protect</span>
-              <span className="hover:text-[#e11d48] transition-colors">— Promote</span>
-            </div>
-          </div>
-        </div>
-
-        {/* =========================================================
-            ROW 2: MASSIVE BACKGROUND TYPOGRAPHY WITH OVERLAPPING SCRIPT
-            (Matching "TERRA" + "cotta" from reference image)
-           ========================================================= */}
-        <div className="relative z-20 my-auto py-8">
-          <div className="relative">
-            {/* Giant Monolithic Header */}
-            <h1
-              className={`font-heading font-black text-[13vw] sm:text-[12vw] lg:text-[11vw] leading-[0.88] tracking-[-0.04em] uppercase select-none drop-shadow-sm ${
-                isDark ? "text-white opacity-90" : "text-[#09090B] opacity-90"
-              }`}
-            >
-              ONE ROOF
-            </h1>
-
-            {/* Overlapping Italic Script */}
-            <div className="absolute right-2 sm:right-12 md:right-24 bottom-[-15%] sm:bottom-[-20%] z-30">
-              <span className="font-serif italic font-normal text-5xl sm:text-7xl md:text-8xl lg:text-9xl text-[#e11d48] tracking-normal drop-shadow-md select-none">
-                entertainment
-              </span>
-            </div>
-          </div>
-
-          {/* Interactive Glowing Hotspot Markers on the Building */}
-          {hotspots.map((spot) => {
-            const isOpen = activeHotspot === spot.id;
-            return (
-              <div
-                key={spot.id}
-                style={{ top: spot.top, left: spot.left }}
-                className="absolute z-40 -translate-x-1/2 -translate-y-1/2"
+              <p
+                className={`mt-6 text-base sm:text-lg font-light leading-relaxed max-w-xl ${
+                  isDark ? "text-zinc-300" : "text-zinc-600"
+                }`}
               >
+                We release Tamil movies and comedy on our own YouTube channel,
+                and help singers, composers and filmmakers distribute, protect
+                and grow their work with one dedicated team.
+              </p>
+
+              <div className="mt-9 flex flex-wrap items-center gap-4">
+                <Link
+                  href="/contact"
+                  className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#e11d48] hover:bg-[#be123c] text-white font-bold text-xs sm:text-sm tracking-wider uppercase shadow-lg shadow-[#e11d48]/20 transition-all duration-300 hover:scale-[1.02]"
+                >
+                  <span>Work With Us</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+
                 <button
-                  onClick={() => setActiveHotspot(isOpen ? null : spot.id)}
-                  onMouseEnter={() => setActiveHotspot(spot.id)}
-                  className="relative group p-2 cursor-pointer focus:outline-none"
-                  aria-label={spot.title}
-                >
-                  {/* Pulsing Red Outer Ring */}
-                  <span className="absolute inset-0 rounded-full bg-[#e11d48]/30 animate-ping pointer-events-none" />
-
-                  {/* Inner Solid Dot with Red Border */}
-                  <span
-                    className={`relative block w-3.5 h-3.5 rounded-full border-2 border-[#e11d48] shadow-md transition-transform duration-300 group-hover:scale-125 ${
-                      isDark ? "bg-[#121217]" : "bg-white"
-                    }`}
-                  />
-                </button>
-
-                {/* Hotspot Floating Spec Tooltip */}
-                <AnimatePresence>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 5, scale: 0.95 }}
-                      transition={{ duration: 0.2 }}
-                      className={`absolute left-1/2 -translate-x-1/2 bottom-full mb-3 w-64 p-3.5 rounded-2xl shadow-2xl backdrop-blur-xl text-left pointer-events-auto z-50 ${
-                        isDark
-                          ? "bg-[#181820]/95 border border-white/15 text-zinc-200"
-                          : "bg-white/95 border border-black/10 text-zinc-900"
-                      }`}
-                    >
-                      <div className="flex items-center space-x-1.5 mb-1 text-[#e11d48]">
-                        <Compass className="w-3.5 h-3.5" />
-                        <span className="text-[13px] font-bold uppercase tracking-wider">
-                          Acoustic Engineering
-                        </span>
-                      </div>
-                      <h4
-                        className={`text-xs font-bold uppercase ${
-                          isDark ? "text-white" : "text-zinc-900"
-                        }`}
-                      >
-                        {spot.title}
-                      </h4>
-                      <p
-                        className={`text-[14px] mt-1 leading-relaxed font-light ${
-                          isDark ? "text-zinc-300" : "text-zinc-600"
-                        }`}
-                      >
-                        {spot.detail}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* =========================================================
-            ROW 3: LOWER GLASS SPECS CARD & EDITORIAL PARAGRAPHS
-           ========================================================= */}
-        <div className="relative z-30 pt-8 mt-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          {/* Lower Left: Translucent Architecture Card */}
-          <div className="lg:col-span-5">
-            <div
-              className={`p-5 sm:p-6 rounded-2xl border shadow-xl backdrop-blur-md max-w-md ${
-                isDark
-                  ? "bg-[#16161D]/90 border-white/10 text-zinc-300"
-                  : "bg-white/90 border-black/10 text-zinc-700"
-              }`}
-            >
-              <div className="space-y-1.5 text-xs font-light">
-                <div
-                  className={`flex items-center justify-between pb-1 border-b ${
-                    isDark ? "border-white/10" : "border-black/5"
-                  }`}
-                >
-                  <span className="text-zinc-500">Company:</span>
-                  <span className={`font-bold ${isDark ? "text-white" : "text-zinc-900"}`}>
-                    One Roof Entertainment
-                  </span>
-                </div>
-                <div
-                  className={`flex items-center justify-between pb-1 border-b ${
-                    isDark ? "border-white/10" : "border-black/5"
-                  }`}
-                >
-                  <span className="text-zinc-500">What we are:</span>
-                  <span className={`font-bold ${isDark ? "text-white" : "text-zinc-900"}`}>
-                    Independent music label and digital entertainment company
-                  </span>
-                </div>
-                <div
-                  className={`flex items-center justify-between pb-1 border-b ${
-                    isDark ? "border-white/10" : "border-black/5"
-                  }`}
-                >
-                  <span className="text-zinc-500">Based in:</span>
-                  <span className={`font-bold ${isDark ? "text-white" : "text-zinc-900"}`}>
-                    Tamil Nadu, India
-                  </span>
-                </div>
-                <div
-                  className={`flex items-center justify-between pb-1 border-b ${
-                    isDark ? "border-white/10" : "border-black/5"
-                  }`}
-                >
-                  <span className="text-zinc-500">Audience:</span>
-                  <span className="font-mono font-bold text-[#e11d48]">
-                    Tamil listeners in India and around the world
-                  </span>
-                </div>
-                <div
-                  className={`flex items-center justify-between pb-1 border-b ${
-                    isDark ? "border-white/10" : "border-black/5"
-                  }`}
-                >
-                  <span className="text-zinc-500">Founded:</span>
-                  <span
-                    className={`font-mono font-bold ${isDark ? "text-white" : "text-zinc-900"}`}
-                  >
-                    2025
-                  </span>
-                </div>
-                <div className="flex items-center justify-between pt-1">
-                  <span className="text-zinc-500">Work:</span>
-                  <span className={`font-bold ${isDark ? "text-white" : "text-zinc-800"}`}>
-                    Movies • Music • Copyright • YouTube
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Social Pill Links (Bottom-Left) */}
-            <div className="mt-4 flex items-center space-x-2">
-              {["YT", "IG", "FB"].map((net) => (
-                <span
-                  key={net}
-                  className={`w-9 h-9 rounded-full border flex items-center justify-center text-[12px] font-bold transition-colors cursor-pointer shadow-sm ${
+                  type="button"
+                  onClick={handleScrollToStory}
+                  className={`group inline-flex items-center gap-2 px-6 py-3.5 rounded-full border font-bold text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 cursor-pointer ${
                     isDark
-                      ? "bg-[#16161D] border-white/10 text-zinc-300 hover:text-[#e11d48] hover:border-[#e11d48]"
-                      : "bg-white border-black/10 text-zinc-700 hover:text-[#e11d48] hover:border-[#e11d48]"
+                      ? "border-white/15 text-zinc-200 hover:border-white/35 hover:bg-white/[0.04]"
+                      : "border-black/15 text-zinc-800 hover:border-black/35 hover:bg-black/[0.03]"
                   }`}
                 >
-                  {net}
-                </span>
-              ))}
-            </div>
+                  <span>Our Story</span>
+                  <ArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
+                </button>
+              </div>
+            </MotionReveal>
           </div>
 
-          {/* Lower Right: Two Minimalist Editorial Paragraphs */}
+          {/* Right: Single Refined Studio Visual */}
+          <div className="lg:col-span-5">
+            <MotionReveal direction="left" duration={0.7} delay={0.1}>
+              <div
+                className={`relative aspect-[4/3] lg:aspect-[4/5] rounded-3xl overflow-hidden border shadow-2xl ${
+                  isDark
+                    ? "border-white/10 bg-[#121217] shadow-black/50"
+                    : "border-black/[0.08] bg-white shadow-black/10"
+                }`}
+              >
+                <img
+                  src={imageUrl}
+                  alt="One Roof Entertainment recording studio"
+                  className="w-full h-full object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"
+                />
+                <div className="absolute bottom-0 inset-x-0 p-6 sm:p-7 flex items-end justify-between gap-4">
+                  <div>
+                    <span className="block text-[10px] font-bold tracking-[0.25em] uppercase text-white/75">
+                      One Team · Start to Finish
+                    </span>
+                    <span className="mt-1 block text-sm sm:text-base font-bold tracking-wider uppercase text-white">
+                      Release · Protect · Promote
+                    </span>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="h-10 w-1 rounded-full shrink-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, #1E3A8A 0%, #6B21A8 35%, #E11D48 70%, #EA580C 100%)",
+                    }}
+                  />
+                </div>
+              </div>
+            </MotionReveal>
+          </div>
+        </div>
+
+        {/* Minimal Key Facts Strip */}
+        <MotionReveal direction="up" delay={0.2} duration={0.6}>
           <div
-            className={`lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs sm:text-sm font-light leading-relaxed ${
-              isDark ? "text-zinc-300" : "text-zinc-600"
+            className={`mt-14 sm:mt-16 pt-8 border-t grid grid-cols-2 lg:grid-cols-4 gap-8 ${
+              isDark ? "border-white/10" : "border-black/[0.08]"
             }`}
           >
-            <p
-              className={`border-l-2 border-[#e11d48] pl-4 p-3.5 rounded-r-xl border shadow-sm ${
-                isDark
-                  ? "bg-[#16161D]/90 border-white/10 text-zinc-300"
-                  : "bg-white/90 border-black/5 text-zinc-600"
-              }`}
-            >
-              We release Tamil movies and comedy on our own YouTube channel, and we help singers, composers and filmmakers get their work out properly: on every music app, with their name on it and their rights protected.
-            </p>
-            <p
-              className={`border-l-2 pl-4 p-3.5 rounded-r-xl border shadow-sm ${
-                isDark
-                  ? "border-zinc-700 bg-[#16161D]/90 border-white/10 text-zinc-300"
-                  : "border-zinc-400 bg-white/90 border-black/5 text-zinc-600"
-              }`}
-            >
-              Devotional albums, motivational tracks, independent singles, full-length films. Whatever you are making, you deal with one team from the first upload to the royalty report.
-            </p>
+            {keyFacts.map((item) => (
+              <div key={item.label}>
+                <span
+                  className={`block text-[11px] font-bold tracking-[0.2em] uppercase ${
+                    isDark ? "text-zinc-400" : "text-zinc-500"
+                  }`}
+                >
+                  {item.label}
+                </span>
+                <span
+                  className={`mt-1.5 block text-sm sm:text-base font-semibold ${
+                    isDark ? "text-white" : "text-[#09090B]"
+                  }`}
+                >
+                  {item.value}
+                </span>
+              </div>
+            ))}
           </div>
-        </div>
+        </MotionReveal>
       </div>
     </section>
   );

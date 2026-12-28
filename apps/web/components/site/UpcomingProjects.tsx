@@ -6,6 +6,7 @@ import { MotionReveal, StaggerContainer, StaggerItem } from "@/components/animat
 import { GlassTiltCard } from "@/components/animations/GlassTiltCard";
 import { Calendar, Disc3 } from "lucide-react";
 import { useTheme } from "@/components/theme/ThemeProvider";
+import { SmartImage } from "@/components/ui/SmartImage";
 
 interface UpcomingProjectsProps {
   projects: UpcomingProject[];
@@ -58,10 +59,12 @@ export default function UpcomingProjects({ projects }: UpcomingProjectsProps) {
               }`}>
                 {/* Artwork with vinyl sleeve gloss */}
                 <div className={`relative aspect-square overflow-hidden ${isDark ? "bg-zinc-900" : "bg-zinc-100"}`}>
-                  <img
+                  <SmartImage
                     src={proj.coverUrl}
                     alt={proj.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-108"
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-108"
                   />
                   {/* Glossy reflection diagonal */}
                   <div className="absolute inset-0 bg-gradient-to-tr from-black/40 via-transparent to-white/10 pointer-events-none" />

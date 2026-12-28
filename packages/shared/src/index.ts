@@ -35,7 +35,13 @@ export const MediaAssetSchema = z.object({
   id: z.string(),
   kind: z.enum(["image", "video"]),
   source: z.enum(["upload", "url"]),
-  url: z.string().url("Valid URL is required"),
+  url: z
+    .string()
+    .min(1, "Image URL is required")
+    .refine(
+      (val) => val.startsWith("/") || val.startsWith("https://"),
+      "Must be an https:// URL or local uploaded path"
+    ),
   title: z.string().min(1, "Title is required"),
   alt: z.string().min(1, "Alt text is required"),
   provider: z.enum(["youtube", "vimeo", "direct"]).optional(),
@@ -237,7 +243,7 @@ export const MovieItemSchema = z.object({
   thumbnailUrl: z.string().default(""),
   director: z.string().default("One Roof Studios"),
   year: z.string().default("2026"),
-  duration: z.string().default("1h 45m"),
+  duration: z.string().default(""),
   featured: z.boolean().default(false),
   order: z.number().default(0),
   createdAt: z.string().optional(),
@@ -254,12 +260,12 @@ export const MusicItemSchema = z.object({
   id: z.string(),
   title: z.string().min(1, "Music title is required"),
   artist: z.string().min(1, "Artist name is required"),
-  description: z.string().min(1, "Music description is required"),
-  thumbnailUrl: z.string().min(1, "Cover artwork URL is required"),
+  description: z.string().default(""),
+  thumbnailUrl: z.string().default(""),
   audioUrl: z.string().default(""),
-  duration: z.string().default("3:45"),
-  genre: z.string().default("Electronic / Orchestral"),
-  year: z.string().default("2026"),
+  duration: z.string().default(""),
+  genre: z.string().default(""),
+  year: z.string().default(""),
   spotifyUrl: z.string().optional().or(z.literal("")),
   soundcloudUrl: z.string().optional().or(z.literal("")),
   appleMusicUrl: z.string().optional().or(z.literal("")),

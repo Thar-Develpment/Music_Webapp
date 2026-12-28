@@ -11,19 +11,22 @@ export const metadata = {
 
 function MusicPageSkeleton() {
   return (
-    <div className="min-h-screen pt-32 pb-24 px-6 lg:px-12 max-w-7xl mx-auto space-y-12 animate-pulse">
-      <div className="flex flex-col items-center text-center space-y-4">
-        <div className="w-28 h-4 bg-red-950/40 rounded-full" />
-        <div className="w-96 max-w-full h-12 bg-zinc-800/40 rounded-xl" />
-        <div className="w-80 max-w-full h-4 bg-zinc-800/30 rounded-md" />
+    <div className="min-h-screen pt-32 pb-24 px-6 lg:px-12 max-w-7xl mx-auto space-y-10 animate-pulse">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[var(--subtle-border)]">
+        <div className="space-y-4 max-w-xl w-full">
+          <div className="w-32 h-3 bg-zinc-300/60 rounded-full" />
+          <div className="w-72 max-w-full h-12 bg-zinc-300/60 rounded-xl" />
+          <div className="w-96 max-w-full h-4 bg-zinc-300/40 rounded-md" />
+        </div>
+        <div className="w-32 h-4 bg-zinc-300/40 rounded-md" />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-5 h-[460px] rounded-3xl bg-zinc-900/40 border border-white/5" />
-        <div className="lg:col-span-7 space-y-3">
-          <div className="h-10 bg-zinc-900/40 rounded-xl mb-4" />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="lg:col-span-5 h-[520px] rounded-3xl bg-zinc-300/40 border border-[var(--subtle-border)]" />
+        <div className="lg:col-span-7 space-y-4">
+          <div className="h-10 bg-zinc-300/40 rounded-xl" />
           {[1, 2, 3, 4, 5].map((i) => (
-            <div key={i} className="h-20 bg-zinc-900/30 rounded-2xl border border-white/5" />
+            <div key={i} className="h-16 bg-zinc-300/30 rounded-2xl" />
           ))}
         </div>
       </div>

@@ -1,11 +1,15 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
+import { requireAdminSession } from "@/lib/auth";
 import { getMovies, upsertMovie } from "@/lib/supabase/service";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { MovieItemInputSchema, MovieItem } from "@music-label/shared";
 import { fetchYouTubeMetadata, extractYouTubeId, getYouTubeThumbnail } from "@/lib/youtube";
 
 export async function GET() {
+  const { errorResponse } = await requireAdminSession();
+  if (errorResponse) return errorResponse;
+
   try {
     const movies = await getMovies();
     return NextResponse.json({
@@ -23,6 +27,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const { errorResponse } = await requireAdminSession();
+  if (errorResponse) return errorResponse;
+
   try {
     const body = await request.json();
     const validated = MovieItemInputSchema.safeParse(body);
@@ -37,8 +44,21 @@ export async function POST(request: Request) {
     const movieData = { ...validated.data };
     const videoId = extractYouTubeId(movieData.youtubeUrl);
 
-    // Apply YouTube fallback if title, thumbnail, or description are empty
-    if (videoId && (!movieData.title?.trim() || !movieData.thumbnailUrl?.trim() || !movieData.description?.trim())) {
+    // Apply YouTube fallback if title, thumbnail, description, duration, or year are empty/placeholder
+    const needsDurationFallback = !movieData.duration?.trim() || movieData.duration === "1h 45m";
+    const needsDescriptionFallback =
+      !movieData.description?.trim() ||
+      /^Official(?: video)? (?:release|presentation)(?: from .+)?\.?$/i.test(
+        movieData.description.trim()
+      );
+    if (
+      videoId &&
+      (!movieData.title?.trim() ||
+        !movieData.thumbnailUrl?.trim() ||
+        needsDescriptionFallback ||
+        needsDurationFallback ||
+        !movieData.year?.trim())
+    ) {
       const meta = await fetchYouTubeMetadata(videoId);
       if (!movieData.title?.trim()) {
         movieData.title = meta.title || `YouTube Video (${videoId})`;
@@ -46,11 +66,17 @@ export async function POST(request: Request) {
       if (!movieData.thumbnailUrl?.trim()) {
         movieData.thumbnailUrl = meta.thumbnailUrl || getYouTubeThumbnail(videoId);
       }
-      if (!movieData.description?.trim()) {
-        movieData.description = meta.description || `Official video release from ${meta.author || "One Roof Studios"}.`;
+      if (needsDescriptionFallback && meta.description) {
+        movieData.description = meta.description;
       }
       if ((!movieData.director || movieData.director === "One Roof Studios") && meta.author) {
-        movieData.director = meta.author;
+        movieData.director = meta.author.trim();
+      }
+      if (needsDurationFallback && meta.duration) {
+        movieData.duration = meta.duration;
+      }
+      if (!movieData.year?.trim() && meta.year) {
+        movieData.year = meta.year;
       }
     }
 

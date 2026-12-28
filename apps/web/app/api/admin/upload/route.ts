@@ -1,10 +1,28 @@
 import { NextResponse } from "next/server";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
+import { requireAdminSession } from "@/lib/auth";
 import { isSupabaseConfigured, getSupabaseAdmin } from "@/lib/supabase/client";
+
+const ALLOWED_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif", ".mp3", ".wav"]);
+const ALLOWED_MIME_TYPES = new Set([
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/avif",
+  "audio/mpeg",
+  "audio/mp3",
+  "audio/wav",
+  "audio/x-wav",
+]);
+const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB per security guidelines
 
 export async function POST(request: Request) {
   try {
+    // 1. Server-side Route Authorization check
+    const { errorResponse } = await requireAdminSession();
+    if (errorResponse) return errorResponse;
+
     const formData = await request.formData();
     const file = formData.get("file") as File | null;
 
@@ -12,15 +30,38 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, error: "No file provided" }, { status: 400 });
     }
 
+    if (file.size > MAX_FILE_SIZE) {
+      return NextResponse.json(
+        { success: false, error: "File exceeds 10MB limit" },
+        { status: 400 }
+      );
+    }
+
+    // Strict file extension and MIME type validation
+    const ext = path.extname(file.name).toLowerCase();
+    if (!ALLOWED_EXTENSIONS.has(ext)) {
+      return NextResponse.json(
+        { success: false, error: `Disallowed file extension "${ext}". Allowed: jpg, png, webp, mp3.` },
+        { status: 400 }
+      );
+    }
+
+    if (file.type && !ALLOWED_MIME_TYPES.has(file.type.toLowerCase())) {
+      return NextResponse.json(
+        { success: false, error: `Disallowed MIME type "${file.type}".` },
+        { status: 400 }
+      );
+    }
+
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
     // Sanitize filename
     const timestamp = Date.now();
-    const cleanName = file.name.replace(/[^a-zA-Z0-9.-]/g, "_");
-    const filename = `${timestamp}_${cleanName}`;
+    const cleanName = path.basename(file.name, ext).replace(/[^a-zA-Z0-9_-]/g, "_");
+    const filename = `${timestamp}_${cleanName}${ext}`;
 
-    // 1. Production Scalable Storage: Supabase Storage Bucket
+    // 2. Production Scalable Storage: Supabase Storage Bucket
     if (isSupabaseConfigured) {
       try {
         const supabase = getSupabaseAdmin();
@@ -33,7 +74,6 @@ export async function POST(request: Request) {
             upsert: true,
           });
 
-        // Auto-create bucket if missing
         if (
           uploadResult.error &&
           (uploadResult.error.message.includes("Bucket not found") ||
@@ -54,21 +94,6 @@ export async function POST(request: Request) {
           const { data: urlData } = supabase.storage.from("media").getPublicUrl(storagePath);
           const cdnUrl = urlData.publicUrl;
 
-          // Register in media_assets registry
-          try {
-            await supabase.from("media_assets").insert({
-              id: `med-${timestamp.toString(36)}`,
-              kind: file.type.startsWith("video") ? "video" : "image",
-              source: "upload",
-              url: cdnUrl,
-              title: file.name,
-              alt: file.name,
-              bytes: file.size,
-            });
-          } catch (e) {
-            // non-blocking
-          }
-
           return NextResponse.json({
             success: true,
             url: cdnUrl,
@@ -78,14 +103,12 @@ export async function POST(request: Request) {
             type: file.type,
           });
         }
-
-        console.warn("Supabase storage upload failed, falling back to local:", uploadResult.error.message);
       } catch (sbErr) {
         console.warn("Supabase storage upload exception, falling back to local:", sbErr);
       }
     }
 
-    // 2. Local Development Fallback: Write to public/uploads
+    // 3. Local Development Fallback: Write to public/uploads
     try {
       const uploadDir = path.join(process.cwd(), "public", "uploads");
       await mkdir(uploadDir, { recursive: true });
@@ -104,22 +127,14 @@ export async function POST(request: Request) {
         type: file.type,
       });
     } catch (fsErr: unknown) {
-      console.error("Local disk upload failed:", fsErr);
+      const msg = fsErr instanceof Error ? fsErr.message : "Disk write failed";
       return NextResponse.json(
-        {
-          success: false,
-          error:
-            "File upload failed. In production, ensure the 'media' bucket is created in Supabase Storage.",
-        },
+        { success: false, error: `Local filesystem storage failed: ${msg}` },
         { status: 500 }
       );
     }
   } catch (error: unknown) {
-    const msg = error instanceof Error ? error.message : "File upload failed";
-    console.error("Upload error:", error);
-    return NextResponse.json(
-      { success: false, error: msg },
-      { status: 500 }
-    );
+    const msg = error instanceof Error ? error.message : "Upload failed";
+    return NextResponse.json({ success: false, error: msg }, { status: 500 });
   }
 }

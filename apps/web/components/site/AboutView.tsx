@@ -28,11 +28,14 @@ export default function AboutView({
         isDark ? "bg-[#08080A] text-[#F4F4F6]" : "bg-[#FAFAFC] text-[#09090B]"
       }`}
     >
-      {/* 1. Architectural Hero Section */}
-      <AboutArchitecturalHero />
+      {/* 1. Minimal Editorial Hero Section */}
+      <AboutArchitecturalHero imageUrl={about.collageImages[0]} />
 
       {/* 2. Editorial Narrative & Mission */}
-      <section className="px-6 lg:px-12 max-w-7xl mx-auto w-full my-20">
+      <section
+        id="our-story"
+        className="px-6 lg:px-12 max-w-7xl mx-auto w-full my-20 scroll-mt-24"
+      >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div
             className={`lg:col-span-7 space-y-6 text-lg leading-relaxed font-light ${
@@ -228,7 +231,7 @@ export default function AboutView({
               GET IN TOUCH
             </a>
             <a
-              href="https://youtube.com/@oneroofentertainment"
+              href="https://www.youtube.com/@oneroofentertainment"
               target="_blank"
               rel="noopener noreferrer"
               className={`px-8 py-4 rounded-full border text-xs sm:text-sm font-extrabold tracking-wider uppercase transition-all hover:scale-105 ${

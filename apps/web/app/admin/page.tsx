@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   Film,
   Music,
+  Images,
   Mail,
   ShieldCheck,
   ArrowRight,
@@ -12,13 +13,14 @@ import {
   Disc3,
   ExternalLink,
 } from "lucide-react";
-import { MovieItem, MusicItem, EnquiryRecord } from "@music-label/shared";
+import { MovieItem, MusicItem, EnquiryRecord, GalleryItem } from "@music-label/shared";
 import { useTheme } from "@/components/theme/ThemeProvider";
 
 export default function AdminDashboardPage() {
   const { isDark } = useTheme();
   const [movies, setMovies] = useState<MovieItem[]>([]);
   const [musicList, setMusicList] = useState<MusicItem[]>([]);
+  const [galleryItems, setGalleryItems] = useState<GalleryItem[]>([]);
   const [enquiries, setEnquiries] = useState<EnquiryRecord[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -26,9 +28,10 @@ export default function AdminDashboardPage() {
   useEffect(() => {
     async function loadData() {
       try {
-        const [movRes, musRes, enqRes] = await Promise.all([
+        const [movRes, musRes, galRes, enqRes] = await Promise.all([
           fetch("/api/admin/movies"),
           fetch("/api/admin/music"),
+          fetch("/api/admin/gallery"),
           fetch("/api/admin/enquiries"),
         ]);
 
@@ -39,6 +42,10 @@ export default function AdminDashboardPage() {
         if (musRes.ok) {
           const muData = await musRes.json();
           if (muData.success) setMusicList(muData.data || []);
+        }
+        if (galRes.ok) {
+          const gData = await galRes.json();
+          if (gData.success) setGalleryItems(gData.data?.items || []);
         }
         if (enqRes.ok) {
           const eData = await enqRes.json();
@@ -103,12 +110,19 @@ export default function AdminDashboardPage() {
               <Music className="w-3.5 h-3.5" />
               <span>Add Music</span>
             </Link>
+            <Link
+              href="/admin/gallery"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold tracking-wider uppercase border border-[var(--subtle-border)] hover:border-[#e11d48]/40 text-[var(--foreground)] hover:text-[#e11d48] transition-colors"
+            >
+              <Images className="w-3.5 h-3.5" />
+              <span>Add Photo</span>
+            </Link>
           </div>
         </div>
       </div>
 
       {/* Metrics Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {/* Movies Card */}
         <Link
           href="/admin/movies"
@@ -168,6 +182,35 @@ export default function AdminDashboardPage() {
             <span className="text-[#e11d48] font-semibold">
               {musicList.filter((m) => m.featured).length} Spotlight
             </span>
+          </div>
+        </Link>
+
+        {/* Gallery Card */}
+        <Link
+          href="/admin/gallery"
+          className={`group rounded-2xl border p-6 transition-all duration-300 hover:scale-[1.01] ${
+            isDark
+              ? "bg-[#14141A] border-white/10 hover:border-[#e11d48]/40"
+              : "bg-white border-black/10 hover:border-[#e11d48]/40 shadow-sm"
+          }`}
+        >
+          <div className="flex items-center justify-between mb-4">
+            <div className="w-11 h-11 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <Images className="w-5 h-5" />
+            </div>
+            <span className="text-xs font-bold uppercase tracking-wider text-zinc-600 flex items-center gap-1 group-hover:text-[#e11d48] transition-colors">
+              Manage <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </span>
+          </div>
+          <div className="font-heading text-3xl font-extrabold mb-1">
+            {loading ? "..." : galleryItems.length}
+          </div>
+          <div className="text-xs font-bold uppercase tracking-wider text-zinc-600">
+            Gallery Photos
+          </div>
+          <div className="mt-3 pt-3 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-[14px] text-zinc-500">
+            <span>Live on /gallery</span>
+            <span className="text-purple-500 font-semibold">Manage</span>
           </div>
         </Link>
 
@@ -265,7 +308,7 @@ export default function AdminDashboardPage() {
                         <span>•</span>
                         <span>{movie.duration}</span>
                         <span>•</span>
-                        <span>Dir. {movie.director}</span>
+                        <span>{movie.director}</span>
                       </div>
                     </div>
                     {movie.featured && (

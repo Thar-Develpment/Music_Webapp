@@ -21,39 +21,72 @@ import { getSupabaseAdmin, isSupabaseConfigured } from "./client";
 import { db } from "../mock-data";
 import { getYouTubeThumbnail } from "../youtube";
 
+/**
+ * Wraps Supabase reads with Next.js tag-based cache (5 min TTL) when Supabase is active,
+ * falling back cleanly outside Next.js request context (e.g., CLI/unit tests).
+ */
+async function withTagCache<T>(
+  keyParts: string[],
+  tag: string,
+  fetcher: () => Promise<T>
+): Promise<T> {
+  if (!isSupabaseConfigured) return fetcher();
+  try {
+    const { unstable_cache } = await import("next/cache");
+    const cachedFn = unstable_cache(fetcher, keyParts, { tags: [tag], revalidate: 300 });
+    return await cachedFn();
+  } catch {
+    return fetcher();
+  }
+}
+
+function invalidateTagSafe(tag: string): void {
+  import("next/cache")
+    .then(({ revalidateTag }) => {
+      try {
+        revalidateTag(tag, { expire: 0 });
+      } catch {
+        // non-request context
+      }
+    })
+    .catch(() => {});
+}
+
 // ==========================================
 // 1. SETTINGS
 // ==========================================
 export async function getSettings(): Promise<Setting> {
-  if (!isSupabaseConfigured) return db.settings;
-  try {
-    const supabase = getSupabaseAdmin();
-    const { data, error } = await supabase
-      .from("settings")
-      .select("*")
-      .eq("id", "default")
-      .single();
+  return withTagCache(["settings"], "settings", async () => {
+    if (!isSupabaseConfigured) return db.settings;
+    try {
+      const supabase = getSupabaseAdmin();
+      const { data, error } = await supabase
+        .from("settings")
+        .select("*")
+        .eq("id", "default")
+        .single();
 
-    if (error || !data) {
-      console.warn("Supabase getSettings fallback:", error?.message);
+      if (error || !data) {
+        console.warn("Supabase getSettings fallback:", error?.message);
+        return db.settings;
+      }
+
+      return {
+        siteName: data.site_name,
+        logoUrl: data.logo_url,
+        tagline: data.tagline,
+        bookingEmail: data.booking_email,
+        bookingPhone: data.booking_phone,
+        address: data.address || undefined,
+        footerText: data.footer_text,
+        theme: "white",
+        socialLinks: data.social_links || db.settings.socialLinks,
+      };
+    } catch (err) {
+      console.error("Supabase getSettings error:", err);
       return db.settings;
     }
-
-    return {
-      siteName: data.site_name,
-      logoUrl: data.logo_url,
-      tagline: data.tagline,
-      bookingEmail: data.booking_email,
-      bookingPhone: data.booking_phone,
-      address: data.address || undefined,
-      footerText: data.footer_text,
-      theme: "white",
-      socialLinks: data.social_links || db.settings.socialLinks,
-    };
-  } catch (err) {
-    console.error("Supabase getSettings error:", err);
-    return db.settings;
-  }
+  });
 }
 
 export async function updateSettings(updates: Partial<Setting>): Promise<Setting> {
@@ -112,32 +145,34 @@ export async function updateSettings(updates: Partial<Setting>): Promise<Setting
 // 2. PAGE CONTENTS (Home, About, Contact)
 // ==========================================
 export async function getPageContent<T>(slug: "home" | "about" | "contact"): Promise<T> {
-  if (!isSupabaseConfigured) {
-    if (slug === "home") return db.homeContent as T;
-    if (slug === "about") return db.aboutContent as T;
-    return db.contactContent as T;
-  }
-
-  try {
-    const supabase = getSupabaseAdmin();
-    const { data, error } = await supabase
-      .from("page_contents")
-      .select("content")
-      .eq("slug", slug)
-      .single();
-
-    if (error || !data) {
+  return withTagCache(["page_contents", slug], `page:${slug}`, async () => {
+    if (!isSupabaseConfigured) {
       if (slug === "home") return db.homeContent as T;
       if (slug === "about") return db.aboutContent as T;
       return db.contactContent as T;
     }
 
-    return data.content as T;
-  } catch (err) {
-    if (slug === "home") return db.homeContent as T;
-    if (slug === "about") return db.aboutContent as T;
-    return db.contactContent as T;
-  }
+    try {
+      const supabase = getSupabaseAdmin();
+      const { data, error } = await supabase
+        .from("page_contents")
+        .select("content")
+        .eq("slug", slug)
+        .single();
+
+      if (error || !data) {
+        if (slug === "home") return db.homeContent as T;
+        if (slug === "about") return db.aboutContent as T;
+        return db.contactContent as T;
+      }
+
+      return data.content as T;
+    } catch {
+      if (slug === "home") return db.homeContent as T;
+      if (slug === "about") return db.aboutContent as T;
+      return db.contactContent as T;
+    }
+  });
 }
 
 export async function updatePageContent(slug: "home" | "about" | "contact", content: unknown) {
@@ -726,6 +761,19 @@ export async function markEnquiryRead(id: string): Promise<void> {
     .eq("id", id);
 }
 
+export async function markEnquiryUnread(id: string): Promise<void> {
+  if (!isSupabaseConfigured) {
+    const item = db.enquiries.find((e) => e.id === id);
+    if (item) item.readAt = null;
+    return;
+  }
+  const supabase = getSupabaseAdmin();
+  await supabase
+    .from("enquiries")
+    .update({ read_at: null })
+    .eq("id", id);
+}
+
 export async function deleteEnquiry(id: string): Promise<void> {
   if (!isSupabaseConfigured) {
     db.enquiries = db.enquiries.filter((e) => e.id !== id);
@@ -740,41 +788,40 @@ export async function deleteEnquiry(id: string): Promise<void> {
 // 9. MOVIES & FILMS
 // ==========================================
 export async function getMovies(): Promise<MovieItem[]> {
-  if (!isSupabaseConfigured) return db.movies;
-  try {
-    const supabase = getSupabaseAdmin();
-    const { data, error } = await supabase
-      .from("movies")
-      .select("*")
-      .order("order_num", { ascending: true });
+  return withTagCache(["movies"], "movies", async () => {
+    if (!isSupabaseConfigured) return db.movies;
+    try {
+      const supabase = getSupabaseAdmin();
+      const { data, error } = await supabase
+        .from("movies")
+        .select("*")
+        .order("order_num", { ascending: true });
 
-    if (error) {
-      console.error("Supabase getMovies error:", error.message);
-      // Real DB error (e.g. table not created yet) -> fall back to memory
+      if (error) {
+        console.error("Supabase getMovies error:", error.message);
+        return db.movies;
+      }
+
+      if (!data) return [];
+
+      return data.map((row) => ({
+        id: row.id,
+        title: row.title,
+        description: row.description,
+        youtubeUrl: row.youtube_url,
+        thumbnailUrl: row.thumbnail_url || getYouTubeThumbnail(row.youtube_url),
+        director: row.director || "One Roof Studios",
+        year: row.year || "2026",
+        duration: row.duration || "",
+        featured: !!row.featured,
+        order: row.order_num ?? 0,
+        createdAt: row.created_at,
+      }));
+    } catch (err) {
+      console.error("Supabase getMovies exception:", err);
       return db.movies;
     }
-
-    // If table exists and user deleted/cleared movies (data.length === 0),
-    // NEVER re-inject mock seeds! Respect the user's database state.
-    if (!data) return [];
-
-    return data.map((row) => ({
-      id: row.id,
-      title: row.title,
-      description: row.description,
-      youtubeUrl: row.youtube_url,
-      thumbnailUrl: row.thumbnail_url || getYouTubeThumbnail(row.youtube_url),
-      director: row.director || "One Roof Studios",
-      year: row.year || "2026",
-      duration: row.duration || "1h 45m",
-      featured: !!row.featured,
-      order: row.order_num ?? 0,
-      createdAt: row.created_at,
-    }));
-  } catch (err) {
-    console.error("Supabase getMovies exception:", err);
-    return db.movies;
-  }
+  });
 }
 
 export async function upsertMovie(movie: MovieItem): Promise<MovieItem> {
@@ -820,11 +867,13 @@ export async function upsertMovie(movie: MovieItem): Promise<MovieItem> {
     throw err;
   }
 
+  invalidateTagSafe("movies");
   return movie;
 }
 
 export async function deleteMovie(id: string): Promise<void> {
   db.movies = db.movies.filter((m) => m.id !== id);
+  invalidateTagSafe("movies");
 
   if (!isSupabaseConfigured) {
     console.warn("Supabase is not configured! Movie deleted from temporary memory only.");
@@ -853,43 +902,45 @@ export async function deleteMovie(id: string): Promise<void> {
 // 10. MUSIC & AUDIO TRACKS
 // ==========================================
 export async function getMusicItems(): Promise<MusicItem[]> {
-  if (!isSupabaseConfigured) return db.musicItems;
-  try {
-    const supabase = getSupabaseAdmin();
-    const { data, error } = await supabase
-      .from("music_items")
-      .select("*")
-      .order("order_num", { ascending: true });
+  return withTagCache(["music_items"], "music", async () => {
+    if (!isSupabaseConfigured) return db.musicItems;
+    try {
+      const supabase = getSupabaseAdmin();
+      const { data, error } = await supabase
+        .from("music_items")
+        .select("*")
+        .order("order_num", { ascending: true });
 
-    if (error) {
-      console.error("Supabase getMusicItems error:", error.message);
+      if (error) {
+        console.error("Supabase getMusicItems error:", error.message);
+        return db.musicItems;
+      }
+
+      if (!data) return [];
+
+      return data.map((row) => ({
+        id: row.id,
+        title: row.title,
+        artist: row.artist,
+        description: row.description,
+        thumbnailUrl: row.thumbnail_url,
+        audioUrl: row.audio_url || "",
+        duration: row.duration || "",
+        genre: row.genre || "",
+        year: row.year || "",
+        spotifyUrl: row.spotify_url || "",
+        soundcloudUrl: row.soundcloud_url || "",
+        appleMusicUrl: row.apple_music_url || "",
+        youtubeUrl: row.youtube_url || "",
+        featured: !!row.featured,
+        order: row.order_num ?? 0,
+        createdAt: row.created_at,
+      }));
+    } catch (err) {
+      console.error("Supabase getMusicItems exception:", err);
       return db.musicItems;
     }
-
-    if (!data) return [];
-
-    return data.map((row) => ({
-      id: row.id,
-      title: row.title,
-      artist: row.artist,
-      description: row.description,
-      thumbnailUrl: row.thumbnail_url,
-      audioUrl: row.audio_url || "",
-      duration: row.duration || "3:45",
-      genre: row.genre || "Electronic / Orchestral",
-      year: row.year || "2026",
-      spotifyUrl: row.spotify_url || "",
-      soundcloudUrl: row.soundcloud_url || "",
-      appleMusicUrl: row.apple_music_url || "",
-      youtubeUrl: row.youtube_url || "",
-      featured: !!row.featured,
-      order: row.order_num ?? 0,
-      createdAt: row.created_at,
-    }));
-  } catch (err) {
-    console.error("Supabase getMusicItems exception:", err);
-    return db.musicItems;
-  }
+  });
 }
 
 export async function upsertMusicItem(music: MusicItem): Promise<MusicItem> {
@@ -937,11 +988,13 @@ export async function upsertMusicItem(music: MusicItem): Promise<MusicItem> {
     throw err;
   }
 
+  invalidateTagSafe("music");
   return music;
 }
 
 export async function deleteMusicItem(id: string): Promise<void> {
   db.musicItems = db.musicItems.filter((m) => m.id !== id);
+  invalidateTagSafe("music");
 
   if (!isSupabaseConfigured) return;
 

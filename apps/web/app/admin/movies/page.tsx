@@ -20,10 +20,13 @@ import {
 } from "lucide-react";
 import { YoutubeIcon } from "@/components/ui/SocialIcons";
 import { useTheme } from "@/components/theme/ThemeProvider";
-import { extractYouTubeId, getYouTubeThumbnail, fetchYouTubeMetadata } from "@/lib/youtube";
+import { ToastContainer, useToast } from "@/components/ui/Toast";
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
+import { extractYouTubeId, getYouTubeThumbnail } from "@/lib/youtube";
 
 export default function AdminMoviesPage() {
   const { isDark } = useTheme();
+  const { toasts, addToast, dismissToast } = useToast();
   const [movies, setMovies] = useState<MovieItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [isDbConnected, setIsDbConnected] = useState<boolean | null>(null);
@@ -31,8 +34,8 @@ export default function AdminMoviesPage() {
   const [editingMovie, setEditingMovie] = useState<MovieItem | null>(null);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [fetchingYouTube, setFetchingYouTube] = useState(false);
-  const [notification, setNotification] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<{ id: string; title: string } | null>(null);
 
   // Tracks which fields the user has manually changed
   const [userEditedFields, setUserEditedFields] = useState({
@@ -40,6 +43,8 @@ export default function AdminMoviesPage() {
     description: false,
     thumbnailUrl: false,
     director: false,
+    duration: false,
+    year: false,
   });
 
   // Cached YouTube original metadata for current URL
@@ -49,6 +54,8 @@ export default function AdminMoviesPage() {
     author: string;
     description: string;
     thumbnailUrl: string;
+    duration?: string;
+    year?: string;
   } | null>(null);
 
   // Form State
@@ -59,15 +66,17 @@ export default function AdminMoviesPage() {
     thumbnailUrl: "",
     director: "One Roof Studios",
     year: "2026",
-    duration: "1h 45m",
+    duration: "",
     featured: false,
     order: 0,
   });
 
-  const showNotification = (msg: string) => {
-    setNotification(msg);
-    setTimeout(() => setNotification(null), 3500);
-  };
+  const showNotification = useCallback(
+    (msg: string, type: "success" | "error" | "info" = "success") => {
+      addToast(msg, type);
+    },
+    [addToast]
+  );
 
   const fetchMovies = useCallback(async () => {
     try {
@@ -80,14 +89,14 @@ export default function AdminMoviesPage() {
           setIsDbConnected(json.isSupabaseConfigured);
         }
       } else {
-        showNotification(json.error || "Failed to load movies");
+        showNotification(json.error || "Failed to load movies", "error");
       }
     } catch {
-      // quiet
+      showNotification("Network error loading movies", "error");
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [showNotification]);
 
   useEffect(() => {
     fetchMovies();
@@ -100,6 +109,8 @@ export default function AdminMoviesPage() {
       description: false,
       thumbnailUrl: false,
       director: false,
+      duration: false,
+      year: false,
     });
     setYoutubeMeta(null);
     setFormData({
@@ -108,8 +119,8 @@ export default function AdminMoviesPage() {
       youtubeUrl: "",
       thumbnailUrl: "",
       director: "One Roof Studios",
-      year: "2026",
-      duration: "1h 45m",
+      year: String(new Date().getFullYear()),
+      duration: "",
       featured: false,
       order: movies.length + 1,
     });
@@ -127,6 +138,8 @@ export default function AdminMoviesPage() {
       description: !!movie.description,
       thumbnailUrl: isCustomThumb,
       director: movie.director !== "One Roof Studios",
+      duration: !!movie.duration && movie.duration !== "1h 45m",
+      year: !!movie.year,
     });
 
     if (videoId) {
@@ -136,6 +149,8 @@ export default function AdminMoviesPage() {
         author: movie.director,
         description: movie.description,
         thumbnailUrl: ytThumb,
+        duration: movie.duration || undefined,
+        year: movie.year || undefined,
       });
     } else {
       setYoutubeMeta(null);
@@ -172,19 +187,36 @@ export default function AdminMoviesPage() {
 
     try {
       setFetchingYouTube(true);
-      const meta = await fetchYouTubeMetadata(videoId);
+      const res = await fetch(
+        `/api/public/youtube-meta?url=${encodeURIComponent(videoId)}`
+      );
+      const json = (await res.json()) as {
+        success?: boolean;
+        data?: {
+          title?: string;
+          author?: string;
+          description?: string;
+          thumbnailUrl?: string;
+          duration?: string;
+          year?: string;
+        };
+      };
+      const meta = json?.data;
+      if (!meta) return;
 
       setYoutubeMeta({
         videoId,
-        title: meta.title,
-        author: meta.author,
-        description: meta.description,
+        title: meta.title || "",
+        author: meta.author || "",
+        description: meta.description || "",
         thumbnailUrl: meta.thumbnailUrl || defaultThumbnail,
+        duration: meta.duration,
+        year: meta.year,
       });
 
       setFormData((prev) => ({
         ...prev,
-        title: forceOverrideAll || !userEditedFields.title ? meta.title : prev.title,
+        title: forceOverrideAll || !userEditedFields.title ? meta.title || prev.title : prev.title,
         description:
           forceOverrideAll || !userEditedFields.description
             ? meta.description || `Official video release from ${meta.author || "One Roof Studios"}.`
@@ -197,6 +229,14 @@ export default function AdminMoviesPage() {
           forceOverrideAll || !userEditedFields.director
             ? meta.author || prev.director
             : prev.director,
+        duration:
+          (forceOverrideAll || !userEditedFields.duration) && meta.duration
+            ? meta.duration
+            : prev.duration,
+        year:
+          (forceOverrideAll || !userEditedFields.year) && meta.year
+            ? meta.year
+            : prev.year,
       }));
 
       if (forceOverrideAll) {
@@ -205,10 +245,12 @@ export default function AdminMoviesPage() {
           description: false,
           thumbnailUrl: false,
           director: false,
+          duration: false,
+          year: false,
         });
-        showNotification("Restored original YouTube details!");
+        showNotification("Synced original YouTube details & duration!");
       }
-    } catch (e) {
+    } catch {
       // quiet fallback
     } finally {
       setFetchingYouTube(false);
@@ -241,9 +283,11 @@ export default function AdminMoviesPage() {
         setFormData((prev) => ({ ...prev, thumbnailUrl: data.url }));
         setUserEditedFields((prev) => ({ ...prev, thumbnailUrl: true }));
         showNotification("Custom thumbnail uploaded successfully");
+      } else {
+        showNotification(data.error || "Failed to upload image", "error");
       }
-    } catch (err) {
-      alert("Failed to upload image");
+    } catch {
+      showNotification("Failed to upload image", "error");
     } finally {
       setUploadingImage(false);
     }
@@ -253,7 +297,7 @@ export default function AdminMoviesPage() {
     e.preventDefault();
 
     if (!formData.youtubeUrl?.trim()) {
-      alert("Please provide a YouTube video URL or ID.");
+      showNotification("Please provide a YouTube video URL or ID.", "error");
       return;
     }
 
@@ -294,17 +338,23 @@ export default function AdminMoviesPage() {
         setModalOpen(false);
         fetchMovies();
       } else {
-        alert(json.error || "Failed to save movie");
+        showNotification(json.error || "Failed to save movie", "error");
       }
-    } catch (err) {
-      alert("Network error saving movie");
+    } catch {
+      showNotification("Network error saving movie", "error");
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleDelete = async (id: string, title: string) => {
-    if (!confirm(`Are you sure you want to delete "${title}"?`)) return;
+  const handleDelete = (id: string, title: string) => {
+    setDeleteTarget({ id, title });
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    const { id, title } = deleteTarget;
+    setDeleteTarget(null);
 
     try {
       const res = await fetch(`/api/admin/movies/${id}`, { method: "DELETE" });
@@ -313,23 +363,28 @@ export default function AdminMoviesPage() {
         showNotification(`Movie "${title}" removed`);
         setMovies((prev) => prev.filter((m) => m.id !== id));
       } else {
-        alert(json.error || "Failed to delete movie from database");
+        showNotification(json.error || "Failed to delete movie from database", "error");
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Network error";
-      alert("Failed to delete movie: " + msg);
+      showNotification("Failed to delete movie: " + msg, "error");
     }
   };
 
   return (
     <div className="flex flex-col space-y-8">
-      {/* Toast Notification */}
-      {notification && (
-        <div className="fixed top-20 right-6 z-50 p-4 rounded-xl bg-[#e11d48] text-white text-xs font-semibold shadow-2xl flex items-center space-x-2 animate-in fade-in slide-in-from-top-4 duration-200">
-          <CheckCircle className="w-4 h-4" />
-          <span>{notification}</span>
-        </div>
-      )}
+      <ToastContainer toasts={toasts} onDismiss={dismissToast} />
+      <ConfirmModal
+        open={!!deleteTarget}
+        title="Delete Movie"
+        description={
+          deleteTarget
+            ? `Are you sure you want to delete "${deleteTarget.title}"? This action cannot be undone.`
+            : ""
+        }
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
 
       {/* Database Connection Warning */}
       {isDbConnected === false && (
@@ -459,7 +514,7 @@ export default function AdminMoviesPage() {
                         {movie.year} • {movie.duration}
                       </div>
                       <div className="text-[14px] text-zinc-600 mt-0.5">
-                        Dir. {movie.director}
+                        {movie.director}
                       </div>
                     </td>
 
@@ -711,8 +766,11 @@ export default function AdminMoviesPage() {
                     <input
                       type="text"
                       value={formData.year}
-                      onChange={(e) => setFormData({ ...formData, year: e.target.value })}
-                      placeholder="2026"
+                      onChange={(e) => {
+                        setFormData({ ...formData, year: e.target.value });
+                        setUserEditedFields((prev) => ({ ...prev, year: true }));
+                      }}
+                      placeholder="Auto from YouTube"
                       className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--subtle-border)] bg-[var(--background)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[#e11d48] focus:ring-1 focus:ring-[#e11d48] transition-all"
                     />
                   </div>
@@ -723,8 +781,11 @@ export default function AdminMoviesPage() {
                     <input
                       type="text"
                       value={formData.duration}
-                      onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
-                      placeholder="e.g. 1h 45m"
+                      onChange={(e) => {
+                        setFormData({ ...formData, duration: e.target.value });
+                        setUserEditedFields((prev) => ({ ...prev, duration: true }));
+                      }}
+                      placeholder="Auto from YouTube"
                       className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--subtle-border)] bg-[var(--background)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[#e11d48] focus:ring-1 focus:ring-[#e11d48] transition-all"
                     />
                   </div>

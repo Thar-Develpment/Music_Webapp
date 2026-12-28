@@ -1,468 +1,691 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { MovieItem } from "@music-label/shared";
-import { extractYouTubeId, getYouTubeThumbnail } from "@/lib/youtube";
+import { getYouTubeEmbedUrl, getYouTubeThumbnail } from "@/lib/youtube";
 import {
   Play,
   X,
   Film,
-  Clock,
-  Calendar,
-  User,
   ExternalLink,
-  Sparkles,
-  Clapperboard,
-  ArrowLeft,
-  ChevronRight,
+  ArrowRight,
 } from "lucide-react";
 import { useTheme } from "@/components/theme/ThemeProvider";
+import { SmartImage } from "@/components/ui/SmartImage";
+import { MotionReveal } from "@/components/animations/MotionReveal";
 
 interface MoviesClientProps {
   movies: MovieItem[];
 }
 
-import { useSearchParams } from "next/navigation";
+type FilterMode = "all" | "featured";
+
+function formatDirectorName(director: string): string {
+  return director.replace(/^Dir\.\s*/i, "").trim();
+}
 
 export default function MoviesClient({ movies }: MoviesClientProps) {
   const { isDark } = useTheme();
+  const shouldReduceMotion = useReducedMotion();
   const searchParams = useSearchParams();
+
   const [selectedMovie, setSelectedMovie] = useState<MovieItem | null>(null);
   const [isPlayingTrailer, setIsPlayingTrailer] = useState<boolean>(false);
+  const [filter, setFilter] = useState<FilterMode>("all");
+
+  const featuredMovie = useMemo(
+    () => movies.find((m) => m.featured) ?? movies[0] ?? null,
+    [movies]
+  );
+
+  const hasFeatured = useMemo(() => movies.some((m) => m.featured), [movies]);
+
+  const catalogueMovies = useMemo(() => {
+    const base =
+      filter === "featured" ? movies.filter((m) => m.featured) : movies;
+    return base;
+  }, [movies, filter]);
 
   const handleClosePanel = () => {
     setSelectedMovie(null);
     setIsPlayingTrailer(false);
   };
 
-  const handleOpenPanel = (movie: MovieItem) => {
+  const handleOpenPanel = (movie: MovieItem, autoplay = false) => {
     setSelectedMovie(movie);
-    setIsPlayingTrailer(false);
+    setIsPlayingTrailer(autoplay);
   };
 
   // Support direct deep link via ?id=movie-id
   useEffect(() => {
     const id = searchParams.get("id");
-    if (id) {
-      const match = movies.find((m) => m.id === id);
-      if (match) {
-        handleOpenPanel(match);
-      }
-    }
+    if (!id) return;
+    const match = movies.find((m) => m.id === id);
+    if (!match) return;
+    const rafId = window.requestAnimationFrame(() => {
+      setSelectedMovie(match);
+      setIsPlayingTrailer(false);
+    });
+    return () => window.cancelAnimationFrame(rafId);
   }, [searchParams, movies]);
 
-  // Close panel on Escape key
+  // Close modal on Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        handleClosePanel();
+        setSelectedMovie(null);
+        setIsPlayingTrailer(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // When panel opens/closes, prevent background body scrolling
+  // Lock background scroll when modal is open (including html element for Lenis)
   useEffect(() => {
     if (selectedMovie) {
       document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
     }
     return () => {
       document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
     };
   }, [selectedMovie]);
 
+  const embedBaseUrl = selectedMovie
+    ? getYouTubeEmbedUrl(selectedMovie.youtubeUrl)
+    : "";
+  const embedSrc = embedBaseUrl
+    ? `${embedBaseUrl}?autoplay=1&rel=0`
+    : "";
+
   return (
-    <div className="w-full pb-24">
-      {/* 1. Cinematic Hero Header */}
-      <section className="relative pt-32 pb-16 px-6 lg:px-12 overflow-hidden border-b border-[var(--subtle-border)]">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-96 bg-[#e11d48]/10 blur-[150px] pointer-events-none rounded-full" />
+    <div
+      className={`w-full pb-24 transition-colors duration-300 ${
+        isDark ? "bg-[#08080A] text-[#F4F4F6]" : "bg-[#FAFAFC] text-[#09090B]"
+      }`}
+    >
+      {/* 1. Minimal Editorial Header */}
+      <section className="relative pt-32 pb-12 sm:pt-36 sm:pb-14 px-6 lg:px-12 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[360px] rounded-full blur-[140px] opacity-[0.12]"
+          style={{
+            background:
+              "linear-gradient(90deg, #1E3A8A 0%, #6B21A8 35%, #E11D48 70%, #EA580C 100%)",
+          }}
+        />
 
-        <div className="max-w-7xl mx-auto relative z-10 flex flex-col items-center text-center">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full border border-[#e11d48]/40 bg-[#e11d48]/10 text-[#e11d48] text-xs font-bold tracking-[0.2em] uppercase mb-6 shadow-sm">
-            <Clapperboard className="w-3.5 h-3.5" />
-            <span>WATCH ON ONE ROOF</span>
-          </div>
+        <div className="max-w-7xl mx-auto relative z-10">
+          <MotionReveal direction="up" duration={0.6}>
+            <div
+              className={`flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b ${
+                isDark ? "border-white/10" : "border-black/[0.08]"
+              }`}
+            >
+              <div className="max-w-2xl">
+                <div
+                  className={`inline-flex items-center space-x-3 mb-5 text-xs font-bold tracking-[0.22em] uppercase ${
+                    isDark ? "text-zinc-300" : "text-zinc-600"
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="w-8 h-[2px] rounded-full"
+                    style={{
+                      background:
+                        "linear-gradient(90deg, #1E3A8A 0%, #6B21A8 35%, #E11D48 70%, #EA580C 100%)",
+                    }}
+                  />
+                  <span>One Roof Cinema</span>
+                </div>
 
-          <h1 className="font-heading font-extrabold text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight text-[var(--foreground)] max-w-4xl">
-            TAMIL MOVIES &amp; COMEDY
-          </h1>
+                <h1
+                  className={`font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.06] ${
+                    isDark ? "text-white" : "text-[#09090B]"
+                  }`}
+                >
+                  Tamil Movies &amp; Comedy
+                </h1>
 
-          <p className="mt-6 text-sm sm:text-base max-w-2xl text-zinc-600 font-light leading-relaxed">
-            New Tamil movies, full-length comedies and dubbed favourites, free to watch on our YouTube channel. Tap any film for the story, the cast and a link to watch.
-          </p>
+                <p
+                  className={`mt-4 text-sm sm:text-base font-light leading-relaxed max-w-xl ${
+                    isDark ? "text-zinc-300" : "text-zinc-600"
+                  }`}
+                >
+                  Full-length Tamil films, comedies and short films, free to
+                  stream on our official YouTube channel.
+                </p>
+              </div>
+
+              <div
+                className={`text-xs sm:text-sm font-medium shrink-0 ${
+                  isDark ? "text-zinc-400" : "text-zinc-500"
+                }`}
+              >
+                <span className={isDark ? "text-white font-bold" : "text-[#09090B] font-bold"}>
+                  {movies.length}
+                </span>{" "}
+                {movies.length === 1 ? "Film" : "Films"} · Free on YouTube
+              </div>
+            </div>
+          </MotionReveal>
         </div>
       </section>
 
-      {/* 2. Movie List Grid */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-12 pt-14">
-        <div className="flex items-center justify-between mb-8 border-b border-[var(--subtle-border)] pb-4">
-          <div>
-            <h2 className="font-heading font-extrabold text-2xl uppercase tracking-wider text-[var(--foreground)]">
-              ALL MOVIES
-            </h2>
-            <p className="text-xs text-zinc-600 mt-1">
-              Showing {movies.length} movies
-            </p>
-          </div>
+      {/* 2. Featured Film Spotlight */}
+      {featuredMovie && (
+        <section className="max-w-7xl mx-auto px-6 lg:px-12 pb-16">
+          <MotionReveal direction="up" duration={0.65} delay={0.05}>
+            <div
+              className={`grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden border transition-all duration-300 ${
+                isDark
+                  ? "bg-[#111116] border-white/10"
+                  : "bg-white border-black/[0.08] shadow-[0_20px_60px_-25px_rgba(0,0,0,0.12)]"
+              }`}
+            >
+              {/* Widescreen Still */}
+              <button
+                type="button"
+                onClick={() => handleOpenPanel(featuredMovie, true)}
+                aria-label={`Play ${featuredMovie.title}`}
+                className="lg:col-span-7 relative aspect-[16/9] lg:aspect-auto lg:min-h-[380px] overflow-hidden bg-black group cursor-pointer text-left"
+              >
+                <SmartImage
+                  src={
+                    featuredMovie.thumbnailUrl ||
+                    getYouTubeThumbnail(featuredMovie.youtubeUrl)
+                  }
+                  fallbackSrc={getYouTubeThumbnail(
+                    featuredMovie.youtubeUrl,
+                    "hq"
+                  )}
+                  alt={featuredMovie.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  priority
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent"
+                />
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <span className="w-16 h-16 rounded-full bg-white/95 text-[#09090B] flex items-center justify-center shadow-2xl transition-transform duration-300 group-hover:scale-105">
+                    <Play className="w-6 h-6 fill-current ml-0.5" />
+                  </span>
+                </div>
+                {featuredMovie.duration && (
+                  <span className="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-black/65 backdrop-blur-md text-white text-xs font-medium tracking-wide">
+                    {featuredMovie.duration}
+                  </span>
+                )}
+              </button>
+
+              {/* Editorial Spotlight Copy */}
+              <div className="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between gap-8 font-readable">
+                <div>
+                  <span className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.22em] uppercase text-[#e11d48]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#e11d48]" />
+                    Featured Release
+                  </span>
+
+                  <h2
+                    className={`mt-4 text-2xl sm:text-3xl font-bold tracking-tight leading-snug line-clamp-3 ${
+                      isDark ? "text-white" : "text-[#09090B]"
+                    }`}
+                  >
+                    {featuredMovie.title}
+                  </h2>
+
+                  <div
+                    className={`mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-medium ${
+                      isDark ? "text-zinc-400" : "text-zinc-500"
+                    }`}
+                  >
+                    <span>{featuredMovie.year}</span>
+                    {featuredMovie.duration && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>{featuredMovie.duration}</span>
+                      </>
+                    )}
+                    <span aria-hidden="true">·</span>
+                    <span>{formatDirectorName(featuredMovie.director)}</span>
+                  </div>
+
+                  <p
+                    className={`mt-5 text-sm sm:text-[15px] leading-relaxed line-clamp-4 ${
+                      isDark ? "text-zinc-300" : "text-zinc-600"
+                    }`}
+                  >
+                    {featuredMovie.description}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => handleOpenPanel(featuredMovie, true)}
+                    className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#e11d48] hover:bg-[#be123c] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#e11d48]/20 transition-all duration-300 hover:scale-[1.02] cursor-pointer"
+                  >
+                    <Play className="w-3.5 h-3.5 fill-current" />
+                    <span>Watch Film</span>
+                  </button>
+
+                  <a
+                    href={featuredMovie.youtubeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-2 px-5 py-3 rounded-full border text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
+                      isDark
+                        ? "border-white/15 text-zinc-200 hover:border-white/35 hover:bg-white/[0.04]"
+                        : "border-black/15 text-zinc-800 hover:border-black/35 hover:bg-black/[0.03]"
+                    }`}
+                  >
+                    <span>YouTube</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </MotionReveal>
+        </section>
+      )}
+
+      {/* 3. Film Catalogue */}
+      <section className="max-w-7xl mx-auto px-6 lg:px-12">
+        <div
+          className={`flex flex-wrap items-center justify-between gap-4 pb-5 mb-10 border-b ${
+            isDark ? "border-white/10" : "border-black/[0.08]"
+          }`}
+        >
+          <h2
+            className={`font-heading font-extrabold text-xl sm:text-2xl uppercase tracking-tight ${
+              isDark ? "text-white" : "text-[#09090B]"
+            }`}
+          >
+            Catalogue
+          </h2>
+
+          {hasFeatured && (
+            <div className="flex items-center gap-2">
+              {(["all", "featured"] as const).map((mode) => {
+                const active = filter === mode;
+                return (
+                  <button
+                    key={mode}
+                    type="button"
+                    onClick={() => setFilter(mode)}
+                    className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                      active
+                        ? "bg-[#e11d48] text-white"
+                        : isDark
+                        ? "text-zinc-400 hover:text-white border border-white/10 hover:border-white/25"
+                        : "text-zinc-600 hover:text-[#09090B] border border-black/10 hover:border-black/25"
+                    }`}
+                  >
+                    {mode === "all" ? `All (${movies.length})` : "Featured"}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
-        {movies.length === 0 ? (
-          <div className="py-20 text-center flex flex-col items-center justify-center text-zinc-600 text-sm">
-            <Film className="w-12 h-12 text-zinc-600 mb-3 stroke-[1.5]" />
-            <p className="font-semibold text-base text-[var(--foreground)] mb-1">
-              No films cataloged yet
+        {catalogueMovies.length === 0 ? (
+          <div className="py-20 text-center flex flex-col items-center justify-center">
+            <Film
+              className={`w-10 h-10 mb-3 stroke-[1.5] ${
+                isDark ? "text-zinc-500" : "text-zinc-400"
+              }`}
+            />
+            <p
+              className={`font-semibold text-base mb-1 ${
+                isDark ? "text-white" : "text-[#09090B]"
+              }`}
+            >
+              No films available yet
             </p>
-            <p className="text-xs max-w-sm text-zinc-500 mb-4">
-              New releases and cinema documentaries will appear here once published.
+            <p
+              className={`text-sm max-w-sm ${
+                isDark ? "text-zinc-400" : "text-zinc-500"
+              }`}
+            >
+              New Tamil releases and short films will appear here once
+              published.
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {movies.map((movie) => {
-              return (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+            {catalogueMovies.map((movie) => (
+              <article
+                key={movie.id}
+                onClick={() => handleOpenPanel(movie, false)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    handleOpenPanel(movie, false);
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+                className="group flex flex-col cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48] rounded-2xl"
+              >
+                {/* Clean Widescreen Frame */}
                 <div
-                  key={movie.id}
-                  className="group rounded-2xl overflow-hidden border border-[var(--subtle-border)] bg-[var(--card)] flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:border-[#e11d48]/50 hover:shadow-2xl hover:shadow-[#e11d48]/10 cursor-pointer"
-                  onClick={() => handleOpenPanel(movie)}
+                  className={`relative aspect-[16/9] w-full rounded-2xl overflow-hidden border bg-black ${
+                    isDark ? "border-white/10" : "border-black/[0.08]"
+                  }`}
                 >
-                  <div>
-                    {/* Widescreen Thumbnail with Play Badge */}
-                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-black">
-                      <img
-                        src={movie.thumbnailUrl || getYouTubeThumbnail(movie.youtubeUrl)}
-                        alt={movie.title}
-                        onError={(e) => {
-                          const target = e.currentTarget;
-                          const hq = getYouTubeThumbnail(movie.youtubeUrl, "hq");
-                          if (target.src !== hq) target.src = hq;
-                        }}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 filter brightness-90 group-hover:brightness-100"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                  <SmartImage
+                    src={
+                      movie.thumbnailUrl ||
+                      getYouTubeThumbnail(movie.youtubeUrl)
+                    }
+                    fallbackSrc={getYouTubeThumbnail(movie.youtubeUrl, "hq")}
+                    alt={movie.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300"
+                  />
 
-                      {/* Play Hover Overlay */}
-                      <div className="absolute inset-0 flex items-center justify-center opacity-70 group-hover:opacity-100 transition-opacity">
-                        <div className="w-12 h-12 rounded-full bg-[#e11d48] text-white flex items-center justify-center shadow-lg shadow-[#e11d48]/40 transform group-hover:scale-110 transition-transform">
-                          <Play className="w-4 h-4 fill-white ml-0.5" />
-                        </div>
-                      </div>
-
-                      {/* Duration & Year Badges */}
-                      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[14px] text-white font-medium">
-                        <span className="px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md border border-white/20 font-bold uppercase tracking-wider text-[13px]">
-                          {movie.year}
-                        </span>
-                        <span className="px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md border border-white/20 font-mono text-[13px]">
-                          {movie.duration}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Movie Card Summary Info */}
-                    <div className="p-6">
-                      <div className="flex items-center space-x-2 text-[14px] text-zinc-600 mb-2">
-                        <span>{movie.year}</span>
-                        <span>•</span>
-                        <span>Dir. {movie.director}</span>
-                      </div>
-
-                      <h3 className="font-heading font-extrabold text-xl uppercase tracking-wider text-[var(--foreground)] group-hover:text-[#e11d48] transition-colors line-clamp-1">
-                        {movie.title}
-                      </h3>
-
-                      {movie.featured && (
-                        <div className="mt-2.5 inline-flex items-center space-x-1 text-[13px] font-bold uppercase tracking-widest text-amber-500">
-                          <Sparkles className="w-3 h-3" />
-                          <span>Official Premiere</span>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Card Action Footer */}
-                  <div className="px-6 pb-6 pt-3 border-t border-[var(--subtle-border)] flex items-center justify-between text-xs">
-                    <span className="text-[#e11d48] font-bold tracking-wider uppercase flex items-center space-x-1 group-hover:underline">
-                      <span>WATCH NOW</span>
-                      <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  {/* Hover Play Indicator */}
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <span className="w-12 h-12 rounded-full bg-white/95 text-[#09090B] flex items-center justify-center shadow-xl transition-transform duration-300 group-hover:scale-105">
+                      <Play className="w-4 h-4 fill-current ml-0.5" />
                     </span>
-
-                    <span className="text-zinc-500 text-[14px]">Tamil Cinema</span>
                   </div>
+
+                  {/* Minimal Duration Pill */}
+                  {movie.duration && (
+                    <span className="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md text-white text-xs font-medium">
+                      {movie.duration}
+                    </span>
+                  )}
+
+                  {movie.featured && (
+                    <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#e11d48] text-white text-[11px] font-bold uppercase tracking-wider">
+                      Featured
+                    </span>
+                  )}
                 </div>
-              );
-            })}
+
+                {/* Editorial Caption Below Frame */}
+                <div className="pt-4 font-readable">
+                  <div
+                    className={`flex items-center gap-2 text-xs font-medium tracking-wide ${
+                      isDark ? "text-zinc-400" : "text-zinc-500"
+                    }`}
+                  >
+                    <span>{movie.year}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="truncate">
+                      {formatDirectorName(movie.director)}
+                    </span>
+                  </div>
+
+                  <h3
+                    className={`mt-1.5 text-[17px] font-bold tracking-tight leading-snug transition-colors group-hover:text-[#e11d48] line-clamp-2 ${
+                      isDark ? "text-white" : "text-[#09090B]"
+                    }`}
+                  >
+                    {movie.title}
+                  </h3>
+
+                  <p
+                    className={`mt-2 text-[13.5px] leading-relaxed line-clamp-3 ${
+                      isDark ? "text-zinc-300" : "text-zinc-600"
+                    }`}
+                  >
+                    {movie.description}
+                  </p>
+                </div>
+              </article>
+            ))}
           </div>
         )}
       </section>
 
-      {/* 3. Dedicated Movie Details & Player Cinematic Modal */}
-      {selectedMovie && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6 lg:p-8 bg-black/85 backdrop-blur-xl animate-in fade-in duration-200">
-          {/* Backdrop click area */}
-          <div className="absolute inset-0" onClick={handleClosePanel} />
-
-          {/* Modal Container */}
-          <div
-            className={`relative z-10 w-full max-w-6xl xl:max-w-7xl max-h-[92vh] overflow-y-auto rounded-3xl border shadow-2xl flex flex-col transition-all duration-300 ${
-              isDark
-                ? "bg-[#0B0B0F] border-white/15 text-white"
-                : "bg-white border-black/10 text-black"
-            }`}
-          >
-            {/* Header with Back Button and Close Button */}
-            <div
-              className={`sticky top-0 z-20 px-6 py-4 border-b flex items-center justify-between backdrop-blur-xl ${
-                isDark ? "bg-[#0E0E14]/95 border-white/10" : "bg-white/95 border-black/10"
+      {/* 4. Minimal Filmmaker Submission Strip */}
+      <section className="max-w-7xl mx-auto px-6 lg:px-12 mt-20">
+        <div
+          className={`p-8 sm:p-12 rounded-3xl border flex flex-col md:flex-row items-start md:items-center justify-between gap-6 ${
+            isDark
+              ? "bg-[#111116] border-white/10"
+              : "bg-white border-black/[0.08] shadow-sm"
+          }`}
+        >
+          <div className="max-w-2xl">
+            <h3
+              className={`font-heading font-extrabold text-2xl sm:text-3xl uppercase tracking-tight ${
+                isDark ? "text-white" : "text-[#09090B]"
               }`}
             >
+              Made a Tamil Film?
+            </h3>
+            <p
+              className={`mt-2 text-sm sm:text-base font-light leading-relaxed ${
+                isDark ? "text-zinc-300" : "text-zinc-600"
+              }`}
+            >
+              We release finished features, short films and documentaries on
+              our channel, cut the trailer, design the poster and protect it
+              from illegal uploads.
+            </p>
+          </div>
+
+          <Link
+            href="/contact"
+            className="group shrink-0 inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#e11d48] hover:bg-[#be123c] text-white font-bold text-xs sm:text-sm tracking-wider uppercase shadow-lg shadow-[#e11d48]/20 transition-all duration-300 hover:scale-[1.02]"
+          >
+            <span>Send Us Your Film</span>
+            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        </div>
+      </section>
+
+      {/* 5. Screening Room Modal */}
+      <AnimatePresence>
+        {selectedMovie && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
+            onClick={handleClosePanel}
+            data-lenis-prevent
+            className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-black/80 backdrop-blur-md overflow-hidden overscroll-contain"
+          >
+            <motion.div
+              initial={
+                shouldReduceMotion
+                  ? { opacity: 1 }
+                  : { opacity: 0, scale: 0.96, y: 12 }
+              }
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={
+                shouldReduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.96, y: 12 }
+              }
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              data-lenis-prevent
+              role="dialog"
+              aria-modal="true"
+              aria-label={selectedMovie.title}
+              className={`relative w-full max-w-5xl overflow-hidden rounded-3xl border shadow-2xl grid grid-cols-1 lg:grid-cols-12 ${
+                isDark
+                  ? "bg-[#0E0E13] border-white/15 text-white"
+                  : "bg-white border-black/10 text-[#09090B]"
+              }`}
+            >
+              {/* Floating Close Button */}
               <button
                 type="button"
                 onClick={handleClosePanel}
-                className="group flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-zinc-300 hover:text-white bg-white/5 hover:bg-[#e11d48] transition-all cursor-pointer"
+                aria-label="Close movie details"
+                className={`absolute top-4 right-4 z-20 w-9 h-9 rounded-full backdrop-blur-md flex items-center justify-center transition-colors cursor-pointer ${
+                  isDark
+                    ? "bg-white/10 hover:bg-[#e11d48] text-white"
+                    : "bg-black/60 lg:bg-black/[0.06] hover:bg-[#e11d48] text-white lg:text-[#09090B] lg:hover:text-white"
+                }`}
               >
-                <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-                <span>← Back to Movies</span>
+                <X className="w-4 h-4" />
               </button>
 
-              <div className="flex items-center space-x-3">
-                <span className="text-[14px] font-mono text-zinc-600 hidden sm:inline-block">
-                  Press ESC to close
-                </span>
-                <button
-                  type="button"
-                  onClick={handleClosePanel}
-                  className="p-2 rounded-full border border-white/10 text-zinc-600 hover:text-white hover:border-white transition-colors cursor-pointer"
-                  title="Close Panel"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
-
-            {/* Main Content: 2-Column Split Layout */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 p-6 sm:p-8 lg:p-10 items-start">
-              {/* LEFT SIDE: Movie Title, Badges, Director, Detailed Synopsis & Storyline */}
-              <div className="lg:col-span-6 xl:col-span-7 space-y-6 flex flex-col justify-between order-2 lg:order-1">
-                <div>
-                  {/* Duration, Year, Featured Badges */}
-                  <div className="flex flex-wrap items-center gap-2 mb-4">
-                    <span
-                      className={`px-3 py-1 rounded-full border text-[14px] font-semibold ${
-                        isDark ? "border-white/15 text-zinc-300" : "border-black/15 text-zinc-700"
-                      }`}
-                    >
-                      {selectedMovie.duration}
-                    </span>
-                    <span
-                      className={`px-3 py-1 rounded-full border text-[14px] font-semibold ${
-                        isDark ? "border-white/15 text-zinc-300" : "border-black/15 text-zinc-700"
-                      }`}
-                    >
-                      {selectedMovie.year}
-                    </span>
-                    {selectedMovie.featured && (
-                      <span className="px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 text-[14px] font-bold uppercase tracking-wider flex items-center gap-1">
-                        <Sparkles className="w-3 h-3" />
-                        <span>Premiere</span>
+              {/* Left: 16:9 Screening Frame */}
+              <div className="lg:col-span-7 relative aspect-video lg:aspect-auto lg:min-h-[380px] w-full bg-black overflow-hidden">
+                {isPlayingTrailer && embedSrc ? (
+                  <iframe
+                    src={embedSrc}
+                    title={selectedMovie.title}
+                    className="w-full h-full border-0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                ) : (
+                  <div className="relative w-full h-full group">
+                    <SmartImage
+                      src={
+                        selectedMovie.thumbnailUrl ||
+                        getYouTubeThumbnail(selectedMovie.youtubeUrl)
+                      }
+                      fallbackSrc={getYouTubeThumbnail(
+                        selectedMovie.youtubeUrl,
+                        "hq"
+                      )}
+                      alt={selectedMovie.title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 600px"
+                      className="object-cover"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <button
+                        type="button"
+                        onClick={() => setIsPlayingTrailer(true)}
+                        className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white text-[#09090B] hover:bg-[#e11d48] hover:text-white font-bold text-xs uppercase tracking-wider shadow-2xl transition-all duration-300 cursor-pointer hover:scale-105"
+                      >
+                        <Play className="w-4 h-4 fill-current ml-0.5" />
+                        <span>Play Now</span>
+                      </button>
+                    </div>
+                    {selectedMovie.duration && (
+                      <span className="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-white text-xs font-medium">
+                        {selectedMovie.duration}
                       </span>
                     )}
                   </div>
+                )}
+              </div>
 
-                  {/* Movie Title */}
+              {/* Right: Compact Editorial Info Panel (no scroll) */}
+              <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6 font-readable">
+                <div className="lg:pr-8">
+                  <div className="flex items-center gap-2.5 mb-3">
+                    {selectedMovie.featured && (
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#e11d48] text-white text-[11px] font-bold uppercase tracking-wider">
+                        Featured
+                      </span>
+                    )}
+                    <span
+                      className={`text-[11px] font-bold uppercase tracking-[0.2em] ${
+                        isDark ? "text-zinc-400" : "text-zinc-500"
+                      }`}
+                    >
+                      One Roof Cinema
+                    </span>
+                  </div>
+
                   <h2
-                    className={`font-heading font-extrabold text-3xl sm:text-4xl xl:text-5xl uppercase tracking-tight leading-tight mb-3 ${
+                    className={`text-xl sm:text-2xl font-bold tracking-tight leading-snug line-clamp-3 ${
                       isDark ? "text-white" : "text-[#09090B]"
                     }`}
                   >
                     {selectedMovie.title}
                   </h2>
 
-                  {/* Director Credit */}
-                  <div className="flex items-center space-x-2 text-xs sm:text-sm text-zinc-600 mb-6">
-                    <User className="w-4 h-4 text-[#e11d48]" />
-                    <span>
-                      Directed by{" "}
-                      <strong className={isDark ? "text-zinc-200" : "text-zinc-800"}>
-                        {selectedMovie.director}
-                      </strong>
-                    </span>
-                  </div>
-
-                  {/* Detailed Description & Storyline Synopsis */}
                   <div
-                    className={`pt-6 border-t space-y-3 ${
-                      isDark ? "border-white/10" : "border-black/10"
+                    className={`mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm font-medium ${
+                      isDark ? "text-zinc-400" : "text-zinc-500"
                     }`}
                   >
-                    <h3 className="text-xs font-bold uppercase tracking-widest text-[#e11d48] flex items-center gap-1.5">
-                      <Clapperboard className="w-3.5 h-3.5" />
-                      <span>Synopsis &amp; Narrative</span>
-                    </h3>
-                    <p
-                      className={`text-sm sm:text-base leading-relaxed font-light whitespace-pre-line ${
-                        isDark ? "text-zinc-300" : "text-zinc-700"
-                      }`}
-                    >
-                      {selectedMovie.description}
-                    </p>
+                    {selectedMovie.year && <span>{selectedMovie.year}</span>}
+                    {selectedMovie.duration && (
+                      <>
+                        {selectedMovie.year && <span aria-hidden="true">·</span>}
+                        <span>{selectedMovie.duration}</span>
+                      </>
+                    )}
+                    {selectedMovie.director && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="truncate">
+                          {formatDirectorName(selectedMovie.director)}
+                        </span>
+                      </>
+                    )}
                   </div>
 
-                  {/* Technical Specifications */}
-                  <div
-                    className={`pt-6 mt-6 border-t grid grid-cols-2 gap-4 text-xs ${
-                      isDark ? "border-white/10" : "border-black/10"
+                  <p
+                    className={`mt-4 text-sm leading-relaxed line-clamp-6 ${
+                      isDark ? "text-zinc-300" : "text-zinc-600"
                     }`}
                   >
-                    <div
-                      className={`p-4 rounded-2xl border space-y-1 ${
-                        isDark ? "bg-white/[0.03] border-white/5" : "bg-black/[0.02] border-black/5"
-                      }`}
-                    >
-                      <span className="text-[13px] text-zinc-600 uppercase tracking-wider block font-semibold">
-                        Cinema Master
-                      </span>
-                      <span className={`font-bold ${isDark ? "text-white" : "text-black"}`}>
-                        4K UHD Dolby Vision
-                      </span>
-                    </div>
-                    <div
-                      className={`p-4 rounded-2xl border space-y-1 ${
-                        isDark ? "bg-white/[0.03] border-white/5" : "bg-black/[0.02] border-black/5"
-                      }`}
-                    >
-                      <span className="text-[13px] text-zinc-600 uppercase tracking-wider block font-semibold">
-                        Acoustic Format
-                      </span>
-                      <span className={`font-bold ${isDark ? "text-white" : "text-black"}`}>
-                        Dolby Atmos 9.1 Spatial
-                      </span>
-                    </div>
-                  </div>
+                    {selectedMovie.description}
+                  </p>
                 </div>
 
-                {/* Primary Actions on Left */}
                 <div
-                  className={`pt-6 mt-6 border-t flex flex-wrap items-center gap-4 ${
-                    isDark ? "border-white/10" : "border-black/10"
+                  className={`pt-5 border-t flex flex-wrap items-center gap-2.5 ${
+                    isDark ? "border-white/10" : "border-black/[0.08]"
                   }`}
                 >
                   <a
                     href={selectedMovie.youtubeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-6 py-3 rounded-full bg-[#e11d48] hover:bg-[#D81A26] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#e11d48]/30 transition-all flex items-center space-x-2 cursor-pointer hover:scale-105"
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#e11d48] hover:bg-[#be123c] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#e11d48]/20 transition-all whitespace-nowrap"
                   >
-                    <span>WATCH FULL MOVIE ON YOUTUBE</span>
+                    <span>Watch on YouTube</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
 
-                  <button
-                    type="button"
-                    onClick={handleClosePanel}
-                    className="px-5 py-3 rounded-full border border-white/15 text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-colors cursor-pointer"
-                  >
-                    Close
-                  </button>
-                </div>
-              </div>
-
-              {/* RIGHT SIDE: Thumbnail Poster & Video Player */}
-              <div className="lg:col-span-6 xl:col-span-5 flex flex-col space-y-4 order-1 lg:order-2">
-                <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-black border border-white/15 shadow-2xl shrink-0">
-                  {isPlayingTrailer ? (
-                    <iframe
-                      src={`https://www.youtube.com/embed/${extractYouTubeId(
-                        selectedMovie.youtubeUrl
-                      )}?autoplay=1&rel=0`}
-                      title={selectedMovie.title}
-                      className="w-full h-full border-0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
-                  ) : (
-                    <div className="relative w-full h-full group">
-                      <img
-                        src={selectedMovie.thumbnailUrl || getYouTubeThumbnail(selectedMovie.youtubeUrl)}
-                        alt={selectedMovie.title}
-                        onError={(e) => {
-                          const target = e.currentTarget;
-                          const hq = getYouTubeThumbnail(selectedMovie.youtubeUrl, "hq");
-                          if (target.src !== hq) target.src = hq;
-                        }}
-                        className="w-full h-full object-cover filter brightness-90 group-hover:brightness-75 transition-all duration-300"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
-
-                      {/* Play Presentation Center Button */}
-                      <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
-                        <button
-                          type="button"
-                          onClick={() => setIsPlayingTrailer(true)}
-                          className="px-7 py-4 rounded-full bg-[#e11d48] hover:bg-[#D81A26] text-white font-bold text-xs uppercase tracking-wider shadow-2xl shadow-[#e11d48]/60 transition-all flex items-center space-x-3 cursor-pointer hover:scale-105"
-                        >
-                          <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
-                            <Play className="w-4 h-4 fill-white ml-0.5" />
-                          </div>
-                          <span>Play Feature Trailer</span>
-                        </button>
-                        <span className="text-[14px] text-zinc-300 mt-3 font-mono drop-shadow">
-                          Official YouTube 4K Stream
-                        </span>
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Subtitle / Tip under video on right */}
-                <div className="flex items-center justify-between text-xs text-zinc-600 px-1">
-                  <span className="flex items-center gap-1.5 font-mono text-[14px]">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    4K Ultra HD • High Bitrate
-                  </span>
                   {isPlayingTrailer && (
                     <button
                       type="button"
                       onClick={() => setIsPlayingTrailer(false)}
-                      className="text-[#e11d48] hover:underline font-bold text-[14px] uppercase tracking-wider cursor-pointer"
+                      className={`px-4 py-3 rounded-full border text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
+                        isDark
+                          ? "border-white/15 text-zinc-300 hover:text-white hover:border-white/35"
+                          : "border-black/15 text-zinc-700 hover:text-[#09090B] hover:border-black/35"
+                      }`}
                     >
-                      Show Poster
+                      Poster
                     </button>
                   )}
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* 4. Bottom Strip: Made a Tamil Film? */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-12 mt-20">
-        <div className={`p-8 sm:p-12 rounded-3xl border shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 transition-colors ${
-          isDark ? "bg-[#121217] border-white/10" : "bg-white border-black/10"
-        }`}>
-          <div className="max-w-2xl text-center md:text-left">
-            <h3 className={`font-heading font-extrabold text-2xl sm:text-3xl uppercase tracking-tight ${
-              isDark ? "text-white" : "text-[#09090B]"
-            }`}>
-              MADE A TAMIL FILM?
-            </h3>
-            <p className={`mt-2 text-sm sm:text-base font-light leading-relaxed ${
-              isDark ? "text-zinc-400" : "text-zinc-600"
-            }`}>
-              We release finished features, short films and documentaries on our channel, cut the trailer, design the poster and protect it from illegal uploads.
-            </p>
-          </div>
-          <a
-            href="/contact"
-            className="shrink-0 px-8 py-4 rounded-full bg-[#e11d48] hover:bg-[#D81A26] text-white font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-xl shadow-[#e11d48]/20 transition-all hover:scale-105"
-          >
-            SEND US YOUR FILM
-          </a>
-        </div>
-      </section>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

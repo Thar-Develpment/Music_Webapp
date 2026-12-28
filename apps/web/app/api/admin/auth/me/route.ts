@@ -1,22 +1,16 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
+import { requireAdminSession } from "@/lib/auth";
 
 export async function GET() {
-  const cookieStore = await cookies();
-  const session = cookieStore.get("admin_session");
-
-  if (!session || !session.value.startsWith("velvet_auth_session_")) {
-    return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
-  }
-
-  const expectedEmail = process.env.ADMIN_EMAIL || "admin@oneroofentertainment.com";
+  const { session, errorResponse } = await requireAdminSession();
+  if (errorResponse) return errorResponse;
 
   return NextResponse.json({
     success: true,
     data: {
-      id: "adm-oneroof-1",
-      email: expectedEmail,
-      role: "master_admin",
+      id: session.userId,
+      email: session.email,
+      role: session.role,
       name: "One Roof Administrator",
     },
   });

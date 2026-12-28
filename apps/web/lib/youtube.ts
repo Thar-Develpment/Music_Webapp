@@ -1,5 +1,5 @@
 /**
- * YouTube Utility functions for extraction, oEmbed metadata fetching, and fallbacks.
+ * YouTube Utility functions for extraction, oEmbed metadata fetching, duration parsing, and fallbacks.
  */
 
 export interface YouTubeMetadata {
@@ -10,7 +10,43 @@ export interface YouTubeMetadata {
   thumbnailUrl: string;
   hqThumbnailUrl: string;
   embedUrl: string;
+  duration?: string;
+  durationSeconds?: number;
+  year?: string;
   success: boolean;
+}
+
+export interface YouTubePageDetails {
+  durationSeconds?: number;
+  duration?: string;
+  year?: string;
+  description?: string;
+}
+
+/**
+ * Decodes common HTML entities returned inside YouTube meta tags.
+ */
+function decodeHtmlEntities(input: string): string {
+  return input
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&#x27;/gi, "'");
+}
+
+/**
+ * Cleans up a raw YouTube description by normalizing whitespace and removing trailing hashtag walls.
+ */
+export function cleanYouTubeDescription(raw: string): string {
+  if (!raw) return "";
+  const lines = raw
+    .replace(/\r\n/g, "\n")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0 && !/^(#\S+\s*)+$/.test(line));
+  return lines.join("\n").slice(0, 1200).trim();
 }
 
 /**
@@ -30,6 +66,39 @@ export function extractYouTubeId(url: string): string {
   );
 
   return match ? match[1] : "";
+}
+
+/**
+ * Formats seconds into a concise human-readable duration (e.g. "2h 05m", "32m 10s", "3m 33s", "45s").
+ */
+export function formatDurationSeconds(totalSeconds: number): string {
+  if (!Number.isFinite(totalSeconds) || totalSeconds <= 0) return "";
+  const rounded = Math.round(totalSeconds);
+  const hours = Math.floor(rounded / 3600);
+  const minutes = Math.floor((rounded % 3600) / 60);
+  const seconds = rounded % 60;
+
+  if (hours > 0) {
+    return `${hours}h ${String(minutes).padStart(2, "0")}m`;
+  }
+  if (minutes > 0) {
+    return seconds > 0 ? `${minutes}m ${String(seconds).padStart(2, "0")}s` : `${minutes}m`;
+  }
+  return `${seconds}s`;
+}
+
+/**
+ * Parses an ISO 8601 duration string (e.g. "PT1H45M12S") into total seconds.
+ */
+export function parseIsoDuration(iso: string): number | undefined {
+  if (!iso) return undefined;
+  const match = iso.match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/i);
+  if (!match) return undefined;
+  const hours = match[1] ? Number(match[1]) : 0;
+  const minutes = match[2] ? Number(match[2]) : 0;
+  const seconds = match[3] ? Number(match[3]) : 0;
+  const total = hours * 3600 + minutes * 60 + seconds;
+  return total > 0 ? total : undefined;
 }
 
 /**
@@ -61,7 +130,89 @@ export function getYouTubeEmbedUrl(videoIdOrUrl: string, autoplay: boolean = fal
 }
 
 /**
- * Fetches original YouTube video metadata via public oEmbed.
+ * Server-side extraction of duration and publish year from the public YouTube watch page.
+ * Validates videoId strictly before constructing the HTTPS URL.
+ */
+export async function fetchYouTubePageDetails(videoId: string): Promise<YouTubePageDetails> {
+  if (typeof window !== "undefined") return {};
+  if (!/^[\w-]{11}$/.test(videoId)) return {};
+
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 3500);
+
+    const res = await fetch(`https://www.youtube.com/watch?v=${videoId}`, {
+      signal: controller.signal,
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        "Accept-Language": "en-US,en;q=0.9",
+      },
+      next: { revalidate: 3600 },
+    });
+    clearTimeout(timeoutId);
+
+    if (!res.ok) return {};
+    const html = await res.text();
+
+    let durationSeconds: number | undefined;
+    const lengthMatch = html.match(/"lengthSeconds":"(\d+)"/);
+    if (lengthMatch) {
+      const parsed = Number(lengthMatch[1]);
+      if (Number.isFinite(parsed) && parsed > 0) {
+        durationSeconds = parsed;
+      }
+    }
+
+    if (!durationSeconds) {
+      const isoMatch = html.match(/itemprop="duration"\s+content="(PT[^"]+)"/i);
+      if (isoMatch) {
+        durationSeconds = parseIsoDuration(isoMatch[1]);
+      }
+    }
+
+    let year: string | undefined;
+    const dateMatch =
+      html.match(/"publishDate":"(\d{4})-\d{2}-\d{2}/) ||
+      html.match(/"uploadDate":"(\d{4})-\d{2}-\d{2}/) ||
+      html.match(/itemprop="(?:publishDate|uploadDate)"\s+content="(\d{4})-\d{2}-\d{2}/i);
+    if (dateMatch) {
+      year = dateMatch[1];
+    }
+
+    let description: string | undefined;
+    const shortDescMatch = html.match(/"shortDescription":"((?:\\.|[^"\\])*)"/);
+    if (shortDescMatch) {
+      try {
+        const parsed = JSON.parse(`"${shortDescMatch[1]}"`) as string;
+        const cleaned = cleanYouTubeDescription(parsed);
+        if (cleaned) description = cleaned;
+      } catch {
+        // Fallback to meta tag below
+      }
+    }
+
+    if (!description) {
+      const metaDescMatch = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
+      if (metaDescMatch) {
+        const cleaned = cleanYouTubeDescription(decodeHtmlEntities(metaDescMatch[1]));
+        if (cleaned) description = cleaned;
+      }
+    }
+
+    return {
+      durationSeconds,
+      duration: durationSeconds ? formatDurationSeconds(durationSeconds) : undefined,
+      year,
+      description,
+    };
+  } catch {
+    return {};
+  }
+}
+
+/**
+ * Fetches original YouTube video metadata via public oEmbed plus server-side duration/year lookup.
  * Falls back gracefully to direct thumbnail and title parsing if offline or rate limited.
  */
 export async function fetchYouTubeMetadata(urlOrId: string): Promise<YouTubeMetadata> {
@@ -80,41 +231,67 @@ export async function fetchYouTubeMetadata(urlOrId: string): Promise<YouTubeMeta
 
   if (!videoId) return fallback;
 
-  try {
-    const oembedUrl = `https://www.youtube.com/oembed?url=${encodeURIComponent(
-      `https://www.youtube.com/watch?v=${videoId}`
-    )}&format=json`;
+  const pageDetailsPromise: Promise<YouTubePageDetails> =
+    typeof window === "undefined"
+      ? fetchYouTubePageDetails(videoId)
+      : Promise.resolve({});
 
-    // 4 second timeout controller
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 4000);
+  const oembedPromise = (async () => {
+    try {
+      const oembedUrl = `https://www.youtube.com/oembed?url=${encodeURIComponent(
+        `https://www.youtube.com/watch?v=${videoId}`
+      )}&format=json`;
 
-    const res = await fetch(oembedUrl, {
-      signal: controller.signal,
-      headers: { Accept: "application/json" },
-    });
-    clearTimeout(timeoutId);
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 4000);
 
-    if (res.ok) {
-      const data = await res.json();
-      return {
-        videoId,
-        title: data.title || fallback.title,
-        author: data.author_name || fallback.author,
-        description: data.title ? `Official release from ${data.author_name || "One Roof Studios"}.` : "",
-        thumbnailUrl: `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`,
-        hqThumbnailUrl: data.thumbnail_url || `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
-        embedUrl: `https://www.youtube-nocookie.com/embed/${videoId}`,
-        success: true,
-      };
+      const res = await fetch(oembedUrl, {
+        signal: controller.signal,
+        headers: { Accept: "application/json" },
+      });
+      clearTimeout(timeoutId);
+
+      if (res.ok) {
+        return (await res.json()) as {
+          title?: string;
+          author_name?: string;
+          thumbnail_url?: string;
+        };
+      }
+    } catch {
+      // Network / CORS / offline fallback
     }
-  } catch (err) {
-    // Network / CORS / offline fallback
+    return null;
+  })();
+
+  const [oembed, pageDetails] = await Promise.all([oembedPromise, pageDetailsPromise]);
+
+  if (oembed) {
+    const cleanAuthor = (oembed.author_name || fallback.author).trim();
+    return {
+      videoId,
+      title: (oembed.title || fallback.title).trim(),
+      author: cleanAuthor,
+      description:
+        pageDetails.description ||
+        (oembed.title ? `Official release from ${cleanAuthor}.` : ""),
+      thumbnailUrl: `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`,
+      hqThumbnailUrl:
+        oembed.thumbnail_url || `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
+      embedUrl: `https://www.youtube-nocookie.com/embed/${videoId}`,
+      duration: pageDetails.duration,
+      durationSeconds: pageDetails.durationSeconds,
+      year: pageDetails.year,
+      success: true,
+    };
   }
 
   return {
     ...fallback,
+    description: pageDetails.description || "",
+    duration: pageDetails.duration,
+    durationSeconds: pageDetails.durationSeconds,
+    year: pageDetails.year,
     success: !!videoId,
   };
 }
-

@@ -66,7 +66,11 @@ export default function ContactForm() {
       const data = await res.json();
 
       if (!res.ok || !data.success) {
-        throw new Error(data.error?.message || "Failed to submit enquiry.");
+        const errMsg =
+          typeof data.error === "string"
+            ? data.error
+            : data.error?.message || "Failed to submit enquiry.";
+        throw new Error(errMsg);
       }
 
       setSubmittedName(formData.firstName);
@@ -96,7 +100,7 @@ export default function ContactForm() {
           Send Us a Message
         </h3>
         <p
-          className={`mt-2 text-sm font-light ${
+          className={`mt-2 text-sm font-semibold ${
             isDark ? "text-zinc-400" : "text-zinc-600"
           }`}
         >
