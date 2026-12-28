@@ -24,7 +24,7 @@ export default function AboutView({
 
   return (
     <div
-      className={`flex flex-col w-full pb-24 transition-colors duration-300 ${
+      className={`flex flex-col w-full pb-14 sm:pb-20 transition-colors duration-300 ${
         isDark ? "bg-[#08080A] text-[#F4F4F6]" : "bg-[#FAFAFC] text-[#09090B]"
       }`}
     >
@@ -34,12 +34,12 @@ export default function AboutView({
       {/* 2. Editorial Narrative & Mission */}
       <section
         id="our-story"
-        className="px-6 lg:px-12 max-w-7xl mx-auto w-full my-20 scroll-mt-24"
+        className="px-6 lg:px-12 max-w-7xl mx-auto w-full my-10 sm:my-16 scroll-mt-24"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div
             className={`lg:col-span-7 space-y-6 text-lg leading-relaxed font-light ${
-              isDark ? "text-zinc-300" : "text-zinc-600"
+              isDark ? "text-zinc-300" : "text-[#09090B]"
             }`}
           >
             <MotionReveal direction="up" delay={0.1}>
@@ -87,7 +87,7 @@ export default function AboutView({
                 </div>
                 <p
                   className={`text-base sm:text-lg italic font-light leading-relaxed ${
-                    isDark ? "text-zinc-200" : "text-zinc-700"
+                    isDark ? "text-zinc-200" : "text-[#09090B]"
                   }`}
                 >
                   “{about.mission}”
@@ -138,7 +138,7 @@ export default function AboutView({
                           {mgr.role}
                         </p>
                         {mgr.bio && (
-                          <p className={`text-xs mt-1.5 font-light ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                          <p className={`text-xs mt-1.5 font-light ${isDark ? "text-zinc-400" : "text-[#09090B]"}`}>
                             {mgr.bio}
                           </p>
                         )}
@@ -153,9 +153,9 @@ export default function AboutView({
       </section>
 
       {/* 3. 3D Glass Image Collage Grid */}
-      <section className="px-6 lg:px-12 max-w-7xl mx-auto w-full mb-32">
+      <section className="px-6 lg:px-12 max-w-7xl mx-auto w-full mb-14 sm:mb-24">
         <MotionReveal direction="up">
-          <div className="text-center max-w-2xl mx-auto mb-16">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-14">
             <div
               className={`inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border shadow-sm mb-4 ${
                 isDark
@@ -207,7 +207,7 @@ export default function AboutView({
       <UpcomingProjects projects={upcomingProjects} />
 
       {/* 5. Bottom Strip: Want to Work With Us? */}
-      <section className="px-6 lg:px-12 max-w-7xl mx-auto w-full mt-20">
+      <section className="px-6 lg:px-12 max-w-7xl mx-auto w-full mt-12 sm:mt-16">
         <div className={`p-8 sm:p-12 rounded-3xl border shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 transition-colors ${
           isDark ? "bg-[#121217] border-white/10" : "bg-white border-black/10"
         }`}>
@@ -218,7 +218,7 @@ export default function AboutView({
               WANT TO WORK WITH US?
             </h3>
             <p className={`mt-2 text-sm sm:text-base font-light leading-relaxed ${
-              isDark ? "text-zinc-400" : "text-zinc-600"
+              isDark ? "text-zinc-400" : "text-[#09090B]"
             }`}>
               Whether you have one song or a finished film, we&apos;d like to hear about it.
             </p>

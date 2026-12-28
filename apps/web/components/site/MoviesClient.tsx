@@ -108,12 +108,12 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
 
   return (
     <div
-      className={`w-full pb-24 transition-colors duration-300 ${
+      className={`w-full pb-14 sm:pb-24 transition-colors duration-300 ${
         isDark ? "bg-[#08080A] text-[#F4F4F6]" : "bg-[#FAFAFC] text-[#09090B]"
       }`}
     >
       {/* 1. Minimal Editorial Header */}
-      <section className="relative pt-32 pb-12 sm:pt-36 sm:pb-14 px-6 lg:px-12 overflow-hidden">
+      <section className="relative pt-24 pb-8 sm:pt-36 sm:pb-14 px-6 lg:px-12 overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[360px] rounded-full blur-[140px] opacity-[0.12]"
@@ -133,7 +133,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
               <div className="max-w-2xl">
                 <div
                   className={`inline-flex items-center space-x-3 mb-5 text-xs font-bold tracking-[0.22em] uppercase ${
-                    isDark ? "text-zinc-300" : "text-zinc-600"
+                    isDark ? "text-zinc-300" : "text-[#09090B]"
                   }`}
                 >
                   <span
@@ -157,7 +157,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
 
                 <p
                   className={`mt-4 text-sm sm:text-base font-light leading-relaxed max-w-xl ${
-                    isDark ? "text-zinc-300" : "text-zinc-600"
+                    isDark ? "text-zinc-300" : "text-[#09090B]"
                   }`}
                 >
                   Full-length Tamil films, comedies and short films, free to
@@ -167,7 +167,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
 
               <div
                 className={`text-xs sm:text-sm font-medium shrink-0 ${
-                  isDark ? "text-zinc-400" : "text-zinc-500"
+                  isDark ? "text-zinc-400" : "text-zinc-800"
                 }`}
               >
                 <span className={isDark ? "text-white font-bold" : "text-[#09090B] font-bold"}>
@@ -182,7 +182,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
 
       {/* 2. Featured Film Spotlight */}
       {featuredMovie && (
-        <section className="max-w-7xl mx-auto px-6 lg:px-12 pb-16">
+        <section className="max-w-7xl mx-auto px-6 lg:px-12 pb-10 sm:pb-16">
           <MotionReveal direction="up" duration={0.65} delay={0.05}>
             <div
               className={`grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden border transition-all duration-300 ${
@@ -247,7 +247,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
 
                   <div
                     className={`mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-medium ${
-                      isDark ? "text-zinc-400" : "text-zinc-500"
+                      isDark ? "text-zinc-400" : "text-zinc-800"
                     }`}
                   >
                     <span>{featuredMovie.year}</span>
@@ -263,7 +263,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
 
                   <p
                     className={`mt-5 text-sm sm:text-[15px] leading-relaxed line-clamp-4 ${
-                      isDark ? "text-zinc-300" : "text-zinc-600"
+                      isDark ? "text-zinc-300" : "text-[#09090B]"
                     }`}
                   >
                     {featuredMovie.description}
@@ -303,7 +303,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
       {/* 3. Film Catalogue */}
       <section className="max-w-7xl mx-auto px-6 lg:px-12">
         <div
-          className={`flex flex-wrap items-center justify-between gap-4 pb-5 mb-10 border-b ${
+          className={`flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 sm:mb-10 border-b ${
             isDark ? "border-white/10" : "border-black/[0.08]"
           }`}
         >
@@ -329,7 +329,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
                         ? "bg-[#e11d48] text-white"
                         : isDark
                         ? "text-zinc-400 hover:text-white border border-white/10 hover:border-white/25"
-                        : "text-zinc-600 hover:text-[#09090B] border border-black/10 hover:border-black/25"
+                        : "text-zinc-900 hover:text-[#09090B] border border-black/15 hover:border-black/30"
                     }`}
                   >
                     {mode === "all" ? `All (${movies.length})` : "Featured"}
@@ -356,7 +356,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
             </p>
             <p
               className={`text-sm max-w-sm ${
-                isDark ? "text-zinc-400" : "text-zinc-500"
+                isDark ? "text-zinc-400" : "text-zinc-800"
               }`}
             >
               New Tamil releases and short films will appear here once
@@ -364,7 +364,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8 sm:gap-y-12">
             {catalogueMovies.map((movie) => (
               <article
                 key={movie.id}
@@ -426,7 +426,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
                 <div className="pt-4 font-readable">
                   <div
                     className={`flex items-center gap-2 text-xs font-medium tracking-wide ${
-                      isDark ? "text-zinc-400" : "text-zinc-500"
+                      isDark ? "text-zinc-400" : "text-zinc-800"
                     }`}
                   >
                     <span>{movie.year}</span>
@@ -446,7 +446,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
 
                   <p
                     className={`mt-2 text-[13.5px] leading-relaxed line-clamp-3 ${
-                      isDark ? "text-zinc-300" : "text-zinc-600"
+                      isDark ? "text-zinc-300" : "text-[#09090B]"
                     }`}
                   >
                     {movie.description}
@@ -459,9 +459,9 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
       </section>
 
       {/* 4. Minimal Filmmaker Submission Strip */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-12 mt-20">
+      <section className="max-w-7xl mx-auto px-6 lg:px-12 mt-12 sm:mt-20">
         <div
-          className={`p-8 sm:p-12 rounded-3xl border flex flex-col md:flex-row items-start md:items-center justify-between gap-6 ${
+          className={`p-6 sm:p-12 rounded-3xl border flex flex-col md:flex-row items-start md:items-center justify-between gap-6 ${
             isDark
               ? "bg-[#111116] border-white/10"
               : "bg-white border-black/[0.08] shadow-sm"
@@ -477,7 +477,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
             </h3>
             <p
               className={`mt-2 text-sm sm:text-base font-light leading-relaxed ${
-                isDark ? "text-zinc-300" : "text-zinc-600"
+                isDark ? "text-zinc-300" : "text-[#09090B]"
               }`}
             >
               We release finished features, short films and documentaries on
@@ -606,7 +606,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
                     )}
                     <span
                       className={`text-[11px] font-bold uppercase tracking-[0.2em] ${
-                        isDark ? "text-zinc-400" : "text-zinc-500"
+                        isDark ? "text-zinc-400" : "text-zinc-800"
                       }`}
                     >
                       One Roof Cinema
@@ -623,7 +623,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
 
                   <div
                     className={`mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm font-medium ${
-                      isDark ? "text-zinc-400" : "text-zinc-500"
+                      isDark ? "text-zinc-400" : "text-zinc-800"
                     }`}
                   >
                     {selectedMovie.year && <span>{selectedMovie.year}</span>}
@@ -645,7 +645,7 @@ export default function MoviesClient({ movies }: MoviesClientProps) {
 
                   <p
                     className={`mt-4 text-sm leading-relaxed line-clamp-6 ${
-                      isDark ? "text-zinc-300" : "text-zinc-600"
+                      isDark ? "text-zinc-300" : "text-[#09090B]"
                     }`}
                   >
                     {selectedMovie.description}

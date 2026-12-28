@@ -29,7 +29,9 @@ export default function HeroSection({ content, youtubeUrl }: HeroSectionProps) {
   }, []);
 
   const handleScrollDown = () => {
-    const target = document.getElementById("about-teaser");
+    const target =
+      document.getElementById("music-showcase") ??
+      document.getElementById("about-teaser");
     const behavior: ScrollBehavior = shouldReduceMotion ? "auto" : "smooth";
     if (target) {
       target.scrollIntoView({ behavior, block: "start" });
@@ -39,7 +41,7 @@ export default function HeroSection({ content, youtubeUrl }: HeroSectionProps) {
   };
 
   return (
-    <section className={`relative min-h-[105vh] flex items-center justify-center overflow-hidden pt-32 pb-24 transition-colors duration-300 ${
+    <section className={`relative min-h-[90svh] sm:min-h-[100vh] flex items-center justify-center overflow-hidden pt-24 pb-16 sm:pt-32 sm:pb-24 transition-colors duration-300 ${
       isDark ? "bg-[#08080A]" : "bg-[#FAFAFC]"
     }`}>
       {/* Background Hero Atmosphere */}

@@ -36,7 +36,7 @@ export default function AboutArchitecturalHero({
 
   return (
     <section
-      className={`relative w-full pt-32 pb-16 sm:pt-36 sm:pb-24 px-6 lg:px-12 overflow-hidden transition-colors duration-300 ${
+      className={`relative w-full pt-24 pb-10 sm:pt-36 sm:pb-20 px-6 lg:px-12 overflow-hidden transition-colors duration-300 ${
         isDark ? "bg-[#08080A]" : "bg-[#FAFAFC]"
       }`}
     >
@@ -52,13 +52,13 @@ export default function AboutArchitecturalHero({
 
       <div className="relative z-10 max-w-7xl mx-auto">
         {/* Main Editorial Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
           {/* Left: Clean Editorial Intro */}
           <div className="lg:col-span-7">
             <MotionReveal direction="up" duration={0.6}>
               <div
                 className={`inline-flex items-center space-x-3 mb-6 text-xs font-bold tracking-[0.22em] uppercase ${
-                  isDark ? "text-zinc-300" : "text-zinc-600"
+                  isDark ? "text-zinc-300" : "text-[#09090B]"
                 }`}
               >
                 <span
@@ -82,7 +82,7 @@ export default function AboutArchitecturalHero({
 
               <p
                 className={`mt-6 text-base sm:text-lg font-light leading-relaxed max-w-xl ${
-                  isDark ? "text-zinc-300" : "text-zinc-600"
+                  isDark ? "text-zinc-300" : "text-[#09090B]"
                 }`}
               >
                 We release Tamil movies and comedy on our own YouTube channel,
@@ -160,7 +160,7 @@ export default function AboutArchitecturalHero({
         {/* Minimal Key Facts Strip */}
         <MotionReveal direction="up" delay={0.2} duration={0.6}>
           <div
-            className={`mt-14 sm:mt-16 pt-8 border-t grid grid-cols-2 lg:grid-cols-4 gap-8 ${
+            className={`mt-10 sm:mt-16 pt-8 border-t grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 ${
               isDark ? "border-white/10" : "border-black/[0.08]"
             }`}
           >
@@ -168,7 +168,7 @@ export default function AboutArchitecturalHero({
               <div key={item.label}>
                 <span
                   className={`block text-[11px] font-bold tracking-[0.2em] uppercase ${
-                    isDark ? "text-zinc-400" : "text-zinc-500"
+                    isDark ? "text-zinc-400" : "text-zinc-800"
                   }`}
                 >
                   {item.label}

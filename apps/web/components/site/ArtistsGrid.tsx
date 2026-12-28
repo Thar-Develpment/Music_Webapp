@@ -78,7 +78,7 @@ export default function ArtistsGrid({ artists = [], managers = [] }: ArtistsGrid
   };
 
   return (
-    <section id="artists-section" className={`py-20 relative overflow-hidden select-none border-t transition-colors duration-300 ${
+    <section id="artists-section" className={`py-12 sm:py-20 relative overflow-hidden select-none border-t transition-colors duration-300 ${
       isDark ? "bg-[#08080A] border-white/10" : "bg-[#FAFAFC] border-black/[0.06]"
     }`}>
       <audio
@@ -113,7 +113,7 @@ export default function ArtistsGrid({ artists = [], managers = [] }: ArtistsGrid
             </h2>
             <div className="w-16 h-0.5 bg-gradient-to-r from-[#2563EB] via-[#e11d48] to-[#facc15] mx-auto mb-4" />
             <p className={`text-xs sm:text-sm font-light tracking-wide max-w-lg mx-auto transition-colors ${
-              isDark ? "text-zinc-400" : "text-zinc-600"
+              isDark ? "text-zinc-400" : "text-[#09090B]"
             }`}>
               Singers, composers and storytellers we are proud to release.
             </p>
@@ -161,7 +161,7 @@ export default function ArtistsGrid({ artists = [], managers = [] }: ArtistsGrid
                         ? "text-[#e11d48]"
                         : isDark
                         ? "text-zinc-600 group-hover:text-white"
-                        : "text-zinc-600 group-hover:text-black"
+                        : "text-zinc-900 group-hover:text-black"
                     }`}
                   >
                     {artist.name}
@@ -175,7 +175,7 @@ export default function ArtistsGrid({ artists = [], managers = [] }: ArtistsGrid
         {/* =========================================================
             3D SPOTIFY-STYLE GLASS HORIZONTAL SQUARE CARD CAROUSEL
            ========================================================= */}
-        <div className="mt-6 mb-24 relative flex flex-col items-center">
+        <div className="mt-4 mb-14 sm:mt-6 sm:mb-20 relative flex flex-col items-center">
           
           {/* Top Brand Pill */}
           <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glass-frosted border border-[#e11d48]/35 shadow-sm mb-8">
@@ -425,7 +425,7 @@ export default function ArtistsGrid({ artists = [], managers = [] }: ArtistsGrid
                     {activeArtist.name || "One Roof Artist"}
                   </span>
                   <span className={`text-[13px] font-mono truncate max-w-[140px] ${
-                    isDark ? "text-zinc-600" : "text-zinc-500"
+                    isDark ? "text-zinc-600" : "text-zinc-800"
                   }`}>
                     One Roof Artist
                   </span>
@@ -442,7 +442,7 @@ export default function ArtistsGrid({ artists = [], managers = [] }: ArtistsGrid
             )}
 
             {/* Media & Audio Action Icons */}
-            <div className={`flex items-center space-x-3 ${isDark ? "text-zinc-600" : "text-zinc-500"}`}>
+            <div className={`flex items-center space-x-3 ${isDark ? "text-zinc-600" : "text-zinc-800"}`}>
               <button className={`transition-colors cursor-pointer ${isDark ? "hover:text-white" : "hover:text-black"}`} title="AirPlay">
                 <Cast className="w-4 h-4" />
               </button>
@@ -459,8 +459,8 @@ export default function ArtistsGrid({ artists = [], managers = [] }: ArtistsGrid
         {/* =========================================================
             PART 3: EXECUTIVE LEADERSHIP & MANAGEMENT SECTION
            ========================================================= */}
-        <div className={`pt-20 border-t ${isDark ? "border-white/10" : "border-black/[0.08]"}`}>
-          <div className="text-center max-w-2xl mx-auto mb-14">
+        <div className={`pt-12 sm:pt-20 border-t ${isDark ? "border-white/10" : "border-black/[0.08]"}`}>
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-14">
             <MotionReveal direction="up"> 
               <span className="text-xs font-bold tracking-[0.25em] text-[#e11d48] uppercase">
                 OUR TEAM
@@ -502,7 +502,7 @@ export default function ArtistsGrid({ artists = [], managers = [] }: ArtistsGrid
                         {mgr.role}
                       </p>
                       <p className={`text-xs mt-2.5 font-light leading-relaxed ${
-                        isDark ? "text-zinc-400" : "text-zinc-600"
+                        isDark ? "text-zinc-400" : "text-[#09090B]"
                       }`}>
                         {mgr.bio || "Started One Roof to give Tamil artists one place to release and grow."}
                       </p>

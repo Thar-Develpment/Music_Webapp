@@ -16,14 +16,14 @@ export default function UpcomingProjects({ projects }: UpcomingProjectsProps) {
   const { isDark } = useTheme();
 
   return (
-    <section className={`py-20 border-t relative overflow-hidden transition-colors duration-300 ${
+    <section className={`py-12 sm:py-20 border-t relative overflow-hidden transition-colors duration-300 ${
       isDark ? "bg-[#08080A] border-white/10" : "bg-[#FAFAFC] border-black/[0.08]"
     }`}>
       {/* Background glow */}
       <div className="absolute top-1/2 right-10 w-[500px] h-[500px] bg-[#e11d48]/5 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-16">
           <MotionReveal direction="left">
             <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glass-frosted border border-[#e11d48]/40 shadow-sm mb-5">
               <Disc3 className="w-3.5 h-3.5 text-[#e11d48] animate-spin" />
@@ -41,7 +41,7 @@ export default function UpcomingProjects({ projects }: UpcomingProjectsProps) {
 
           <MotionReveal direction="right" delay={0.2}>
             <p className={`mt-4 md:mt-0 text-sm max-w-md font-light leading-relaxed transition-colors ${
-              isDark ? "text-zinc-400" : "text-zinc-600"
+              isDark ? "text-zinc-400" : "text-[#09090B]"
             }`}>
               New songs, films and videos we are working on right now. Subscribe on YouTube to catch them the day they drop.
             </p>
@@ -50,7 +50,7 @@ export default function UpcomingProjects({ projects }: UpcomingProjectsProps) {
 
         <StaggerContainer
           staggerDelay={0.15}
-          className="grid grid-cols-1 md:grid-cols-3 gap-8"
+          className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8"
         >
           {projects.map((proj) => (
             <StaggerItem key={proj.id}>
@@ -86,7 +86,7 @@ export default function UpcomingProjects({ projects }: UpcomingProjectsProps) {
                 </div>
 
                 {/* Details */}
-                <div className={`p-7 flex flex-col flex-1 justify-between transition-colors ${
+                <div className={`p-5 sm:p-7 flex flex-col flex-1 justify-between transition-colors ${
                   isDark ? "bg-[#121217]" : "bg-white"
                 }`}>
                   <div>
@@ -96,7 +96,7 @@ export default function UpcomingProjects({ projects }: UpcomingProjectsProps) {
                       {proj.title}
                     </h3>
                     <p className={`mt-3 text-xs sm:text-sm font-light leading-relaxed ${
-                      isDark ? "text-zinc-600" : "text-zinc-600"
+                      isDark ? "text-zinc-400" : "text-[#09090B]"
                     }`}>
                       {proj.description}
                     </p>
@@ -108,7 +108,7 @@ export default function UpcomingProjects({ projects }: UpcomingProjectsProps) {
                     <span className="uppercase tracking-wider font-bold text-[#e11d48]">
                       ON ALL PLATFORMS
                     </span>
-                    <span className="text-zinc-500 font-mono">One Roof Original</span>
+                    <span className="text-zinc-800 font-mono">One Roof Original</span>
                   </div>
                 </div>
               </GlassTiltCard>

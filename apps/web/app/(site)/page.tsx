@@ -96,11 +96,11 @@ async function HomeDataFetcher() {
       {/* 1. Hero Section */}
       <HeroSection content={homeContent.hero} youtubeUrl={settings.socialLinks.youtube} />
 
-      {/* 2. Featured Movies Showcase (replaces artist teaser) */}
-      <AboutTeaser movies={orderedMovies} />
-
-      {/* 3. Fresh From One Roof (real uploaded music only) */}
+      {/* 2. Fresh From One Roof (real uploaded music only) */}
       <VinylShowcaseSection tracks={showcaseTracks} />
+
+      {/* 3. Featured Movies Showcase (replaces artist teaser) */}
+      <AboutTeaser movies={orderedMovies} />
 
       {/* 5. Artists Section */}
       <ArtistsGrid artists={artists} managers={managers} />

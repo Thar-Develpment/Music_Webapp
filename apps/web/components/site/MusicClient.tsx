@@ -203,7 +203,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
 
   return (
     <div
-      className={`w-full pb-28 lg:pb-24 transition-colors duration-300 ${
+      className={`w-full pb-24 lg:pb-20 transition-colors duration-300 ${
         isDark ? "bg-[#08080A] text-[#F4F4F6]" : "bg-[#FAFAFC] text-[#09090B]"
       }`}
     >
@@ -232,7 +232,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
       />
 
       {/* 1. Minimal Editorial Header */}
-      <section className="relative pt-32 pb-10 sm:pt-36 sm:pb-12 px-6 lg:px-12 overflow-hidden">
+      <section className="relative pt-24 pb-8 sm:pt-36 sm:pb-12 px-6 lg:px-12 overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[360px] rounded-full blur-[140px] opacity-[0.12]"
@@ -252,7 +252,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
               <div className="max-w-2xl">
                 <div
                   className={`inline-flex items-center space-x-3 mb-5 text-xs font-bold tracking-[0.22em] uppercase ${
-                    isDark ? "text-zinc-300" : "text-zinc-600"
+                    isDark ? "text-zinc-300" : "text-[#09090B]"
                   }`}
                 >
                   <span
@@ -276,7 +276,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
 
                 <p
                   className={`mt-4 text-sm sm:text-base font-light leading-relaxed max-w-xl ${
-                    isDark ? "text-zinc-300" : "text-zinc-600"
+                    isDark ? "text-zinc-300" : "text-[#09090B]"
                   }`}
                 >
                   Devotional, melody, folk and independent Tamil tracks. Listen
@@ -286,7 +286,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
 
               <div
                 className={`text-xs sm:text-sm font-medium shrink-0 ${
-                  isDark ? "text-zinc-400" : "text-zinc-500"
+                  isDark ? "text-zinc-400" : "text-zinc-800"
                 }`}
               >
                 <span
@@ -318,7 +318,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
                           ? "bg-[#e11d48] text-white shadow-sm shadow-[#e11d48]/25"
                           : isDark
                           ? "border border-white/10 text-zinc-300 hover:text-white hover:border-white/25"
-                          : "border border-black/10 bg-white text-zinc-600 hover:text-[#09090B] hover:border-black/25"
+                          : "border border-black/15 bg-white text-zinc-900 hover:text-[#09090B] hover:border-black/30"
                       }`}
                     >
                       {genre}
@@ -349,7 +349,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
             </p>
             <p
               className={`text-sm max-w-sm ${
-                isDark ? "text-zinc-400" : "text-zinc-500"
+                isDark ? "text-zinc-400" : "text-zinc-800"
               }`}
             >
               New devotional and independent Tamil releases will appear here
@@ -409,7 +409,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
                       </h2>
                       <p
                         className={`mt-1.5 text-sm font-medium ${
-                          isDark ? "text-zinc-300" : "text-zinc-600"
+                          isDark ? "text-zinc-300" : "text-[#09090B]"
                         }`}
                       >
                         {activeTrack.artist} · {activeTrack.year}
@@ -417,7 +417,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
                       {activeTrack.description && (
                         <p
                           className={`mt-3 text-sm font-light leading-relaxed ${
-                            isDark ? "text-zinc-400" : "text-zinc-600"
+                            isDark ? "text-zinc-400" : "text-[#09090B]"
                           }`}
                         >
                           {activeTrack.description}
@@ -450,7 +450,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
                       </div>
                       <div
                         className={`flex items-center justify-between text-xs font-mono ${
-                          isDark ? "text-zinc-400" : "text-zinc-500"
+                          isDark ? "text-zinc-400" : "text-zinc-800"
                         }`}
                       >
                         <span>{formatTime(currentTime)}</span>
@@ -519,7 +519,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
                           className={`p-1.5 rounded-full transition-colors cursor-pointer ${
                             isDark
                               ? "text-zinc-300 hover:text-white"
-                              : "text-zinc-600 hover:text-[#09090B]"
+                              : "text-zinc-900 hover:text-[#09090B]"
                           }`}
                         >
                           {isMuted || volume === 0 ? (
@@ -552,7 +552,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
                       >
                         <span
                           className={`block text-[11px] font-bold uppercase tracking-[0.2em] mb-3 ${
-                            isDark ? "text-zinc-400" : "text-zinc-500"
+                            isDark ? "text-zinc-400" : "text-zinc-800"
                           }`}
                         >
                           Listen On
@@ -598,7 +598,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
                 </h2>
                 <span
                   className={`text-xs font-medium ${
-                    isDark ? "text-zinc-400" : "text-zinc-500"
+                    isDark ? "text-zinc-400" : "text-zinc-800"
                   }`}
                 >
                   Showing {filteredTracks.length} of {tracks.length}
@@ -609,7 +609,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
                 <div className="py-16 text-center">
                   <p
                     className={`text-sm mb-4 ${
-                      isDark ? "text-zinc-400" : "text-zinc-500"
+                      isDark ? "text-zinc-400" : "text-zinc-800"
                     }`}
                   >
                     No tracks found under &ldquo;{activeGenre}&rdquo;.
@@ -661,7 +661,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
                             <>
                               <span
                                 className={`text-xs font-mono font-semibold group-hover:hidden ${
-                                  isDark ? "text-zinc-500" : "text-zinc-400"
+                                  isDark ? "text-zinc-500" : "text-zinc-800"
                                 }`}
                               >
                                 {String(idx + 1).padStart(2, "0")}
@@ -701,7 +701,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
                           </span>
                           <span
                             className={`block text-xs sm:text-sm truncate mt-0.5 ${
-                              isDark ? "text-zinc-400" : "text-zinc-500"
+                              isDark ? "text-zinc-400" : "text-zinc-800"
                             }`}
                           >
                             {track.artist}
@@ -714,7 +714,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
                           className={`hidden sm:inline-block shrink-0 px-3 py-1 rounded-full text-xs font-medium border ${
                             isDark
                               ? "border-white/10 text-zinc-300"
-                              : "border-black/[0.08] text-zinc-600"
+                              : "border-black/15 text-zinc-900"
                           }`}
                         >
                           {track.genre}
@@ -723,7 +723,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
                         {/* Duration */}
                         <span
                           className={`shrink-0 w-11 text-right text-xs font-mono ${
-                            isDark ? "text-zinc-400" : "text-zinc-500"
+                            isDark ? "text-zinc-400" : "text-zinc-800"
                           }`}
                         >
                           {track.duration}
@@ -739,9 +739,9 @@ export default function MusicClient({ tracks }: MusicClientProps) {
       </section>
 
       {/* 3. Minimal Artist Submission Strip */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-12 mt-20">
+      <section className="max-w-7xl mx-auto px-6 lg:px-12 mt-12 sm:mt-20">
         <div
-          className={`p-8 sm:p-12 rounded-3xl border flex flex-col md:flex-row items-start md:items-center justify-between gap-6 ${
+          className={`p-6 sm:p-12 rounded-3xl border flex flex-col md:flex-row items-start md:items-center justify-between gap-6 ${
             isDark
               ? "bg-[#111116] border-white/10"
               : "bg-white border-black/[0.08] shadow-sm"
@@ -757,7 +757,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
             </h3>
             <p
               className={`mt-2 text-sm sm:text-base font-light leading-relaxed ${
-                isDark ? "text-zinc-300" : "text-zinc-600"
+                isDark ? "text-zinc-300" : "text-[#09090B]"
               }`}
             >
               We put it on every major music app, protect it from re-uploads
@@ -798,7 +798,7 @@ export default function MusicClient({ tracks }: MusicClientProps) {
               <p className="text-xs font-bold truncate">{activeTrack.title}</p>
               <p
                 className={`text-[11px] truncate ${
-                  isDark ? "text-zinc-400" : "text-zinc-500"
+                  isDark ? "text-zinc-400" : "text-zinc-800"
                 }`}
               >
                 {activeTrack.artist}

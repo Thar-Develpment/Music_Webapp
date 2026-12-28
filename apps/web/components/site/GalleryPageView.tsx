@@ -18,12 +18,12 @@ export default function GalleryPageView({ categories, items }: GalleryPageViewPr
 
   return (
     <div
-      className={`flex flex-col w-full pb-24 transition-colors duration-300 ${
+      className={`flex flex-col w-full pb-14 sm:pb-24 transition-colors duration-300 ${
         isDark ? "bg-[#08080A] text-[#F4F4F6]" : "bg-[#FAFAFC] text-[#09090B]"
       }`}
     >
       {/* Minimal Editorial Header */}
-      <section className="relative pt-32 pb-10 sm:pt-36 sm:pb-12 px-6 lg:px-12 overflow-hidden">
+      <section className="relative pt-24 pb-8 sm:pt-36 sm:pb-12 px-6 lg:px-12 overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[360px] rounded-full blur-[140px] opacity-[0.12]"
@@ -43,7 +43,7 @@ export default function GalleryPageView({ categories, items }: GalleryPageViewPr
               <div className="max-w-2xl">
                 <div
                   className={`inline-flex items-center space-x-3 mb-5 text-xs font-bold tracking-[0.22em] uppercase ${
-                    isDark ? "text-zinc-300" : "text-zinc-600"
+                    isDark ? "text-zinc-300" : "text-[#09090B]"
                   }`}
                 >
                   <span
@@ -67,7 +67,7 @@ export default function GalleryPageView({ categories, items }: GalleryPageViewPr
 
                 <p
                   className={`mt-4 text-sm sm:text-base font-light leading-relaxed max-w-xl ${
-                    isDark ? "text-zinc-300" : "text-zinc-600"
+                    isDark ? "text-zinc-300" : "text-[#09090B]"
                   }`}
                 >
                   Moments from our film shoots, studio sessions, launches and
@@ -77,7 +77,7 @@ export default function GalleryPageView({ categories, items }: GalleryPageViewPr
 
               <div
                 className={`text-xs sm:text-sm font-medium shrink-0 ${
-                  isDark ? "text-zinc-400" : "text-zinc-500"
+                  isDark ? "text-zinc-400" : "text-zinc-800"
                 }`}
               >
                 <span
@@ -102,9 +102,9 @@ export default function GalleryPageView({ categories, items }: GalleryPageViewPr
       </section>
 
       {/* Minimal Press CTA Strip */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-12 w-full mt-20">
+      <section className="max-w-7xl mx-auto px-6 lg:px-12 w-full mt-12 sm:mt-20">
         <div
-          className={`p-8 sm:p-12 rounded-3xl border flex flex-col md:flex-row items-start md:items-center justify-between gap-6 ${
+          className={`p-6 sm:p-12 rounded-3xl border flex flex-col md:flex-row items-start md:items-center justify-between gap-6 ${
             isDark
               ? "bg-[#111116] border-white/10"
               : "bg-white border-black/[0.08] shadow-sm"
@@ -120,7 +120,7 @@ export default function GalleryPageView({ categories, items }: GalleryPageViewPr
             </h3>
             <p
               className={`mt-2 text-sm sm:text-base font-light leading-relaxed ${
-                isDark ? "text-zinc-300" : "text-zinc-600"
+                isDark ? "text-zinc-300" : "text-[#09090B]"
               }`}
             >
               Need high-resolution photos, posters or logos for an article or
