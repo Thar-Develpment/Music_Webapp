@@ -6,52 +6,87 @@ import { motion, AnimatePresence } from "motion/react";
 import { Play, Pause, Disc3, Volume2, ArrowRight, ChevronRight, ShoppingBag, Radio } from "lucide-react";
 import { MotionReveal } from "@/components/animations/MotionReveal";
 import { useTheme } from "@/components/theme/ThemeProvider";
-import { initialTracks } from "@/lib/mock-data";
 import { Track } from "@music-label/shared";
 
 interface VinylShowcaseSectionProps {
   tracks?: Track[];
 }
 
-export default function VinylShowcaseSection({ tracks = initialTracks }: VinylShowcaseSectionProps) {
+export default function VinylShowcaseSection({ tracks = [] }: VinylShowcaseSectionProps) {
   const { isDark } = useTheme();
   const [selectedTrackIndex, setSelectedTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  const activeTrack = tracks[selectedTrackIndex] || tracks[0];
+  if (tracks.length === 0) {
+    return null;
+  }
+
+  const visibleTracks = tracks.slice(0, 4);
+  const remainingCount = tracks.length - visibleTracks.length;
+  const safeIndex = selectedTrackIndex < visibleTracks.length ? selectedTrackIndex : 0;
+  const activeTrack = visibleTracks[safeIndex];
+  const secondaryTrack =
+    visibleTracks.length > 1 ? visibleTracks[(safeIndex + 1) % visibleTracks.length] : null;
 
   const handleTogglePlay = (idx: number) => {
     const el = audioRef.current;
+    const chosen = visibleTracks[idx];
+    if (!chosen) return;
+
+    if (!chosen.audioUrl) {
+      if (el) {
+        el.pause();
+        el.removeAttribute("src");
+        el.load();
+      }
+      setSelectedTrackIndex(idx);
+      setIsPlaying(false);
+      return;
+    }
+
     if (!el) return;
 
-    if (selectedTrackIndex === idx) {
+    const targetHref = new URL(chosen.audioUrl, window.location.origin).href;
+    const isSameTrack = safeIndex === idx && el.currentSrc === targetHref;
+
+    if (isSameTrack) {
       if (!el.paused) {
         el.pause();
       } else {
-        el.play().catch((err) => console.log("Audio play blocked:", err));
+        el.play().catch((err) => {
+          console.log("Audio play blocked:", err);
+          setIsPlaying(false);
+        });
       }
-    } else {
-      setSelectedTrackIndex(idx);
-      el.src = tracks[idx].audioUrl;
-      el.load();
-      el.play().catch((err) => console.log("Audio play blocked:", err));
+      return;
     }
+
+    setSelectedTrackIndex(idx);
+    el.pause();
+    el.src = chosen.audioUrl;
+    el.currentTime = 0;
+    el.load();
+    el.play()
+      .then(() => setIsPlaying(true))
+      .catch((err) => {
+        console.log("Audio play blocked:", err);
+        setIsPlaying(false);
+      });
   };
 
   return (
     <section className={`relative w-full py-20 overflow-hidden select-none border-t transition-colors duration-300 ${
       isDark ? "bg-[#08080A] border-white/10" : "bg-[#FAFAFC] border-black/[0.08]"
     }`}>
-      {/* Audio element for vinyl playback */}
+      {/* Audio element for vinyl playback (src managed imperatively to avoid React interrupting playback) */}
       <audio
         ref={audioRef}
-        src={activeTrack?.audioUrl}
-        preload="auto"
+        preload="none"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
         onEnded={() => setIsPlaying(false)}
-        onError={(e) => console.log("Audio error:", e)}
+        onError={() => setIsPlaying(false)}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -142,8 +177,8 @@ export default function VinylShowcaseSection({ tracks = initialTracks }: VinylSh
 
                 {/* Interactive Tracklist */}
                 <div className="space-y-3">
-                  {tracks.map((track, idx) => {
-                    const isSelected = selectedTrackIndex === idx;
+                  {visibleTracks.map((track, idx) => {
+                    const isSelected = safeIndex === idx;
                     const isCurrentPlaying = isSelected && isPlaying;
 
                     return (
@@ -193,7 +228,7 @@ export default function VinylShowcaseSection({ tracks = initialTracks }: VinylSh
                               {track.title}
                             </h4>
                             <span className="text-[13px] text-zinc-600 uppercase tracking-widest font-semibold block">
-                              {track.artist} • {track.badge}
+                              {[track.artist, track.badge].filter(Boolean).join(" • ")}
                             </span>
                           </div>
                         </div>
@@ -219,6 +254,22 @@ export default function VinylShowcaseSection({ tracks = initialTracks }: VinylSh
                     );
                   })}
                 </div>
+
+                {remainingCount > 0 && (
+                  <Link
+                    href="/music"
+                    className={`mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full border text-xs font-bold uppercase tracking-wider transition-all duration-200 ${
+                      isDark
+                        ? "border-white/15 text-zinc-200 hover:border-[#e11d48] hover:text-[#e11d48]"
+                        : "border-black/10 text-zinc-800 hover:border-[#e11d48] hover:text-[#e11d48]"
+                    }`}
+                  >
+                    <span>
+                      View More {remainingCount === 1 ? "Song" : "Songs"} on Music Page
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                )}
               </div>
 
               {/* Bottom Vinylist Status */}
@@ -265,22 +316,28 @@ export default function VinylShowcaseSection({ tracks = initialTracks }: VinylSh
               <div className="relative z-10 lg:pl-12 xl:pl-16">
                 {/* Album Covers Row */}
                 <div className="flex items-center space-x-4 mb-6">
-                  <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden shadow-2xl border-2 border-white/40 group relative cursor-pointer hover:scale-105 transition-transform">
+                  <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden shadow-2xl border-2 border-white/40 group relative cursor-pointer hover:scale-105 transition-transform bg-black">
                     <img
-                      src={activeTrack?.coverUrl || "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=500&auto=format&fit=crop"}
-                      alt="Album Cover"
+                      src={activeTrack?.coverUrl || "/logo-icon.png"}
+                      alt={activeTrack?.title || "Album Cover"}
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-black/20" />
                   </div>
 
-                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden shadow-xl border border-white/20 opacity-80 hover:opacity-100 transition-opacity">
-                    <img
-                      src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=500&auto=format&fit=crop"
-                      alt="Alternate Art"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
+                  {secondaryTrack && (
+                    <div
+                      onClick={() => handleTogglePlay((safeIndex + 1) % visibleTracks.length)}
+                      className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden shadow-xl border border-white/20 opacity-80 hover:opacity-100 transition-opacity cursor-pointer bg-black"
+                      title={secondaryTrack.title}
+                    >
+                      <img
+                        src={secondaryTrack.coverUrl || "/logo-icon.png"}
+                        alt={secondaryTrack.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  )}
                 </div>
 
                 {/* Album Title & Metadata */}
@@ -291,20 +348,24 @@ export default function VinylShowcaseSection({ tracks = initialTracks }: VinylSh
                   <h3 className="font-heading font-extrabold text-2xl sm:text-4xl text-white tracking-tight uppercase leading-tight">
                     {activeTrack?.title}
                   </h3>
-                  <span className="text-xs font-semibold text-white/90 block mt-1">
-                    {activeTrack?.album || "One Roof Sessions Vol. 1"} • 2026 Master
-                  </span>
+                  {activeTrack?.album && (
+                    <span className="text-xs font-semibold text-white/90 block mt-1">
+                      {activeTrack.album}
+                    </span>
+                  )}
                 </div>
 
                 {/* Info Text */}
-                <div className="mt-4 max-w-md">
-                  <span className="text-xs uppercase font-bold tracking-wider text-white/90 block mb-1">
-                    ABOUT THIS SONG
-                  </span>
-                  <p className="text-xs sm:text-sm text-white/85 font-light leading-relaxed">
-                    {activeTrack?.description || "A Murugan devotional song for Thaipusam, sung with live nadaswaram and thavil."}
-                  </p>
-                </div>
+                {activeTrack?.description && (
+                  <div className="mt-4 max-w-md">
+                    <span className="text-xs uppercase font-bold tracking-wider text-white/90 block mb-1">
+                      ABOUT THIS SONG
+                    </span>
+                    <p className="text-xs sm:text-sm text-white/85 font-light leading-relaxed line-clamp-3">
+                      {activeTrack.description}
+                    </p>
+                  </div>
+                )}
 
                 {/* Action Buttons */}
                 <div className="mt-8 flex flex-wrap items-center gap-4">
