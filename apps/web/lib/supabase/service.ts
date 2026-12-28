@@ -812,7 +812,7 @@ export async function getMovies(): Promise<MovieItem[]> {
         thumbnailUrl: row.thumbnail_url || getYouTubeThumbnail(row.youtube_url),
         director: row.director || "One Roof Studios",
         year: row.year || "2026",
-        duration: row.duration || "1h 45m",
+        duration: row.duration || "",
         featured: !!row.featured,
         order: row.order_num ?? 0,
         createdAt: row.created_at,

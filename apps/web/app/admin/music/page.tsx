@@ -24,6 +24,47 @@ import {
 import { useTheme } from "@/components/theme/ThemeProvider";
 import { ToastContainer, useToast } from "@/components/ui/Toast";
 import { ConfirmModal } from "@/components/ui/ConfirmModal";
+import { extractYouTubeId } from "@/lib/youtube";
+
+function formatTrackDuration(totalSeconds: number): string {
+  if (!Number.isFinite(totalSeconds) || totalSeconds <= 0) return "";
+  const rounded = Math.round(totalSeconds);
+  const hours = Math.floor(rounded / 3600);
+  const minutes = Math.floor((rounded % 3600) / 60);
+  const seconds = rounded % 60;
+  if (hours > 0) {
+    return `${hours}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+  }
+  return `${minutes}:${String(seconds).padStart(2, "0")}`;
+}
+
+function detectAudioDurationFromSrc(src: string): Promise<string> {
+  return new Promise((resolve) => {
+    const audio = new Audio();
+    audio.preload = "metadata";
+    const cleanup = () => {
+      audio.onloadedmetadata = null;
+      audio.onerror = null;
+      audio.src = "";
+    };
+    const timer = window.setTimeout(() => {
+      cleanup();
+      resolve("");
+    }, 5000);
+    audio.onloadedmetadata = () => {
+      window.clearTimeout(timer);
+      const formatted = formatTrackDuration(audio.duration);
+      cleanup();
+      resolve(formatted);
+    };
+    audio.onerror = () => {
+      window.clearTimeout(timer);
+      cleanup();
+      resolve("");
+    };
+    audio.src = src;
+  });
+}
 
 export default function AdminMusicPage() {
   const { isDark } = useTheme();
@@ -34,6 +75,7 @@ export default function AdminMusicPage() {
   const [editingMusic, setEditingMusic] = useState<MusicItem | null>(null);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [uploadingAudio, setUploadingAudio] = useState(false);
+  const [detectingDuration, setDetectingDuration] = useState(false);
   const [activePreviewId, setActivePreviewId] = useState<string | null>(null);
   const [modalAudioPlaying, setModalAudioPlaying] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -44,13 +86,13 @@ export default function AdminMusicPage() {
   // Form State
   const [formData, setFormData] = useState({
     title: "",
-    artist: "One Roof Originals",
+    artist: "",
     description: "",
     thumbnailUrl: "",
     audioUrl: "",
-    duration: "3:45",
-    genre: "Devotional / Tamil Melody",
-    year: "2026",
+    duration: "",
+    genre: "",
+    year: "",
     spotifyUrl: "",
     soundcloudUrl: "",
     appleMusicUrl: "",
@@ -93,13 +135,13 @@ export default function AdminMusicPage() {
 
   const handleTogglePreview = (id: string, url: string) => {
     const audio = audioRef.current;
-    if (!audio) return;
+    if (!audio || !url) return;
 
     if (activePreviewId === id) {
       audio.pause();
       setActivePreviewId(null);
     } else {
-      audio.src = url || "/audio/track-1.mp3";
+      audio.src = url;
       audio.play().catch(() => setActivePreviewId(null));
       setActivePreviewId(id);
     }
@@ -107,15 +149,16 @@ export default function AdminMusicPage() {
 
   const handleOpenAddModal = () => {
     setEditingMusic(null);
+    setDetectingDuration(false);
     setFormData({
       title: "",
-      artist: "One Roof Originals",
+      artist: "",
       description: "",
       thumbnailUrl: "",
       audioUrl: "",
-      duration: "3:45",
-      genre: "Devotional / Tamil Melody",
-      year: "2026",
+      duration: "",
+      genre: "",
+      year: "",
       spotifyUrl: "",
       soundcloudUrl: "",
       appleMusicUrl: "",
@@ -174,9 +217,72 @@ export default function AdminMusicPage() {
     }
   };
 
+  // Auto-detect duration when audioUrl or youtubeUrl changes inside the modal
+  useEffect(() => {
+    if (!modalOpen) return;
+    const audioUrl = formData.audioUrl.trim();
+    const videoId = !audioUrl ? extractYouTubeId(formData.youtubeUrl) : "";
+    if (!audioUrl && !videoId) return;
+
+    let cancelled = false;
+    const timer = window.setTimeout(async () => {
+      if (audioUrl) {
+        setDetectingDuration(true);
+        const detected = await detectAudioDurationFromSrc(audioUrl);
+        if (!cancelled) {
+          if (detected) {
+            setFormData((prev) => ({ ...prev, duration: detected }));
+          }
+          setDetectingDuration(false);
+        }
+        return;
+      }
+
+      if (videoId) {
+        setDetectingDuration(true);
+        try {
+          const res = await fetch(
+            `/api/public/youtube-meta?url=${encodeURIComponent(videoId)}`
+          );
+          const json = (await res.json()) as {
+            data?: { durationSeconds?: number; duration?: string };
+          };
+          const secs = json?.data?.durationSeconds;
+          const formatted =
+            typeof secs === "number" && secs > 0
+              ? formatTrackDuration(secs)
+              : json?.data?.duration || "";
+          if (!cancelled && formatted) {
+            setFormData((prev) => ({ ...prev, duration: formatted }));
+          }
+        } catch {
+          // ignore offline error
+        } finally {
+          if (!cancelled) setDetectingDuration(false);
+        }
+      }
+    }, 400);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [modalOpen, formData.audioUrl, formData.youtubeUrl]);
+
   const handleAudioUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+
+    // Immediately detect duration straight from the selected file
+    const objectUrl = URL.createObjectURL(file);
+    setDetectingDuration(true);
+    detectAudioDurationFromSrc(objectUrl).then((detected) => {
+      URL.revokeObjectURL(objectUrl);
+      if (detected) {
+        setFormData((prev) => ({ ...prev, duration: detected }));
+      }
+      setDetectingDuration(false);
+    });
 
     try {
       setUploadingAudio(true);
@@ -207,10 +313,13 @@ export default function AdminMusicPage() {
       modalAudioRef.current.src = "";
     }
     setModalAudioPlaying(false);
+    setDetectingDuration(false);
     setModalOpen(false);
   };
 
   const handleToggleModalAudio = () => {
+    if (!formData.audioUrl.trim()) return;
+
     let audio = modalAudioRef.current;
     if (!audio) {
       audio = new Audio();
@@ -221,23 +330,28 @@ export default function AdminMusicPage() {
       audio.pause();
       setModalAudioPlaying(false);
     } else {
-      const src = formData.audioUrl || "/audio/track-1.mp3";
-      audio.src = src;
-      audio.play().then(() => {
-        setModalAudioPlaying(true);
-        audio.onended = () => setModalAudioPlaying(false);
-      }).catch(() => {
-        setModalAudioPlaying(false);
-        showNotification("Unable to play audio. Check URL format or CORS permissions.", "error");
-      });
+      audio.src = formData.audioUrl.trim();
+      audio
+        .play()
+        .then(() => {
+          setModalAudioPlaying(true);
+          audio.onended = () => setModalAudioPlaying(false);
+        })
+        .catch(() => {
+          setModalAudioPlaying(false);
+          showNotification(
+            "Unable to play audio. Check URL format or CORS permissions.",
+            "error"
+          );
+        });
     }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.title?.trim()) {
-      showNotification("Please provide at least a Track Title.", "error");
+    if (!formData.title?.trim() || !formData.artist?.trim()) {
+      showNotification("Please provide both a Track Title and Artist Name.", "error");
       return;
     }
 
@@ -247,26 +361,15 @@ export default function AdminMusicPage() {
       const url = isEditing ? `/api/admin/music/${editingMusic.id}` : "/api/admin/music";
       const method = isEditing ? "PUT" : "POST";
 
-      const resolvedTitle = formData.title.trim();
-      const resolvedArtist = formData.artist?.trim() || "One Roof Originals";
-      const resolvedDescription =
-        formData.description?.trim() ||
-        `${resolvedTitle} — Master studio audio recording released by ${resolvedArtist}.`;
-      const resolvedThumbnail =
-        formData.thumbnailUrl?.trim() || "/logo-icon.png";
-      const resolvedDuration = formData.duration?.trim() || "3:45";
-      const resolvedGenre = formData.genre?.trim() || "Devotional / Tamil Melody";
-      const resolvedYear = formData.year?.trim() || new Date().getFullYear().toString();
-
       const payload = {
         ...formData,
-        title: resolvedTitle,
-        artist: resolvedArtist,
-        description: resolvedDescription,
-        thumbnailUrl: resolvedThumbnail,
-        duration: resolvedDuration,
-        genre: resolvedGenre,
-        year: resolvedYear,
+        title: formData.title.trim(),
+        artist: formData.artist.trim(),
+        description: formData.description.trim(),
+        thumbnailUrl: formData.thumbnailUrl.trim(),
+        duration: formData.duration.trim(),
+        genre: formData.genre.trim(),
+        year: formData.year.trim(),
       };
 
       const res = await fetch(url, {
@@ -403,13 +506,22 @@ export default function AdminMusicPage() {
                       <td className="py-4 pl-6 pr-3 whitespace-nowrap">
                         <button
                           type="button"
+                          disabled={!track.audioUrl}
                           onClick={() => handleTogglePreview(track.id, track.audioUrl)}
                           className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${
-                            isPlaying
-                              ? "bg-[#e11d48] text-white shadow-md shadow-[#e11d48]/30"
-                              : "border border-[var(--subtle-border)] text-zinc-600 hover:text-[#e11d48] hover:border-[#e11d48]"
+                            !track.audioUrl
+                              ? "border border-[var(--subtle-border)] text-zinc-400 opacity-40 cursor-not-allowed"
+                              : isPlaying
+                              ? "bg-[#e11d48] text-white shadow-md shadow-[#e11d48]/30 cursor-pointer"
+                              : "border border-[var(--subtle-border)] text-zinc-600 hover:text-[#e11d48] hover:border-[#e11d48] cursor-pointer"
                           }`}
-                          title={isPlaying ? "Stop preview" : "Play preview"}
+                          title={
+                            !track.audioUrl
+                              ? "No audio file uploaded"
+                              : isPlaying
+                              ? "Stop preview"
+                              : "Play preview"
+                          }
                         >
                           {isPlaying ? (
                             <Pause className="w-3.5 h-3.5 fill-white" />
@@ -424,7 +536,7 @@ export default function AdminMusicPage() {
                         <div className="flex items-center space-x-3">
                           <div className="w-12 h-12 rounded-lg overflow-hidden border border-[var(--subtle-border)] shrink-0 bg-black">
                             <img
-                              src={track.thumbnailUrl}
+                              src={track.thumbnailUrl || "/logo-icon.png"}
                               alt={track.title}
                               className="w-full h-full object-cover"
                             />
@@ -447,16 +559,16 @@ export default function AdminMusicPage() {
 
                       {/* Genre & Duration */}
                       <td className="py-4 px-4 hidden sm:table-cell whitespace-nowrap">
-                        <div className="text-[var(--foreground)] font-medium">{track.genre}</div>
+                        <div className="text-[var(--foreground)] font-medium">{track.genre || "—"}</div>
                         <div className="text-[14px] text-zinc-600 font-mono">
-                          {track.duration} • {track.year}
+                          {[track.duration, track.year].filter(Boolean).join(" • ") || "—"}
                         </div>
                       </td>
 
                       {/* Audio Source */}
                       <td className="py-4 px-4 hidden md:table-cell max-w-xs truncate">
                         <span className="text-[14px] text-zinc-600 truncate block">
-                          {track.audioUrl || "Standard catalog audio"}
+                          {track.audioUrl || "No audio uploaded"}
                         </span>
                       </td>
 
@@ -578,15 +690,18 @@ export default function AdminMusicPage() {
                   </div>
                   <div className="space-y-1.5">
                     <label className="text-[14px] font-semibold uppercase tracking-wider text-zinc-600 block">
-                      Duration
+                      Duration (Auto)
                     </label>
-                    <input
-                      type="text"
-                      value={formData.duration}
-                      onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
-                      placeholder="e.g. 3:45"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--subtle-border)] bg-[var(--background)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[#e11d48] focus:ring-1 focus:ring-[#e11d48] transition-all"
-                    />
+                    <div className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--subtle-border)] bg-zinc-500/[0.06] text-xs font-mono text-[var(--foreground)] flex items-center justify-between gap-2 min-h-[38px]">
+                      <span className={formData.duration ? "font-semibold" : "text-zinc-500 font-sans"}>
+                        {detectingDuration
+                          ? "Detecting..."
+                          : formData.duration || "Auto-detected from audio"}
+                      </span>
+                      {detectingDuration && (
+                        <Loader2 className="w-3.5 h-3.5 text-[#e11d48] animate-spin shrink-0" />
+                      )}
+                    </div>
                   </div>
                   <div className="space-y-1.5">
                     <label className="text-[14px] font-semibold uppercase tracking-wider text-zinc-600 block">
@@ -634,8 +749,15 @@ export default function AdminMusicPage() {
                   <input
                     type="text"
                     value={formData.audioUrl}
-                    onChange={(e) => setFormData({ ...formData, audioUrl: e.target.value })}
-                    placeholder="/audio/track-1.mp3 or paste hosted audio URL"
+                    onChange={(e) => {
+                      const nextUrl = e.target.value;
+                      setFormData((prev) => ({
+                        ...prev,
+                        audioUrl: nextUrl,
+                        duration: nextUrl.trim() ? prev.duration : "",
+                      }));
+                    }}
+                    placeholder="Paste hosted audio URL or upload MP3 / WAV"
                     className="flex-1 px-4 py-2.5 rounded-xl border border-[var(--subtle-border)] bg-[var(--background)] text-xs sm:text-sm text-[var(--foreground)] focus:outline-none focus:border-[#e11d48] focus:ring-1 focus:ring-[#e11d48] transition-all"
                   />
                   <label className="px-4 py-2.5 rounded-xl border border-[var(--subtle-border)] bg-[var(--card)] hover:border-[#e11d48] text-xs font-semibold uppercase tracking-wider flex items-center justify-center space-x-2 cursor-pointer shrink-0 transition-colors shadow-sm">
@@ -655,43 +777,45 @@ export default function AdminMusicPage() {
                   </label>
                 </div>
 
-                {/* Live In-Modal Audio Player Preview */}
-                <div className="flex items-center justify-between p-3.5 rounded-xl border border-[var(--subtle-border)] bg-[var(--background)]">
-                  <div className="flex items-center space-x-3 overflow-hidden">
-                    <button
-                      type="button"
-                      onClick={handleToggleModalAudio}
-                      className={`w-9 h-9 rounded-full flex items-center justify-center transition-all shrink-0 ${
-                        modalAudioPlaying
-                          ? "bg-[#e11d48] text-white shadow-lg shadow-[#e11d48]/40 animate-pulse"
-                          : "bg-zinc-800 text-white hover:bg-[#e11d48]"
-                      }`}
-                      title={modalAudioPlaying ? "Pause audio" : "Test audio playback"}
-                    >
-                      {modalAudioPlaying ? (
-                        <Pause className="w-4 h-4 fill-white" />
-                      ) : (
-                        <Play className="w-4 h-4 fill-white ml-0.5" />
-                      )}
-                    </button>
-                    <div className="overflow-hidden">
-                      <div className="text-xs font-semibold text-[var(--foreground)] truncate flex items-center space-x-1.5">
-                        <Headphones className="w-3.5 h-3.5 text-[#e11d48] shrink-0" />
-                        <span>{formData.audioUrl ? "Audio Source Ready" : "Default Audio Stream"}</span>
-                      </div>
-                      <div className="text-[14px] text-zinc-600 font-mono truncate max-w-[200px] sm:max-w-md">
-                        {formData.audioUrl || "/audio/track-1.mp3 (Default Audio Preview)"}
+                {/* Live In-Modal Audio Player Preview (only when audio source is provided) */}
+                {formData.audioUrl.trim() && (
+                  <div className="flex items-center justify-between p-3.5 rounded-xl border border-[var(--subtle-border)] bg-[var(--background)]">
+                    <div className="flex items-center space-x-3 overflow-hidden">
+                      <button
+                        type="button"
+                        onClick={handleToggleModalAudio}
+                        className={`w-9 h-9 rounded-full flex items-center justify-center transition-all shrink-0 cursor-pointer ${
+                          modalAudioPlaying
+                            ? "bg-[#e11d48] text-white shadow-lg shadow-[#e11d48]/40 animate-pulse"
+                            : "bg-zinc-800 text-white hover:bg-[#e11d48]"
+                        }`}
+                        title={modalAudioPlaying ? "Pause audio" : "Test audio playback"}
+                      >
+                        {modalAudioPlaying ? (
+                          <Pause className="w-4 h-4 fill-white" />
+                        ) : (
+                          <Play className="w-4 h-4 fill-white ml-0.5" />
+                        )}
+                      </button>
+                      <div className="overflow-hidden">
+                        <div className="text-xs font-semibold text-[var(--foreground)] truncate flex items-center space-x-1.5">
+                          <Headphones className="w-3.5 h-3.5 text-[#e11d48] shrink-0" />
+                          <span>Audio Source Ready</span>
+                        </div>
+                        <div className="text-[14px] text-zinc-600 font-mono truncate max-w-[200px] sm:max-w-md">
+                          {formData.audioUrl}
+                        </div>
                       </div>
                     </div>
+                    <span className={`text-[13px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full border shrink-0 ${
+                      modalAudioPlaying
+                        ? "border-[#e11d48]/40 bg-[#e11d48]/10 text-[#e11d48]"
+                        : "border-emerald-500/30 bg-emerald-500/10 text-emerald-500"
+                    }`}>
+                      {modalAudioPlaying ? "Playing Now" : "Ready to Test"}
+                    </span>
                   </div>
-                  <span className={`text-[13px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full border shrink-0 ${
-                    modalAudioPlaying
-                      ? "border-[#e11d48]/40 bg-[#e11d48]/10 text-[#e11d48]"
-                      : "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
-                  }`}>
-                    {modalAudioPlaying ? "Playing Now" : "Ready to Test"}
-                  </span>
-                </div>
+                )}
               </div>
 
               {/* Section 3: Cover Artwork */}
@@ -709,7 +833,7 @@ export default function AdminMusicPage() {
                     type="text"
                     value={formData.thumbnailUrl}
                     onChange={(e) => setFormData({ ...formData, thumbnailUrl: e.target.value })}
-                    placeholder="https://... or upload image (leave blank for logo default)"
+                    placeholder="https://... or upload cover image"
                     className="flex-1 px-4 py-2.5 rounded-xl border border-[var(--subtle-border)] bg-[var(--background)] text-xs sm:text-sm text-[var(--foreground)] focus:outline-none focus:border-[#e11d48] focus:ring-1 focus:ring-[#e11d48] transition-all"
                   />
                   <label className="px-4 py-2.5 rounded-xl border border-[var(--subtle-border)] bg-[var(--card)] hover:border-[#e11d48] text-xs font-semibold uppercase tracking-wider flex items-center justify-center space-x-2 cursor-pointer shrink-0 transition-colors shadow-sm">
@@ -729,36 +853,33 @@ export default function AdminMusicPage() {
                   </label>
                 </div>
 
-                {/* Artwork Live Preview Card */}
-                <div className="flex items-center space-x-4 p-3 rounded-xl border border-[var(--subtle-border)] bg-[var(--background)]">
-                  <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden border border-[var(--subtle-border)] bg-black shrink-0">
-                    <img
-                      src={formData.thumbnailUrl || "/logo-icon.png"}
-                      alt="Cover Preview"
-                      className="w-full h-full object-cover"
-                      onError={(e) => {
-                        e.currentTarget.src = "/logo-icon.png";
-                      }}
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <div className="text-xs font-bold text-[var(--foreground)] uppercase tracking-wide">
-                      {formData.thumbnailUrl ? "Active Cover Artwork" : "Default Label Artwork"}
+                {/* Artwork Live Preview Card (only shown when cover artwork is provided) */}
+                {formData.thumbnailUrl.trim() && (
+                  <div className="flex items-center space-x-4 p-3 rounded-xl border border-[var(--subtle-border)] bg-[var(--background)]">
+                    <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden border border-[var(--subtle-border)] bg-black shrink-0">
+                      <img
+                        src={formData.thumbnailUrl}
+                        alt="Cover Preview"
+                        className="w-full h-full object-cover"
+                      />
                     </div>
-                    <p className="text-[14px] text-zinc-600">
-                      Recommended: High resolution square image (at least 1000×1000 pixels) in JPG, PNG, or WebP.
-                    </p>
-                    {formData.thumbnailUrl && (
+                    <div className="space-y-1">
+                      <div className="text-xs font-bold text-[var(--foreground)] uppercase tracking-wide">
+                        Active Cover Artwork
+                      </div>
+                      <p className="text-[14px] text-zinc-600">
+                        Recommended: High resolution square image (at least 1000×1000 pixels) in JPG, PNG, or WebP.
+                      </p>
                       <button
                         type="button"
                         onClick={() => setFormData((prev) => ({ ...prev, thumbnailUrl: "" }))}
                         className="text-[14px] text-[#e11d48] hover:underline font-semibold cursor-pointer"
                       >
-                        Reset to default artwork
+                        Remove artwork
                       </button>
-                    )}
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
 
               {/* Section 4: Streaming Distribution Links (Optional) */}
@@ -779,26 +900,6 @@ export default function AdminMusicPage() {
                       value={formData.spotifyUrl}
                       onChange={(e) => setFormData({ ...formData, spotifyUrl: e.target.value })}
                       placeholder="https://open.spotify.com/track/..."
-                      className="w-full px-3.5 py-2 rounded-xl border border-[var(--subtle-border)] bg-[var(--background)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[#e11d48]"
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <label className="text-[13px] font-semibold uppercase tracking-wider text-zinc-600">SoundCloud Link</label>
-                    <input
-                      type="url"
-                      value={formData.soundcloudUrl}
-                      onChange={(e) => setFormData({ ...formData, soundcloudUrl: e.target.value })}
-                      placeholder="https://soundcloud.com/..."
-                      className="w-full px-3.5 py-2 rounded-xl border border-[var(--subtle-border)] bg-[var(--background)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[#e11d48]"
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <label className="text-[13px] font-semibold uppercase tracking-wider text-zinc-600">Apple Music Link</label>
-                    <input
-                      type="url"
-                      value={formData.appleMusicUrl}
-                      onChange={(e) => setFormData({ ...formData, appleMusicUrl: e.target.value })}
-                      placeholder="https://music.apple.com/..."
                       className="w-full px-3.5 py-2 rounded-xl border border-[var(--subtle-border)] bg-[var(--background)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[#e11d48]"
                     />
                   </div>

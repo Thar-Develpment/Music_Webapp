@@ -22,7 +22,7 @@ import { YoutubeIcon } from "@/components/ui/SocialIcons";
 import { useTheme } from "@/components/theme/ThemeProvider";
 import { ToastContainer, useToast } from "@/components/ui/Toast";
 import { ConfirmModal } from "@/components/ui/ConfirmModal";
-import { extractYouTubeId, getYouTubeThumbnail, fetchYouTubeMetadata } from "@/lib/youtube";
+import { extractYouTubeId, getYouTubeThumbnail } from "@/lib/youtube";
 
 export default function AdminMoviesPage() {
   const { isDark } = useTheme();
@@ -43,6 +43,8 @@ export default function AdminMoviesPage() {
     description: false,
     thumbnailUrl: false,
     director: false,
+    duration: false,
+    year: false,
   });
 
   // Cached YouTube original metadata for current URL
@@ -52,6 +54,8 @@ export default function AdminMoviesPage() {
     author: string;
     description: string;
     thumbnailUrl: string;
+    duration?: string;
+    year?: string;
   } | null>(null);
 
   // Form State
@@ -62,7 +66,7 @@ export default function AdminMoviesPage() {
     thumbnailUrl: "",
     director: "One Roof Studios",
     year: "2026",
-    duration: "1h 45m",
+    duration: "",
     featured: false,
     order: 0,
   });
@@ -105,6 +109,8 @@ export default function AdminMoviesPage() {
       description: false,
       thumbnailUrl: false,
       director: false,
+      duration: false,
+      year: false,
     });
     setYoutubeMeta(null);
     setFormData({
@@ -113,8 +119,8 @@ export default function AdminMoviesPage() {
       youtubeUrl: "",
       thumbnailUrl: "",
       director: "One Roof Studios",
-      year: "2026",
-      duration: "1h 45m",
+      year: String(new Date().getFullYear()),
+      duration: "",
       featured: false,
       order: movies.length + 1,
     });
@@ -132,6 +138,8 @@ export default function AdminMoviesPage() {
       description: !!movie.description,
       thumbnailUrl: isCustomThumb,
       director: movie.director !== "One Roof Studios",
+      duration: !!movie.duration && movie.duration !== "1h 45m",
+      year: !!movie.year,
     });
 
     if (videoId) {
@@ -141,6 +149,8 @@ export default function AdminMoviesPage() {
         author: movie.director,
         description: movie.description,
         thumbnailUrl: ytThumb,
+        duration: movie.duration || undefined,
+        year: movie.year || undefined,
       });
     } else {
       setYoutubeMeta(null);
@@ -177,19 +187,36 @@ export default function AdminMoviesPage() {
 
     try {
       setFetchingYouTube(true);
-      const meta = await fetchYouTubeMetadata(videoId);
+      const res = await fetch(
+        `/api/public/youtube-meta?url=${encodeURIComponent(videoId)}`
+      );
+      const json = (await res.json()) as {
+        success?: boolean;
+        data?: {
+          title?: string;
+          author?: string;
+          description?: string;
+          thumbnailUrl?: string;
+          duration?: string;
+          year?: string;
+        };
+      };
+      const meta = json?.data;
+      if (!meta) return;
 
       setYoutubeMeta({
         videoId,
-        title: meta.title,
-        author: meta.author,
-        description: meta.description,
+        title: meta.title || "",
+        author: meta.author || "",
+        description: meta.description || "",
         thumbnailUrl: meta.thumbnailUrl || defaultThumbnail,
+        duration: meta.duration,
+        year: meta.year,
       });
 
       setFormData((prev) => ({
         ...prev,
-        title: forceOverrideAll || !userEditedFields.title ? meta.title : prev.title,
+        title: forceOverrideAll || !userEditedFields.title ? meta.title || prev.title : prev.title,
         description:
           forceOverrideAll || !userEditedFields.description
             ? meta.description || `Official video release from ${meta.author || "One Roof Studios"}.`
@@ -202,6 +229,14 @@ export default function AdminMoviesPage() {
           forceOverrideAll || !userEditedFields.director
             ? meta.author || prev.director
             : prev.director,
+        duration:
+          (forceOverrideAll || !userEditedFields.duration) && meta.duration
+            ? meta.duration
+            : prev.duration,
+        year:
+          (forceOverrideAll || !userEditedFields.year) && meta.year
+            ? meta.year
+            : prev.year,
       }));
 
       if (forceOverrideAll) {
@@ -210,10 +245,12 @@ export default function AdminMoviesPage() {
           description: false,
           thumbnailUrl: false,
           director: false,
+          duration: false,
+          year: false,
         });
-        showNotification("Restored original YouTube details!");
+        showNotification("Synced original YouTube details & duration!");
       }
-    } catch (e) {
+    } catch {
       // quiet fallback
     } finally {
       setFetchingYouTube(false);
@@ -477,7 +514,7 @@ export default function AdminMoviesPage() {
                         {movie.year} • {movie.duration}
                       </div>
                       <div className="text-[14px] text-zinc-600 mt-0.5">
-                        Dir. {movie.director}
+                        {movie.director}
                       </div>
                     </td>
 
@@ -729,8 +766,11 @@ export default function AdminMoviesPage() {
                     <input
                       type="text"
                       value={formData.year}
-                      onChange={(e) => setFormData({ ...formData, year: e.target.value })}
-                      placeholder="2026"
+                      onChange={(e) => {
+                        setFormData({ ...formData, year: e.target.value });
+                        setUserEditedFields((prev) => ({ ...prev, year: true }));
+                      }}
+                      placeholder="Auto from YouTube"
                       className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--subtle-border)] bg-[var(--background)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[#e11d48] focus:ring-1 focus:ring-[#e11d48] transition-all"
                     />
                   </div>
@@ -741,8 +781,11 @@ export default function AdminMoviesPage() {
                     <input
                       type="text"
                       value={formData.duration}
-                      onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
-                      placeholder="e.g. 1h 45m"
+                      onChange={(e) => {
+                        setFormData({ ...formData, duration: e.target.value });
+                        setUserEditedFields((prev) => ({ ...prev, duration: true }));
+                      }}
+                      placeholder="Auto from YouTube"
                       className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--subtle-border)] bg-[var(--background)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[#e11d48] focus:ring-1 focus:ring-[#e11d48] transition-all"
                     />
                   </div>

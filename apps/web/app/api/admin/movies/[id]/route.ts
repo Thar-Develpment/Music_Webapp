@@ -20,8 +20,21 @@ export async function PUT(
 
     const videoId = extractYouTubeId(movieData.youtubeUrl);
 
-    // Apply YouTube fallback if title, thumbnail, or description are empty
-    if (videoId && (!movieData.title?.trim() || !movieData.thumbnailUrl?.trim() || !movieData.description?.trim())) {
+    // Apply YouTube fallback if title, thumbnail, description, duration, or year are empty/placeholder
+    const needsDurationFallback = !movieData.duration?.trim() || movieData.duration === "1h 45m";
+    const needsDescriptionFallback =
+      !movieData.description?.trim() ||
+      /^Official(?: video)? (?:release|presentation)(?: from .+)?\.?$/i.test(
+        movieData.description.trim()
+      );
+    if (
+      videoId &&
+      (!movieData.title?.trim() ||
+        !movieData.thumbnailUrl?.trim() ||
+        needsDescriptionFallback ||
+        needsDurationFallback ||
+        !movieData.year?.trim())
+    ) {
       const meta = await fetchYouTubeMetadata(videoId);
       if (!movieData.title?.trim()) {
         movieData.title = meta.title || `YouTube Video (${videoId})`;
@@ -29,11 +42,17 @@ export async function PUT(
       if (!movieData.thumbnailUrl?.trim()) {
         movieData.thumbnailUrl = meta.thumbnailUrl || getYouTubeThumbnail(videoId);
       }
-      if (!movieData.description?.trim()) {
-        movieData.description = meta.description || `Official video release from ${meta.author || "One Roof Studios"}.`;
+      if (needsDescriptionFallback && meta.description) {
+        movieData.description = meta.description;
       }
       if ((!movieData.director || movieData.director === "One Roof Studios") && meta.author) {
-        movieData.director = meta.author;
+        movieData.director = meta.author.trim();
+      }
+      if (needsDurationFallback && meta.duration) {
+        movieData.duration = meta.duration;
+      }
+      if (!movieData.year?.trim() && meta.year) {
+        movieData.year = meta.year;
       }
     }
 

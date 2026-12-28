@@ -71,7 +71,7 @@ describe("Safety Net: Core Data Layer & Schemas", async () => {
 describe("Security: Signed Session Tokens & Rate Limiting", async () => {
   const { createSignedSessionToken, verifySessionToken } = await import("./lib/auth.js");
   const { isRateLimited } = await import("./lib/rate-limit.js");
-  const { extractYouTubeId, getYouTubeEmbedUrl } = await import("./lib/youtube.js");
+  const { extractYouTubeId, getYouTubeEmbedUrl, formatDurationSeconds, parseIsoDuration, cleanYouTubeDescription } = await import("./lib/youtube.js");
 
   it("should create and verify a valid HMAC session token", () => {
     const token = createSignedSessionToken({
@@ -118,6 +118,22 @@ describe("Security: Signed Session Tokens & Rate Limiting", async () => {
     assert.equal(
       getYouTubeEmbedUrl("https://youtu.be/dQw4w9WgXcQ"),
       "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"
+    );
+  });
+
+  it("should parse ISO durations and format YouTube durations accurately", () => {
+    assert.equal(parseIsoDuration("PT2H5M12S"), 7512);
+    assert.equal(parseIsoDuration("PT3M33S"), 213);
+    assert.equal(parseIsoDuration("PT32M"), 1920);
+    assert.equal(parseIsoDuration("invalid"), undefined);
+    assert.equal(formatDurationSeconds(7512), "2h 05m");
+    assert.equal(formatDurationSeconds(213), "3m 33s");
+    assert.equal(formatDurationSeconds(1920), "32m");
+    assert.equal(formatDurationSeconds(45), "45s");
+    assert.equal(formatDurationSeconds(0), "");
+    assert.equal(
+      cleanYouTubeDescription("Great Tamil drama.\r\n\r\nFull story explained.\n#tamil #movie"),
+      "Great Tamil drama.\nFull story explained."
     );
   });
 

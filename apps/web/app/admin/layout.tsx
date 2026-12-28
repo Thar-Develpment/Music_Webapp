@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   Film,
   Music,
+  Images,
   Mail,
   ExternalLink,
   LogOut,
@@ -23,6 +24,7 @@ const adminNav = [
   { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { name: "Movies", href: "/admin/movies", icon: Film },
   { name: "Music Audio", href: "/admin/music", icon: Music },
+  { name: "Gallery", href: "/admin/gallery", icon: Images },
   { name: "Enquiries", href: "/admin/enquiries", icon: Mail, badge: true },
 ];
 

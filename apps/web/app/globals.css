@@ -111,6 +111,18 @@ div.font-heading, span.font-heading, p.font-heading, a.font-heading {
   font-family: var(--font-trench), system-ui, -apple-system, sans-serif;
 }
 
+/* Crisp readable sans-serif for card titles, metadata, and synopses */
+.font-readable,
+.font-readable h2,
+.font-readable h3,
+.font-readable p,
+.font-readable span,
+.font-readable div,
+.font-readable a,
+.font-readable button {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
 /* =========================================================================
    HIGH-PERFORMANCE GLASSMORPHISM (THEME ADAPTIVE)
    ========================================================================= */
