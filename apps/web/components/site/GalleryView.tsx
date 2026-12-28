@@ -47,7 +47,7 @@ export default function GalleryView({ categories, items }: GalleryViewProps) {
     <div className="w-full">
       {/* Minimal Category Filter Bar */}
       {categories.length > 1 && (
-        <div className="flex flex-wrap items-center gap-2 mb-10">
+        <div className="flex flex-wrap items-center gap-2 mb-6 sm:mb-10">
           {categories.map((cat) => {
             const isAll = cat.slug === "all" || cat.id === "cat-all";
             const isSelected = isAll
@@ -68,7 +68,7 @@ export default function GalleryView({ categories, items }: GalleryViewProps) {
                     ? "bg-[#e11d48] text-white shadow-sm shadow-[#e11d48]/25"
                     : isDark
                     ? "border border-white/10 text-zinc-300 hover:text-white hover:border-white/25"
-                    : "border border-black/10 bg-white text-zinc-600 hover:text-[#09090B] hover:border-black/25"
+                    : "border border-black/10 bg-white text-zinc-900 hover:text-[#09090B] hover:border-black/25"
                 }`}
               >
                 {cat.name}
@@ -102,7 +102,7 @@ export default function GalleryView({ categories, items }: GalleryViewProps) {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-9">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-6 sm:gap-y-9">
           {filteredItems.map((item, index) => {
             const categoryLabel = categoryMap.get(item.categoryId);
             return (
@@ -144,7 +144,7 @@ export default function GalleryView({ categories, items }: GalleryViewProps) {
                   {categoryLabel && (
                     <span
                       className={`block text-[11px] font-bold uppercase tracking-[0.18em] ${
-                        isDark ? "text-zinc-400" : "text-zinc-500"
+                        isDark ? "text-zinc-400" : "text-zinc-800"
                       }`}
                     >
                       {categoryLabel}

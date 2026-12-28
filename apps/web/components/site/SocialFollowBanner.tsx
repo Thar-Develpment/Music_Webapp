@@ -15,7 +15,7 @@ export default function SocialFollowBanner({ socialLinks }: SocialFollowBannerPr
   const { isDark } = useTheme();
 
   return (
-    <section className={`py-20 border-t relative overflow-hidden transition-colors duration-300 ${
+    <section className={`py-12 sm:py-20 border-t relative overflow-hidden transition-colors duration-300 ${
       isDark ? "bg-[#08080A] border-white/10" : "bg-[#FAFAFC] border-black/[0.08]"
     }`}>
       <div className="max-w-7xl mx-auto px-6 lg:px-12 text-center relative z-10">
@@ -36,7 +36,7 @@ export default function SocialFollowBanner({ socialLinks }: SocialFollowBannerPr
           </h2>
 
           <p className={`mt-4 text-sm sm:text-base max-w-xl mx-auto font-light transition-colors ${
-            isDark ? "text-zinc-400" : "text-zinc-600"
+            isDark ? "text-zinc-400" : "text-[#09090B]"
           }`}>
             New movies, comedy clips, songs and behind-the-scenes videos every week. Follow us and you&apos;ll hear about them first.
           </p>

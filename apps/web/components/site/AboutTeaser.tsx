@@ -35,7 +35,7 @@ export default function AboutTeaser({ movies = [] }: AboutTeaserProps) {
   return (
     <section
       id="about-teaser"
-      className={`py-20 relative overflow-hidden transition-colors duration-300 border-t scroll-mt-20 ${
+      className={`py-12 sm:py-20 relative overflow-hidden transition-colors duration-300 border-t scroll-mt-20 ${
         isDark
           ? "bg-gradient-to-b from-[#08080A] via-[#0D0D12] to-[#08080A] border-white/[0.08]"
           : "bg-gradient-to-b from-[#FAFAFC] via-[#F4F4F8] to-[#FAFAFC] border-black/[0.06]"
@@ -45,7 +45,7 @@ export default function AboutTeaser({ movies = [] }: AboutTeaserProps) {
       <div className="absolute top-1/2 left-0 w-[550px] h-[550px] bg-gradient-to-r from-[#2563EB]/5 via-[#E11D48]/10 to-[#EA580C]/5 blur-[160px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-20 items-center">
           {/* =========================================================
               LEFT: 3D TILTED WIDESCREEN MOVIE CARD (no cropped art)
              ========================================================= */}
@@ -112,7 +112,7 @@ export default function AboutTeaser({ movies = [] }: AboutTeaserProps) {
                     <div className="min-w-0 flex-1">
                       <div
                         className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-semibold uppercase tracking-wider ${
-                          isDark ? "text-zinc-400" : "text-zinc-500"
+                          isDark ? "text-zinc-400" : "text-zinc-800"
                         }`}
                       >
                         <span className="text-[#e11d48]">
@@ -184,7 +184,7 @@ export default function AboutTeaser({ movies = [] }: AboutTeaserProps) {
 
               <p
                 className={`mt-7 text-base sm:text-lg leading-relaxed line-clamp-3 font-readable transition-colors ${
-                  isDark ? "text-zinc-300" : "text-zinc-600"
+                  isDark ? "text-zinc-300" : "text-[#09090B]"
                 }`}
               >
                 {activeMovie.description ||
@@ -199,7 +199,7 @@ export default function AboutTeaser({ movies = [] }: AboutTeaserProps) {
               >
                 <div
                   className={`text-[11px] font-bold tracking-widest uppercase mb-3 flex items-center justify-between ${
-                    isDark ? "text-zinc-400" : "text-zinc-500"
+                    isDark ? "text-zinc-400" : "text-zinc-800"
                   }`}
                 >
                   <span>NOW STREAMING</span>
@@ -241,7 +241,7 @@ export default function AboutTeaser({ movies = [] }: AboutTeaserProps) {
                             <span className="w-1.5 h-1.5 rounded-full bg-[#e11d48] animate-ping shrink-0" />
                           )}
                         </div>
-                        <span className="text-[11px] text-zinc-500 block truncate">
+                        <span className="text-[11px] text-zinc-800 block truncate">
                           {formatDirectorName(movie.director)}
                         </span>
                         <span className="text-[11px] text-[#e11d48] font-mono font-bold block mt-1">
@@ -279,7 +279,7 @@ export default function AboutTeaser({ movies = [] }: AboutTeaserProps) {
                     </span>
                     <span
                       className={`text-[11px] font-light ${
-                        isDark ? "text-zinc-400" : "text-zinc-500"
+                        isDark ? "text-zinc-400" : "text-zinc-800"
                       }`}
                     >
                       Full-length Tamil movies &amp; comedy
@@ -309,7 +309,7 @@ export default function AboutTeaser({ movies = [] }: AboutTeaserProps) {
                     </span>
                     <span
                       className={`text-[11px] font-light ${
-                        isDark ? "text-zinc-400" : "text-zinc-500"
+                        isDark ? "text-zinc-400" : "text-zinc-800"
                       }`}
                     >
                       Made for Tamil audiences worldwide

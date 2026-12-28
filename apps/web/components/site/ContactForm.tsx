@@ -87,7 +87,7 @@ export default function ContactForm() {
 
   return (
     <div
-      className={`w-full p-8 sm:p-12 rounded-3xl border shadow-2xl relative overflow-hidden transition-all ${
+      className={`w-full p-6 sm:p-10 rounded-3xl border shadow-2xl relative overflow-hidden transition-all ${
         isDark ? "bg-[#121217] border-white/10 shadow-black/50" : "bg-white border-black/10"
       }`}
     >
@@ -101,7 +101,7 @@ export default function ContactForm() {
         </h3>
         <p
           className={`mt-2 text-sm font-semibold ${
-            isDark ? "text-zinc-400" : "text-zinc-600"
+            isDark ? "text-zinc-400" : "text-[#09090B]"
           }`}
         >
           Tell us a little about what you&apos;re working on. We read every message ourselves.
@@ -131,7 +131,7 @@ export default function ContactForm() {
 
             <p
               className={`mt-4 text-sm sm:text-base max-w-md font-light leading-relaxed ${
-                isDark ? "text-zinc-300" : "text-zinc-600"
+                isDark ? "text-zinc-300" : "text-[#09090B]"
               }`}
             >
               Thanks, {submittedName || "there"}! We have got your message and will get back to you within 24 hours. For anything urgent, WhatsApp us on +91 98765 43210.
@@ -167,7 +167,7 @@ export default function ContactForm() {
                 <label
                   htmlFor="firstName"
                   className={`text-xs font-bold tracking-wider uppercase ${
-                    isDark ? "text-zinc-300" : "text-zinc-700"
+                    isDark ? "text-zinc-300" : "text-[#09090B]"
                   }`}
                 >
                   Your Name <span className="text-[#e11d48]">*</span>
@@ -203,7 +203,7 @@ export default function ContactForm() {
                 <label
                   htmlFor="email"
                   className={`text-xs font-bold tracking-wider uppercase ${
-                    isDark ? "text-zinc-300" : "text-zinc-700"
+                    isDark ? "text-zinc-300" : "text-[#09090B]"
                   }`}
                 >
                   Email Address <span className="text-[#e11d48]">*</span>
@@ -240,7 +240,7 @@ export default function ContactForm() {
               <label
                 htmlFor="phone"
                 className={`text-xs font-bold tracking-wider uppercase ${
-                  isDark ? "text-zinc-300" : "text-zinc-700"
+                  isDark ? "text-zinc-300" : "text-[#09090B]"
                 }`}
               >
                 Phone / WhatsApp <span className="text-[#e11d48]">*</span>
@@ -277,14 +277,14 @@ export default function ContactForm() {
                 <label
                   htmlFor="message"
                   className={`text-xs font-bold tracking-wider uppercase ${
-                    isDark ? "text-zinc-300" : "text-zinc-700"
+                    isDark ? "text-zinc-300" : "text-[#09090B]"
                   }`}
                 >
                   Your Message <span className="text-[#e11d48]">*</span>
                 </label>
                 <span
                   className={`text-xs font-mono ${
-                    isDark ? "text-zinc-500" : "text-zinc-500"
+                    isDark ? "text-zinc-500" : "text-zinc-800"
                   }`}
                 >
                   {formData.message.length}/500
@@ -339,7 +339,7 @@ export default function ContactForm() {
               </button>
               <p
                 className={`mt-3 text-center text-xs ${
-                  isDark ? "text-zinc-500" : "text-zinc-500"
+                  isDark ? "text-zinc-500" : "text-zinc-800"
                 }`}
               >
                 We never share your details.

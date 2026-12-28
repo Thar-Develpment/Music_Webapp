@@ -19,13 +19,13 @@ export default function ContactPageView({ settings, content }: ContactPageViewPr
 
   return (
     <div
-      className={`flex flex-col w-full pt-32 pb-24 transition-colors duration-300 ${
+      className={`flex flex-col w-full pt-24 pb-14 sm:pt-32 sm:pb-20 transition-colors duration-300 ${
         isDark ? "bg-[#08080A] text-[#F4F4F6]" : "bg-[#FAFAFC] text-[#09090B]"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-12 w-full">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-20">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
           <MotionReveal direction="up">
             <div
               className={`inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-6 ${
@@ -54,7 +54,7 @@ export default function ContactPageView({ settings, content }: ContactPageViewPr
 
             <p
               className={`mt-4 text-sm sm:text-base font-semibold max-w-xl mx-auto ${
-                isDark ? "text-zinc-400" : "text-zinc-600"
+                isDark ? "text-zinc-400" : "text-[#09090B]"
               }`}
             >
               Want to release a song, put out a film, sort out a copyright claim or work with us on a brand video? Call, WhatsApp or fill in the form. A real person replies within 24 hours.
@@ -63,12 +63,12 @@ export default function ContactPageView({ settings, content }: ContactPageViewPr
         </div>
 
         {/* 2-Column Layout: Direct Details + Enquiry Form */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
           {/* Left: Contact Info & Socials (5 cols) */}
           <div className="lg:col-span-5 flex flex-col space-y-8">
             <MotionReveal direction="left" delay={0.1}>
               <GlassTiltCard
-                className={`p-8 sm:p-10 border shadow-xl glass-shimmer rounded-3xl transition-all ${
+                className={`p-6 sm:p-10 border shadow-xl glass-shimmer rounded-3xl transition-all ${
                   isDark
                     ? "border-white/10 bg-[#121217] hover:border-[#e11d48]/60 shadow-black/50"
                     : "border-black/10 bg-white hover:border-[#e11d48]/60"
@@ -92,7 +92,7 @@ export default function ContactPageView({ settings, content }: ContactPageViewPr
                     <div>
                       <p
                         className={`text-xs uppercase tracking-wider font-bold ${
-                          isDark ? "text-zinc-400" : "text-zinc-500"
+                          isDark ? "text-zinc-400" : "text-zinc-800"
                         }`}
                       >
                         EMAIL
@@ -117,7 +117,7 @@ export default function ContactPageView({ settings, content }: ContactPageViewPr
                     <div>
                       <p
                         className={`text-xs uppercase tracking-wider font-bold ${
-                          isDark ? "text-zinc-400" : "text-zinc-500"
+                          isDark ? "text-zinc-400" : "text-zinc-800"
                         }`}
                       >
                         PHONE / WHATSAPP
@@ -143,14 +143,14 @@ export default function ContactPageView({ settings, content }: ContactPageViewPr
                       <div>
                         <p
                           className={`text-xs uppercase tracking-wider font-bold ${
-                            isDark ? "text-zinc-400" : "text-zinc-500"
+                            isDark ? "text-zinc-400" : "text-zinc-800"
                           }`}
                         >
                           OFFICE
                         </p>
                         <p
                           className={`leading-relaxed font-semibold text-base ${
-                            isDark ? "text-zinc-300" : "text-zinc-700"
+                            isDark ? "text-zinc-300" : "text-[#09090B]"
                           }`}
                         >
                           {settings.address}
@@ -166,14 +166,14 @@ export default function ContactPageView({ settings, content }: ContactPageViewPr
                     <div>
                       <p
                         className={`text-xs uppercase tracking-wider font-bold ${
-                          isDark ? "text-zinc-400" : "text-zinc-500"
+                          isDark ? "text-zinc-400" : "text-zinc-800"
                         }`}
                       >
                         HOURS
                       </p>
                       <p
                         className={`leading-relaxed font-semibold text-base ${
-                          isDark ? "text-zinc-300" : "text-zinc-700"
+                          isDark ? "text-zinc-300" : "text-[#09090B]"
                         }`}
                       >
                         Monday to Saturday, 10 am to 7 pm IST

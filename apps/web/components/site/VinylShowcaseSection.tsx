@@ -76,7 +76,9 @@ export default function VinylShowcaseSection({ tracks = [] }: VinylShowcaseSecti
   };
 
   return (
-    <section className={`relative w-full py-20 overflow-hidden select-none border-t transition-colors duration-300 ${
+    <section
+      id="music-showcase"
+      className={`relative w-full py-12 sm:py-20 overflow-hidden select-none border-t transition-colors duration-300 scroll-mt-20 ${
       isDark ? "bg-[#08080A] border-white/10" : "bg-[#FAFAFC] border-black/[0.08]"
     }`}>
       {/* Audio element for vinyl playback (src managed imperatively to avoid React interrupting playback) */}
@@ -91,7 +93,7 @@ export default function VinylShowcaseSection({ tracks = [] }: VinylShowcaseSecti
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Heading Tag */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-8 sm:mb-12">
           <MotionReveal direction="up">
             <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glass-frosted border border-[#e11d48]/40 shadow-sm mb-4">
               <Radio className="w-3.5 h-3.5 text-[#e11d48] animate-pulse" />
@@ -118,7 +120,7 @@ export default function VinylShowcaseSection({ tracks = [] }: VinylShowcaseSecti
             {/* =========================================================
                 LEFT SIDE: A Side Tracklist
                ========================================================= */}
-            <div className={`lg:col-span-6 p-8 sm:p-12 z-10 flex flex-col justify-between relative transition-colors duration-300 ${
+            <div className={`lg:col-span-6 p-5 sm:p-10 lg:p-12 xl:pr-44 z-10 flex flex-col justify-between relative transition-colors duration-300 ${
               isDark ? "bg-[#0B0B0E]" : "bg-white"
             }`}>
               {/* Subtle Watermark 'Now Playing' */}
@@ -154,7 +156,7 @@ export default function VinylShowcaseSection({ tracks = [] }: VinylShowcaseSecti
                           NEW
                         </span>
                       </div>
-                      <span className="text-[14px] text-zinc-500 uppercase tracking-widest font-semibold block">
+                      <span className="text-[14px] text-zinc-800 uppercase tracking-widest font-semibold block">
                         Now Playing • One Roof Original
                       </span>
                     </div>
@@ -198,7 +200,7 @@ export default function VinylShowcaseSection({ tracks = [] }: VinylShowcaseSecti
                         <div className="flex items-center space-x-4 min-w-0">
                           <span
                             className={`text-xs font-mono font-bold ${
-                              isSelected ? "text-[#e11d48]" : "text-zinc-600"
+                              isSelected ? "text-[#e11d48]" : "text-zinc-900"
                             }`}
                           >
                             {track.number}
@@ -222,12 +224,12 @@ export default function VinylShowcaseSection({ tracks = [] }: VinylShowcaseSecti
                               className={`text-sm sm:text-base font-bold truncate transition-colors ${
                                 isSelected
                                   ? isDark ? "text-white" : "text-zinc-900"
-                                  : isDark ? "text-zinc-300 group-hover:text-white" : "text-zinc-700 group-hover:text-black"
+                                  : isDark ? "text-zinc-300 group-hover:text-white" : "text-[#09090B] group-hover:text-black"
                               }`}
                             >
                               {track.title}
                             </h4>
-                            <span className="text-[13px] text-zinc-600 uppercase tracking-widest font-semibold block">
+                            <span className="text-[13px] text-zinc-800 uppercase tracking-widest font-semibold block">
                               {[track.artist, track.badge].filter(Boolean).join(" • ")}
                             </span>
                           </div>
@@ -244,7 +246,7 @@ export default function VinylShowcaseSection({ tracks = [] }: VinylShowcaseSecti
                           )}
                           <span
                             className={`text-xs font-mono font-semibold ${
-                              isSelected ? "text-[#e11d48]" : "text-zinc-600"
+                              isSelected ? "text-[#e11d48]" : "text-zinc-900"
                             }`}
                           >
                             {track.duration}
@@ -274,7 +276,7 @@ export default function VinylShowcaseSection({ tracks = [] }: VinylShowcaseSecti
 
               {/* Bottom Vinylist Status */}
               <div className={`mt-8 pt-4 border-t flex items-center justify-between text-xs ${
-                isDark ? "border-white/10 text-zinc-400" : "border-black/[0.08] text-zinc-500"
+                isDark ? "border-white/10 text-zinc-400" : "border-black/[0.08] text-zinc-800"
               }`}>
                 <span className="uppercase tracking-widest font-bold">
                   OUT NOW ON ALL MUSIC APPS
@@ -286,7 +288,7 @@ export default function VinylShowcaseSection({ tracks = [] }: VinylShowcaseSecti
             {/* =========================================================
                 RIGHT SIDE: ONE ROOF PRISMATIC SPECTRUM (Diagonal Split Cut)
                ========================================================= */}
-            <div className="lg:col-span-6 relative z-0 flex flex-col justify-between p-8 sm:p-12 text-white bg-gradient-to-br from-[#1E3A8A] via-[#6B21A8] via-[#E11D48] to-[#EA580C]">
+            <div className="lg:col-span-6 relative z-0 flex flex-col justify-between p-6 sm:p-10 lg:p-12 text-white bg-gradient-to-br from-[#1E3A8A] via-[#6B21A8] via-[#E11D48] to-[#EA580C]">
               {/* Slanted Angle Split Background Layer for Desktop */}
               <div
                 className="hidden lg:block absolute inset-0 bg-gradient-to-br from-[#1E3A8A] via-[#6B21A8] via-[#E11D48] to-[#EA580C] -left-16"
@@ -313,7 +315,7 @@ export default function VinylShowcaseSection({ tracks = [] }: VinylShowcaseSecti
               </div>
 
               {/* Album Showcase & Metadata */}
-              <div className="relative z-10 lg:pl-12 xl:pl-16">
+              <div className="relative z-10 lg:pl-12 xl:pl-48">
                 {/* Album Covers Row */}
                 <div className="flex items-center space-x-4 mb-6">
                   <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden shadow-2xl border-2 border-white/40 group relative cursor-pointer hover:scale-105 transition-transform bg-black">
@@ -388,7 +390,7 @@ export default function VinylShowcaseSection({ tracks = [] }: VinylShowcaseSecti
               </div>
 
               {/* Right Side Bottom Status */}
-              <div className="relative z-10 mt-8 pt-4 border-t border-white/20 flex items-center justify-between text-xs text-white/80 lg:pl-12">
+              <div className="relative z-10 mt-8 pt-4 border-t border-white/20 flex items-center justify-between text-xs text-white/80 lg:pl-12 xl:pl-48">
                 <span>Tamil • Independent</span>
                 <span>Copyright Protected</span>
               </div>
@@ -398,9 +400,9 @@ export default function VinylShowcaseSection({ tracks = [] }: VinylShowcaseSecti
                 CENTER OVERLAY: MASSIVE SPINNING VINYL RECORD + TONEARM
                 Positioned right over the vertical separation line
                ========================================================= */}
-            <div className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none items-center justify-center">
+            <div className="hidden xl:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none items-center justify-center">
               {/* Vinyl Disc Container */}
-              <div className="relative w-[340px] xl:w-[400px] h-[340px] xl:h-[400px] rounded-full shadow-[0_20px_60px_rgba(0,0,0,0.6)] flex items-center justify-center">
+              <div className="relative w-[340px] h-[340px] rounded-full shadow-[0_20px_60px_rgba(0,0,0,0.6)] flex items-center justify-center">
                 {/* Outer Vinyl Body with Grooves */}
                 <div
                   className={`w-full h-full rounded-full bg-[#111114] border-[10px] border-[#0A0A0C] flex items-center justify-center relative shadow-[inset_0_0_50px_rgba(0,0,0,0.95)] ${

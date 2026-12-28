@@ -43,14 +43,14 @@ export default function TestimonialSlider({
   }
 
   return (
-    <section className={`py-20 border-t relative overflow-hidden transition-colors duration-300 ${
+    <section className={`py-12 sm:py-20 border-t relative overflow-hidden transition-colors duration-300 ${
       isDark ? "bg-[#08080A] border-white/10" : "bg-[#FAFAFC] border-black/[0.08]"
     }`}>
       {/* Background Accent Halo */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[#e11d48]/5 blur-[150px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-20">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
           <MotionReveal direction="up">
             <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glass-frosted border border-[#e11d48]/40 shadow-sm mb-5">
               <Quote className="w-3.5 h-3.5 text-[#e11d48]" />
@@ -76,7 +76,7 @@ export default function TestimonialSlider({
                   key={t.id}
                   className="flex-[0_0_100%] min-w-0 px-2 sm:px-6"
                 >
-                  <div className={`p-8 sm:p-14 rounded-3xl border flex flex-col items-center text-center relative shadow-xl glass-shimmer transition-colors ${
+                  <div className={`p-6 sm:p-12 rounded-3xl border flex flex-col items-center text-center relative shadow-xl glass-shimmer transition-colors ${
                     isDark ? "bg-[#121217] border-white/10" : "bg-white border-black/[0.08]"
                   }`}>
                     {/* Glowing Stars */}
@@ -89,7 +89,7 @@ export default function TestimonialSlider({
                     <Quote className="w-12 h-12 text-[#e11d48]/20 mb-6" />
 
                     <p className={`text-lg sm:text-2xl font-light italic leading-relaxed max-w-2xl ${
-                      isDark ? "text-zinc-200" : "text-zinc-800"
+                      isDark ? "text-zinc-200" : "text-[#09090B]"
                     }`}>
                       “{t.quote}”
                     </p>
@@ -124,7 +124,7 @@ export default function TestimonialSlider({
           </div>
 
           {/* Carousel Arrows & Indicator Dots */}
-          <div className="flex items-center justify-center space-x-6 mt-10">
+          <div className="flex items-center justify-center space-x-6 mt-8 sm:mt-10">
             <button
               onClick={scrollPrev}
               id="testimonial-prev-button"
