@@ -100,7 +100,7 @@ export default function ContactForm() {
           Send Us a Message
         </h3>
         <p
-          className={`mt-2 text-sm font-light ${
+          className={`mt-2 text-sm font-semibold ${
             isDark ? "text-zinc-400" : "text-zinc-600"
           }`}
         >

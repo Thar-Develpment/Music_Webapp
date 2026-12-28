@@ -37,7 +37,9 @@ export default function AboutTeaser({ content }: AboutTeaserProps) {
   };
 
   return (
-    <section className={`py-20 relative overflow-hidden transition-colors duration-300 border-t ${
+    <section
+      id="about-teaser"
+      className={`py-20 relative overflow-hidden transition-colors duration-300 border-t ${
       isDark
         ? "bg-gradient-to-b from-[#08080A] via-[#0D0D12] to-[#08080A] border-white/[0.08]"
         : "bg-gradient-to-b from-[#FAFAFC] via-[#F4F4F8] to-[#FAFAFC] border-black/[0.06]"

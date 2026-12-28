@@ -35,8 +35,8 @@ async function HomeDataFetcher() {
 
   return (
     <div className="flex flex-col w-full bg-[var(--background)] text-[var(--foreground)] transition-colors duration-300">
-      {/* 1. Hero Section with Video */}
-      <HeroSection content={homeContent.hero} />
+      {/* 1. Hero Section */}
+      <HeroSection content={homeContent.hero} youtubeUrl={settings.socialLinks.youtube} />
 
       {/* 2. About Teaser ("SCULPTING MODERN SOUNDSCAPES") */}
       <AboutTeaser content={homeContent.aboutTeaser} />

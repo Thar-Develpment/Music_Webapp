@@ -1,30 +1,41 @@
 "use client";
 
-import React, { useState } from "react";
-import { Play, ArrowRight, X, Disc3, Radio, Headphones } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import React, { useEffect, useState } from "react";
+import { Play, ArrowRight, ArrowDown, Disc3, Headphones } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { HomePageContent } from "@music-label/shared";
 import { useTheme } from "@/components/theme/ThemeProvider";
 
 interface HeroSectionProps {
   content: HomePageContent["hero"];
+  youtubeUrl?: string;
 }
 
-export default function HeroSection({ content }: HeroSectionProps) {
+export default function HeroSection({ content, youtubeUrl }: HeroSectionProps) {
   const { isDark } = useTheme();
-  const [videoModalOpen, setVideoModalOpen] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
+  const [showScrollIndicator, setShowScrollIndicator] = useState(true);
 
-  // Extract embed URL if it's YouTube
-  const getEmbedUrl = (url: string) => {
-    if (url.includes("youtube.com/watch?v=")) {
-      const id = url.split("v=")[1]?.split("&")[0];
-      return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
+  useEffect(() => {
+    const onScroll = () => {
+      setShowScrollIndicator(window.scrollY < 120);
+    };
+    const rafId = window.requestAnimationFrame(onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  const handleScrollDown = () => {
+    const target = document.getElementById("about-teaser");
+    const behavior: ScrollBehavior = shouldReduceMotion ? "auto" : "smooth";
+    if (target) {
+      target.scrollIntoView({ behavior, block: "start" });
+    } else {
+      window.scrollTo({ top: window.innerHeight, behavior });
     }
-    if (url.includes("youtu.be/")) {
-      const id = url.split("youtu.be/")[1]?.split("?")[0];
-      return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
-    }
-    return url;
   };
 
   return (
@@ -36,16 +47,16 @@ export default function HeroSection({ content }: HeroSectionProps) {
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 transition-transform duration-1000 ease-out"
           style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=2000&auto=format&fit=crop')`,
-            filter: isDark ? "brightness(0.6) contrast(1.15)" : "brightness(0.9) contrast(1.05) grayscale(20%)",
-            opacity: isDark ? 0.35 : 0.22,
+            backgroundImage: `url('/images/hero-tamil-stage.jpg')`,
+            filter: isDark ? "brightness(0.6) contrast(1.15)" : "brightness(0.95) contrast(1.06)",
+            opacity: isDark ? 0.4 : 0.34,
           }}
         />
         {/* Soft Atmosphere Gradients with One Roof Spectrum Hue */}
         <div className={`absolute inset-0 transition-colors duration-300 ${
           isDark
-            ? "bg-gradient-to-t from-[#08080A] via-[#08080A]/75 to-[#08080A]/95"
-            : "bg-gradient-to-t from-[#FAFAFC] via-[#FAFAFC]/65 to-[#FAFAFC]/90"
+            ? "bg-gradient-to-t from-[#08080A] via-[#08080A]/70 to-[#08080A]/90"
+            : "bg-gradient-to-t from-[#FAFAFC] via-[#FAFAFC]/55 to-[#FAFAFC]/85"
         }`} />
         <div className={`absolute inset-0 ${
           isDark
@@ -154,61 +165,84 @@ export default function HeroSection({ content }: HeroSectionProps) {
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </a>
 
-          {content.featuredVideoUrl && (
-            <button
-              onClick={() => setVideoModalOpen(true)}
+          {youtubeUrl && (
+            <a
+              href={youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className={`w-full sm:w-auto group inline-flex items-center justify-center space-x-3 px-8 py-4 rounded-full glass-frosted border hover:border-[#e11d48] font-bold text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 cursor-pointer shadow-sm ${
                 isDark
                   ? "border-white/10 text-zinc-200 hover:text-[#e11d48] hover:bg-white/[0.04]"
                   : "border-black/10 text-zinc-800 hover:text-[#e11d48] hover:bg-rose-50/50"
               }`}
-              id="hero-cta-video"
+              id="hero-cta-youtube"
             >
               <div className="w-5 h-5 rounded-full bg-rose-100 text-[#e11d48] flex items-center justify-center">
                 <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
               </div>
-              <span>{content.ctaSecondaryText || "Watch Showreel"}</span>
-            </button>
+              <span>{content.ctaSecondaryText || "Watch on YouTube"}</span>
+            </a>
           )}
         </motion.div>
       </div>
 
-      {/* Video Lightbox Modal */}
-      <AnimatePresence>
-        {videoModalOpen && content.featuredVideoUrl && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setVideoModalOpen(false)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-xl"
-          >
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl aspect-video rounded-3xl overflow-hidden shadow-2xl border border-white/20 bg-black"
-            >
-              <button
-                onClick={() => setVideoModalOpen(false)}
-                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-[#e11d48] transition-colors cursor-pointer"
-                aria-label="Close Video Modal"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <iframe
-                src={getEmbedUrl(content.featuredVideoUrl)}
-                title="One Roof Entertainment Featured Video"
-                className="w-full h-full border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Bottom-Right Popping Scroll Down Indicator */}
+      <motion.div
+        initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : 0.8 }}
+        animate={{
+          opacity: showScrollIndicator ? 1 : 0,
+          scale: showScrollIndicator ? 1 : 0.85,
+        }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className={`fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-40 flex flex-col items-center gap-2 ${
+          showScrollIndicator ? "pointer-events-auto" : "pointer-events-none"
+        }`}
+        aria-hidden={!showScrollIndicator}
+      >
+        <span
+          className={`hidden sm:inline-block px-2.5 py-1 rounded-full text-[10px] font-bold tracking-[0.22em] uppercase glass-frosted border shadow-sm select-none ${
+            isDark
+              ? "border-white/10 text-zinc-200"
+              : "border-black/10 text-zinc-700"
+          }`}
+        >
+          Scroll
+        </span>
+        <motion.button
+          type="button"
+          id="hero-scroll-indicator"
+          onClick={handleScrollDown}
+          tabIndex={showScrollIndicator ? 0 : -1}
+          aria-label="Scroll down to explore"
+          animate={
+            shouldReduceMotion || !showScrollIndicator
+              ? undefined
+              : { y: [0, 8, 0], scale: [1, 1.08, 1] }
+          }
+          transition={{
+            duration: 1.5,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          whileHover={shouldReduceMotion ? undefined : { scale: 1.12 }}
+          whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
+          className="relative group w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#e11d48] via-[#ea580c] to-[#f59e0b] text-white border border-white/40 shadow-xl shadow-[#e11d48]/35 flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d48] focus-visible:ring-offset-2"
+        >
+          {!shouldReduceMotion && showScrollIndicator && (
+            <motion.span
+              aria-hidden="true"
+              className="absolute inset-0 rounded-full border-2 border-[#e11d48] pointer-events-none"
+              animate={{ scale: [1, 1.55], opacity: [0.65, 0] }}
+              transition={{
+                duration: 1.5,
+                repeat: Infinity,
+                ease: "easeOut",
+              }}
+            />
+          )}
+          <ArrowDown className="relative z-10 w-5 h-5 sm:w-6 sm:h-6 stroke-[2.5] group-hover:translate-y-0.5 transition-transform" />
+        </motion.button>
+      </motion.div>
     </section>
   );
 }

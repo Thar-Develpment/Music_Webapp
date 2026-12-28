@@ -53,7 +53,7 @@ export default function ContactPageView({ settings, content }: ContactPageViewPr
             </p>
 
             <p
-              className={`mt-4 text-sm sm:text-base font-light max-w-xl mx-auto ${
+              className={`mt-4 text-sm sm:text-base font-semibold max-w-xl mx-auto ${
                 isDark ? "text-zinc-400" : "text-zinc-600"
               }`}
             >
@@ -149,7 +149,7 @@ export default function ContactPageView({ settings, content }: ContactPageViewPr
                           OFFICE
                         </p>
                         <p
-                          className={`leading-relaxed font-light text-base ${
+                          className={`leading-relaxed font-semibold text-base ${
                             isDark ? "text-zinc-300" : "text-zinc-700"
                           }`}
                         >
@@ -172,7 +172,7 @@ export default function ContactPageView({ settings, content }: ContactPageViewPr
                         HOURS
                       </p>
                       <p
-                        className={`leading-relaxed font-light text-base ${
+                        className={`leading-relaxed font-semibold text-base ${
                           isDark ? "text-zinc-300" : "text-zinc-700"
                         }`}
                       >
@@ -225,21 +225,6 @@ export default function ContactPageView({ settings, content }: ContactPageViewPr
                       aria-label="YouTube"
                     >
                       <YoutubeIcon className="w-5 h-5" />
-                    </a>
-                  )}
-                  {settings.socialLinks.facebook && (
-                    <a
-                      href={settings.socialLinks.facebook}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`w-12 h-12 rounded-2xl border flex items-center justify-center transition-all shadow-sm ${
-                        isDark
-                          ? "bg-[#181820] border-white/10 text-zinc-300 hover:text-[#e11d48] hover:border-[#e11d48]"
-                          : "bg-zinc-50 border-black/10 text-zinc-700 hover:text-[#e11d48] hover:border-[#e11d48]"
-                      }`}
-                      aria-label="Facebook"
-                    >
-                      <FacebookIcon className="w-5 h-5" />
                     </a>
                   )}
                 </div>
